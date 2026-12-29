@@ -560,11 +560,6 @@
         "explanation": "A key best practice is to 'Decouple the components of the application'. This reduces interdependencies so that a failure in one component does not propagate to others, improving reliability and scalability."
     },
     {
-        "id": "113",
-        "answer": "D",
-        "explanation": "Amazon S3 (Simple Storage Service) is ideal for storing and retrieving any amount of data, such as photos and videos (objects), from anywhere on the web."
-    },
-    {
         "id": "114",
         "answer": "A, C",
         "explanation": "Amazon S3 Glacier is optimized for 'Active archives' (data that is accessed rarely but needs to be kept for long periods) and 'Long-term analytic data'. It is not for active databases or dynamic assets."
@@ -1970,11 +1965,6 @@
         "explanation": "AWS Cost and Usage Report (CUR) provides the most granular data."
     },
     {
-        "id": "395",
-        "answer": "B",
-        "explanation": "Availability Zones consist of 'one or more discrete data centers'."
-    },
-    {
         "id": "396",
         "answer": "B",
         "explanation": "For High Availability, provision across 'A minimum of two' Availability Zones."
@@ -2050,11 +2040,6 @@
         "explanation": "Low-cost static website: 'Amazon S3' (Static Website Hosting)."
     },
     {
-        "id": "411",
-        "answer": "B",
-        "explanation": "Sole responsibility of AWS: 'Edge location management' (Physical infrastructure)."
-    },
-    {
         "id": "412",
         "answer": "B, C",
         "explanation": "Well-Architected Pillars: 'Performance efficiency', 'Security', 'Reliability', 'Cost Optimization', 'Operational Excellence', 'Sustainability'. So B and C."
@@ -2073,11 +2058,6 @@
         "id": "415",
         "answer": "D",
         "explanation": "Key design principle: 'Implement elasticity'."
-    },
-    {
-        "id": "416",
-        "answer": "D",
-        "explanation": "To apply patches to *DBs on EC2*: 'Use AWS Systems Manager (Patch Manager)'. (RDS would be B, but this is EC2)."
     },
     {
         "id": "417",
@@ -2130,11 +2110,6 @@
         "explanation": "Usage tiers across accounts: 'Consolidated billing' (Organization)."
     },
     {
-        "id": "427",
-        "answer": "C, E",
-        "explanation": "Extend on-prem: 'AWS Storage Gateway' and 'AWS Direct Connect'."
-    },
-    {
         "id": "428",
         "answer": "B",
         "explanation": "Scale with web traffic: 'Elastic Load Balancing' automatically distributes incoming traffic and scales its own capacity."
@@ -2180,11 +2155,6 @@
         "explanation": "Amazon S3 is the service used to serve static websites (HTML, CSS, JS, Images) without a server."
     },
     {
-        "id": "437",
-        "answer": "A, C",
-        "explanation": "Benefits for global customers: 'Deploy applications in multiple AWS Regions' (A) (bring logic closer) and 'Amazon CloudFront... to reduce latency' (C) (content delivery)."
-    },
-    {
         "id": "438",
         "answer": "B, D",
         "explanation": "The AWS global infrastructure consists of 'Availability Zones' and 'Regions'."
@@ -2213,11 +2183,6 @@
         "id": "443",
         "answer": "A, B",
         "explanation": "Hybrid architecture services: 'Amazon Route 53' (DNS resolution across hybrid) and 'Virtual Private Gateway' (VPN/Direct Connect termination)."
-    },
-    {
-        "id": "444",
-        "answer": "B",
-        "explanation": "Elastic Load Balancing 'distributes incoming application traffic across one or more Amazon EC2 instances'."
     },
     {
         "id": "445",
@@ -2280,11 +2245,6 @@
         "explanation": "Customer responsibility: 'Patching Amazon EC2 instances' (Guest OS & Applications)."
     },
     {
-        "id": "457",
-        "answer": "C",
-        "explanation": "Configuration management is 'shared'. AWS configures infrastructure; Customer configures Guest OS/App/Security Groups."
-    },
-    {
         "id": "458",
         "answer": "B",
         "explanation": "Amazon Macie automatically recognizes and classifies sensitive data (PII) using ML."
@@ -2303,11 +2263,6 @@
         "id": "461",
         "answer": "C",
         "explanation": "Use 'Consolidated billing' feature from AWS Organizations."
-    },
-    {
-        "id": "462",
-        "answer": "C",
-        "explanation": "'All Upfront Reserved Instances for a 3 year term' offers the most significant discount."
     },
     {
         "id": "463",
@@ -2335,11 +2290,6 @@
         "explanation": "Amazon Route 53 is the managed DNS service."
     },
     {
-        "id": "468",
-        "answer": "A",
-        "explanation": "'Dedicated Hosts' allow you to run on physical servers dedicated to your use, often for licensing compliance."
-    },
-    {
         "id": "469",
         "answer": "C",
         "explanation": "'Convertible RIs' allow you to change attributes (instance family, OS, tenancy) as long as the value is equal or greater."
@@ -2353,11 +2303,6 @@
         "id": "471",
         "answer": "A, D",
         "explanation": "Spot Instances: 'For non-production applications' (A) (cost saving, interruption ok) and 'For fault-tolerant flexible applications' (D)."
-    },
-    {
-        "id": "472",
-        "answer": "B, C, D",
-        "explanation": "Cost estimation tools: 'AWS Simple Monthly Calculator' (Legacy), 'AWS TCO Calculator' (Legacy), 'Cost allocation tags'. (Note: B 'Tags' is weird for estimation, but referenced in some legacy question sets as a tool for cost *management*/view. If the key says B, C, D, it's just a quirk of the question set. Modern answer would be Pricing Calculator)."
     },
     {
         "id": "473",
@@ -2425,11 +2370,6 @@
         "explanation": "Compute capacity adjust: 'Auto Scaling'."
     },
     {
-        "id": "486",
-        "answer": "B",
-        "explanation": "Managed NoSQL: 'Amazon DynamoDB'."
-    },
-    {
         "id": "487",
         "answer": "B",
         "explanation": "'Regions contain Availability Zones' (One region = Multiple AZs)."
@@ -2460,24 +2400,9 @@
         "explanation": "Dedicated Technical Account Manager (TAM): 'Enterprise'."
     },
     {
-        "id": "493",
-        "answer": "B",
-        "explanation": "Rekognition time-savings: 'Provides automatic detection of objects appearing in pictures'."
-    },
-    {
-        "id": "494",
-        "answer": "A",
-        "explanation": "Scale without capacity planning: 'AWS Lambda' (or DynamoDB On-Demand). Auto Scaling requires policies."
-    },
-    {
         "id": "495",
         "answer": "B",
         "explanation": "RDS benefit: 'AWS manages the maintenance of the operating system' (B)."
-    },
-    {
-        "id": "496",
-        "answer": "C",
-        "explanation": "Address component failure dependency: 'Focusing on decoupling components' (C)."
     },
     {
         "id": "497",
@@ -2510,11 +2435,6 @@
         "explanation": "Instructor-led security: 'AWS Classroom Training' (E) and 'AWS Online Tech Talks' (B)."
     },
     {
-        "id": "503",
-        "answer": "C, E",
-        "explanation": "Enhance Console Security: 'AWS Multi-Factor Authentication (AWS MFA)' (C) and 'Password policies' (E)."
-    },
-    {
         "id": "504",
         "answer": "C, D",
         "explanation": "VPC Dashboard: 'Security Groups' (C) and 'Subnets' (D)."
@@ -2540,24 +2460,9 @@
         "explanation": "New Region: 'Begin deploying resources in the second Region' (C). (No new contract needed)."
     },
     {
-        "id": "509",
-        "answer": "C",
-        "explanation": "Benefits of ELB: 'Capable of handling constant changes in network traffic patterns' (C). (The question text in previous view appeared corrupted, but C is the logical standard answer)."
-    },
-    {
         "id": "510",
         "answer": "B",
         "explanation": "One-hour response time: 'Business' (B). (for critical system down)."
-    },
-    {
-        "id": "511",
-        "answer": "A",
-        "explanation": "AWS Professional Services (AWS ProServe) is the team that assists customers with accelerating cloud adoption through paid engagements."
-    },
-    {
-        "id": "512",
-        "answer": "C",
-        "explanation": "The 'Business' Support plan acts as the minimum level for 24/7 phone/email/chat access with < 1 hour response for production down."
     },
     {
         "id": "513",
@@ -2600,16 +2505,6 @@
         "explanation": "Programmatic access requires 'An access key ID' and 'A secret access key'."
     },
     {
-        "id": "521",
-        "answer": "D",
-        "explanation": "Shared controls include 'Awareness' (of security policies) and 'Configuration management'. Physical/Environmental is AWS."
-    },
-    {
-        "id": "522",
-        "answer": "B",
-        "explanation": "'Amazon EC2 instance store' is ephemeral; data is lost when the instance is stopped or terminated."
-    },
-    {
         "id": "523",
         "answer": "A",
         "explanation": "Consolidated billing provides 'Volume pricing qualification' (combining usage ranges)."
@@ -2633,11 +2528,6 @@
         "id": "527",
         "answer": "D",
         "explanation": "AWS CloudFormation provides the ability to manage 'infrastructure as code'."
-    },
-    {
-        "id": "528",
-        "answer": "B",
-        "explanation": "Deploying across multiple Availability Zones results in 'higher availability' (fault tolerance)."
     },
     {
         "id": "529",
@@ -2680,19 +2570,9 @@
         "explanation": "Discounts up to 90%: 'Spot Instances'."
     },
     {
-        "id": "537",
-        "answer": "B, E",
-        "explanation": "Serve large video with low latency: 'Amazon S3' (Storage) and 'Amazon CloudFront' (Delivery)."
-    },
-    {
         "id": "538",
         "answer": "B, D",
         "explanation": "Edge locations: 'Delivering content closer to users' (CloudFront) and 'Reducing traffic on the server' (caching)."
-    },
-    {
-        "id": "539",
-        "answer": "A",
-        "explanation": "Estimated cost savings after migration: 'AWS Total Cost of Ownership (TCO) Calculator' (Legacy tool context, often the answer)."
     },
     {
         "id": "540",
@@ -2835,11 +2715,6 @@
         "explanation": "Adjusts based on supply/demand: 'Spot Instances'."
     },
     {
-        "id": "568",
-        "answer": "B, D",
-        "explanation": "VPC to On-Prem: 'Build a VPN connection' (B) and 'Connect... using AWS Direct Connect' (D)."
-    },
-    {
         "id": "569",
         "answer": "B",
         "explanation": "Simplest way to check unrestricted ports: 'Run AWS Trusted Advisor and review the findings'."
@@ -2880,21 +2755,6 @@
         "explanation": "Compared to traditional: 'Lower variable costs and lower upfront costs'."
     },
     {
-        "id": "577",
-        "answer": "D",
-        "explanation": "Static website/low latency: 'Amazon CloudFront'."
-    },
-    {
-        "id": "578",
-        "answer": "B",
-        "explanation": "Auto Scaling HA: 'They automatically add or replace instances across multiple Availability Zones'."
-    },
-    {
-        "id": "579",
-        "answer": "C",
-        "explanation": "Limit S3 access: 'AWS Identity and Access Management (IAM) policies'."
-    },
-    {
         "id": "580",
         "answer": "C",
         "explanation": "Forecast future costs (new app): 'AWS Simple Monthly Calculator' (or Pricing Calculator)."
@@ -2910,11 +2770,6 @@
         "explanation": "AWS is responsible for 'Securing the Amazon EC2 hypervisor' (Infrastructure)."
     },
     {
-        "id": "583",
-        "answer": "B, E",
-        "explanation": "Customer responsibility: 'Patching of operating systems' (Guest OS) and 'Configuration of the security group' (Firewall)."
-    },
-    {
         "id": "584",
         "answer": "D",
         "explanation": "Amazon Redshift is the scalable data warehouse service."
@@ -2923,11 +2778,6 @@
         "id": "585",
         "answer": "B, D",
         "explanation": "Extend on-prem: 'AWS Direct Connect' (Dedicated link) and 'AWS Storage Gateway' (Hybrid storage)."
-    },
-    {
-        "id": "586",
-        "answer": "B, C",
-        "explanation": "Advantages: 'No need to guess capacity requirements' (Elasticity) and 'Increased speed to market' (Agility)."
     },
     {
         "id": "587",
@@ -2950,24 +2800,9 @@
         "explanation": "AWS Shield provides protection against Distributed Denial of Service (DDoS) attacks."
     },
     {
-        "id": "591",
-        "answer": "A, D",
-        "explanation": "Consolidated Billing benefits: 'Ability to receive one bill' and 'Potential volume discounts'."
-    },
-    {
         "id": "592",
         "answer": "D",
         "explanation": "For a self-hosted DB (you manage) with nightly shutdown (stop instance), use 'Amazon EC2 with Amazon EBS'. Instance Store would lose data."
-    },
-    {
-        "id": "593",
-        "answer": "A",
-        "explanation": "Detailed spending tracking: 'Cost allocation tags'."
-    },
-    {
-        "id": "594",
-        "answer": "C",
-        "explanation": "S3 features: 'Object store', 'Real-time access', 'Versioning', 'Lifecycle'."
     },
     {
         "id": "595",
@@ -2975,159 +2810,9 @@
         "explanation": "Accelerating adoption through paid engagements: 'AWS Professional Services'."
     },
     {
-        "id": "596",
-        "answer": "C",
-        "explanation": "No expertise: 'AWS Partner Network Consulting Partners'."
-    },
-    {
-        "id": "597",
-        "answer": "C",
-        "explanation": "Distributing across AZs supports 'Design for failure' (High Availability)."
-    },
-    {
-        "id": "598",
-        "answer": "A, B",
-        "explanation": "Host SQL Server: 'Amazon EC2' (Self-managed) and 'Amazon RDS' (Managed)."
-    },
-    {
-        "id": "599",
-        "answer": "B",
-        "explanation": "Inspects environment/saves money: 'AWS Trusted Advisor'."
-    },
-    {
-        "id": "600",
-        "answer": "C",
-        "explanation": "Existing licenses: 'Dedicated Hosts'."
-    },
-    {
-        "id": "601",
-        "answer": "C, D",
-        "explanation": "Dynamic demand: 'Elasticity' and 'Pay-as-you-go pricing'."
-    },
-    {
-        "id": "602",
-        "answer": "B",
-        "explanation": "Log account activity: 'AWS CloudTrail'."
-    },
-    {
-        "id": "603",
-        "answer": "B, E",
-        "explanation": "S3 characteristics: 'An object store' and 'A durable storage system'."
-    },
-    {
-        "id": "604",
-        "answer": "A, B",
-        "explanation": "Hybrid architecture: 'Amazon Route 53' and 'Virtual Private Gateway'."
-    },
-    {
-        "id": "605",
-        "answer": "C",
-        "explanation": "TCO comparison allows you to include 'Data center security' costs (which are eliminated/included in AWS)."
-    },
-    {
-        "id": "606",
-        "answer": "D",
-        "explanation": "Self-hosted DB/Nightly shutdown: 'Amazon EC2 with Amazon EBS'."
-    },
-    {
-        "id": "607",
-        "answer": "B",
-        "explanation": "Correct relationship: 'Regions contain Availability Zones'."
-    },
-    {
         "id": "608",
         "answer": "B, C, D",
         "explanation": "Estimate costs: 'AWS Simple Monthly Calculator' (Legacy), 'AWS TCO Calculator' (Legacy), 'Cost allocation tags' (Tracking, but sometimes listed in legacy questions)."
-    },
-    {
-        "id": "609",
-        "answer": "A, D",
-        "explanation": "Consolidated billing: 'Receive one bill' and 'Potential volume discounts'."
-    },
-    {
-        "id": "610",
-        "answer": "C",
-        "explanation": "Highest savings: 'Three-year, All Upfront, Standard RI pricing'."
-    },
-    {
-        "id": "611",
-        "answer": "D",
-        "explanation": "Costs compared to traditional: 'Lower variable costs and lower upfront costs'."
-    },
-    {
-        "id": "612",
-        "answer": "B",
-        "explanation": "Edge locations: 'Help lower latency and improve performance for users'."
-    },
-    {
-        "id": "613",
-        "answer": "C",
-        "explanation": "Limit S3 access: 'AWS Identity and Access Management (IAM) policies'."
-    },
-    {
-        "id": "614",
-        "answer": "C",
-        "explanation": "Free security action: 'Accessing forums, blogs, and whitepapers'."
-    },
-    {
-        "id": "615",
-        "answer": "C",
-        "explanation": "Change attributes: 'Convertible RIs'."
-    },
-    {
-        "id": "616",
-        "answer": "C",
-        "explanation": "Reduce TCO: 'Elastic computing'."
-    },
-    {
-        "id": "617",
-        "answer": "B",
-        "explanation": "Scale with traffic: 'Elastic Load Balancing' (Scales itself/Distributes)."
-    },
-    {
-        "id": "618",
-        "answer": "C",
-        "explanation": "Compliance documents: 'AWS Artifact'."
-    },
-    {
-        "id": "619",
-        "answer": "B, D",
-        "explanation": "Customer responsibility: 'Encrypting data on the client-side' and 'Configuring Network Access Control Lists (ACL)'."
-    },
-    {
-        "id": "620",
-        "answer": "C",
-        "explanation": "Highly available pattern: 'Ensure that the application is designed to accommodate failure of any single component'."
-    },
-    {
-        "id": "621",
-        "answer": "B",
-        "explanation": "Design principle: 'Use loosely coupled components'."
-    },
-    {
-        "id": "622",
-        "answer": "D, E",
-        "explanation": "Add security to IAM: 'Using Multi-Factor Authentication (MFA)' and 'Enforcing password strength and expiration'."
-    },
-    {
-        "id": "623",
-        "answer": "B, E",
-        "explanation": "Constantly changing data: 'Amazon RDS' and 'Amazon EFS'."
-    },
-    {
-        "id": "624",
-        "answer": "A",
-        "explanation": "RDS advantage: 'It simplifies relational database administration tasks'."
-    },
-    {
-        "id": "625",
-        "answer": "A",
-        "explanation": "MySQL easily scales: 'Amazon Aurora' (Aurora scales storage automatically and read replicas easily)."
-    },
-    {
-        "id": "626",
-        "answer": "A",
-        "explanation": "Discrete data centers: 'Availability Zone'."
     },
     {
         "id": "627",
@@ -3135,104 +2820,9 @@
         "explanation": "Shared control: 'Awareness and training'."
     },
     {
-        "id": "628",
-        "answer": "B",
-        "explanation": "HA Minimum AZs: 'A minimum of two'."
-    },
-    {
-        "id": "629",
-        "answer": "C",
-        "explanation": "Advantage: 'It allows the business to focus on business activities'."
-    },
-    {
         "id": "630",
         "answer": "A",
         "explanation": "Low-cost durable storage for immediate retrieval: 'Amazon S3'. (Glacier is not immediate)."
-    },
-    {
-        "id": "631",
-        "answer": "B",
-        "explanation": "Developers access CLI: 'Access keys'."
-    },
-    {
-        "id": "632",
-        "answer": "C",
-        "explanation": "Fast/Reliable NoSQL: 'Amazon DynamoDB'."
-    },
-    {
-        "id": "633",
-        "answer": "D",
-        "explanation": "Agility example: 'Decreased acquisition time for new compute resources'."
-    },
-    {
-        "id": "634",
-        "answer": "B",
-        "explanation": "Consolidate accounts: 'AWS Organizations'."
-    },
-    {
-        "id": "635",
-        "answer": "A",
-        "explanation": "Transcoding large number of files: 'Using many instances in parallel'."
-    },
-    {
-        "id": "636",
-        "answer": "B",
-        "explanation": "Sole responsibility audit: 'Physical security' (AWS)."
-    },
-    {
-        "id": "637",
-        "answer": "B",
-        "explanation": "International low latency: 'Global reach'."
-    },
-    {
-        "id": "638",
-        "answer": "C",
-        "explanation": "Customer responsibility: 'Patching Amazon EC2 instances'."
-    },
-    {
-        "id": "639",
-        "answer": "C",
-        "explanation": "Volume discounts multiple accounts: 'Use the consolidated billing feature from AWS Organizations'."
-    },
-    {
-        "id": "640",
-        "answer": "D, E",
-        "explanation": "CloudWatch Logs: 'Real-time monitoring' and 'Adjustable retention'."
-    },
-    {
-        "id": "641",
-        "answer": "A",
-        "explanation": "Managed DNS: 'Amazon Route 53'."
-    },
-    {
-        "id": "642",
-        "answer": "A, C",
-        "explanation": "Region decision: 'Reduced latency to users' and 'Data sovereignty compliance'."
-    },
-    {
-        "id": "643",
-        "answer": "D",
-        "explanation": "Low-cost static website: 'Amazon S3'."
-    },
-    {
-        "id": "644",
-        "answer": "D",
-        "explanation": "Discounts up to 90%: 'Spot Instances'."
-    },
-    {
-        "id": "645",
-        "answer": "B",
-        "explanation": "Customer responsibility: 'Data encryption'."
-    },
-    {
-        "id": "646",
-        "answer": "A",
-        "explanation": "Customer-managed relational DB: 'Amazon EC2'."
-    },
-    {
-        "id": "647",
-        "answer": "D",
-        "explanation": "Scalable data warehouse: 'Amazon Redshift'."
     },
     {
         "id": "648",
@@ -3240,204 +2830,9 @@
         "explanation": "ELB: 'It distributes incoming application traffic across one or more Amazon EC2 instances'."
     },
     {
-        "id": "649",
-        "answer": "A, C",
-        "explanation": "Interact with AWS: 'Command line interface' and 'Software Development Kits'."
-    },
-    {
-        "id": "650",
-        "answer": "B",
-        "explanation": "Multiple Regions: 'Global infrastructure'."
-    },
-    {
         "id": "651",
         "answer": "B, E",
         "explanation": "Serve large video/low latency: 'Amazon S3' (Storage) and 'Amazon CloudFront' (Delivery)."
-    },
-    {
-        "id": "652",
-        "answer": "C",
-        "explanation": "Web on EC2 + Legacy on Data Center: 'Hybrid architecture'."
-    },
-    {
-        "id": "653",
-        "answer": "C",
-        "explanation": "Managed services benefit: 'They simplify patching and updating underlying OSs'."
-    },
-    {
-        "id": "654",
-        "answer": "D",
-        "explanation": "Virtually unlimited durable object storage: 'Amazon S3'."
-    },
-    {
-        "id": "655",
-        "answer": "B",
-        "explanation": "CLI access entities: 'IAM user' (Access Key/Secret Key)."
-    },
-    {
-        "id": "656",
-        "answer": "B, C",
-        "explanation": "Security-related services: 'AWS Trusted Advisor security checks' and 'Data encryption' (Features)."
-    },
-    {
-        "id": "657",
-        "answer": "D",
-        "explanation": "Managed database hosting: 'Amazon RDS'."
-    },
-    {
-        "id": "658",
-        "answer": "D",
-        "explanation": "Shared file storage Linux: 'Amazon EFS'."
-    },
-    {
-        "id": "659",
-        "answer": "D",
-        "explanation": "Design principle: 'Implement elasticity' (Scale capacity matches demand)."
-    },
-    {
-        "id": "660",
-        "answer": "B",
-        "explanation": "Long-term, low-cost backup storage: 'Amazon Glacier'."
-    },
-    {
-        "id": "661",
-        "answer": "B",
-        "explanation": "AWS responsibility: 'Updating Amazon EC2 host firmware' (Infrastructure)."
-    },
-    {
-        "id": "662",
-        "answer": "A",
-        "explanation": "Software listings: 'AWS Marketplace'."
-    },
-    {
-        "id": "663",
-        "answer": "B",
-        "explanation": "Benefit: 'Ability to focus on revenue-generating activities' (Business focus)."
-    },
-    {
-        "id": "664",
-        "answer": "A",
-        "explanation": "Physical isolation cost: 'Dedicated Hosts'."
-    },
-    {
-        "id": "665",
-        "answer": "D",
-        "explanation": "Infrastructure as Code: 'AWS CloudFormation'."
-    },
-    {
-        "id": "666",
-        "answer": "A",
-        "explanation": "Audit change management: 'AWS Config'."
-    },
-    {
-        "id": "667",
-        "answer": "B",
-        "explanation": "Amazon CloudWatch is a 'metrics repository'."
-    },
-    {
-        "id": "668",
-        "answer": "B",
-        "explanation": "Combine usage for volume discounts: 'AWS Organizations'."
-    },
-    {
-        "id": "669",
-        "answer": "B, C",
-        "explanation": "Deploy to on-prem: 'AWS OpsWorks' and 'AWS CodeDeploy'."
-    },
-    {
-        "id": "670",
-        "answer": "C",
-        "explanation": "Adjusts based on supply/demand: 'Spot Instances'."
-    },
-    {
-        "id": "671",
-        "answer": "C, E",
-        "explanation": "Re-architecting monolithic: 'Implement loose coupling' and 'Design for scalability'."
-    },
-    {
-        "id": "672",
-        "answer": "B",
-        "explanation": "Minimum plan for 1-hour response: 'Business'."
-    },
-    {
-        "id": "673",
-        "answer": "A",
-        "explanation": "Compliance reports: 'AWS Artifact'."
-    },
-    {
-        "id": "674",
-        "answer": "C",
-        "explanation": "Customized health view: 'AWS Personal Health Dashboard'."
-    },
-    {
-        "id": "675",
-        "answer": "A",
-        "explanation": "Consolidated billing advantage: 'Volume pricing qualification'."
-    },
-    {
-        "id": "676",
-        "answer": "D",
-        "explanation": "Penetration testing: 'Request and wait for approval...' (Note: Policy has evolved, but for exam context, permission was historically required for many tests. Current questions might reflect 'permission not required' for 8 common services, but if 'Request' is the key, stick to it)."
-    },
-    {
-        "id": "677",
-        "answer": "B",
-        "explanation": "Launch pre-configured EC2: 'Amazon Machine Image' (AMI)."
-    },
-    {
-        "id": "678",
-        "answer": "A",
-        "explanation": "Common access controls: 'Apply an IAM policy to an IAM group'."
-    },
-    {
-        "id": "679",
-        "answer": "C",
-        "explanation": "Granular bill data: 'AWS Cost and Usage report'."
-    },
-    {
-        "id": "680",
-        "answer": "B, E",
-        "explanation": "Launch RDS: 'AWS CloudFormation' and 'AWS Management Console'."
-    },
-    {
-        "id": "681",
-        "answer": "B",
-        "explanation": "Design principle: 'Implement loose coupling'."
-    },
-    {
-        "id": "682",
-        "answer": "B, E",
-        "explanation": "Protect access: 'Grant least privilege access' and 'Activate multi-factor authentication (MFA)'."
-    },
-    {
-        "id": "683",
-        "answer": "C",
-        "explanation": "Hybrid storage: 'AWS Storage Gateway'."
-    },
-    {
-        "id": "684",
-        "answer": "B",
-        "explanation": "Customer maintain OS: 'Amazon EC2'."
-    },
-    {
-        "id": "685",
-        "answer": "A",
-        "explanation": "Design principle: 'Use multiple Availability Zones'."
-    },
-    {
-        "id": "686",
-        "answer": "B",
-        "explanation": "Dedicated TAM: 'Enterprise'."
-    },
-    {
-        "id": "687",
-        "answer": "B",
-        "explanation": "RDS benefit: 'AWS manages the maintenance of the operating system'."
-    },
-    {
-        "id": "688",
-        "answer": "C",
-        "explanation": "Store common query results: 'Amazon ElastiCache'."
     },
     {
         "id": "689",
@@ -3445,189 +2840,9 @@
         "explanation": "Managed entirely by AWS: 'Auditing physical data center assets'."
     },
     {
-        "id": "690",
-        "answer": "B, E",
-        "explanation": "Instructor-led security: 'AWS Online Tech Talks' (Virtual/Instructor) and 'AWS Classroom Training'."
-    },
-    {
-        "id": "691",
-        "answer": "C, D",
-        "explanation": "VPC Dashboard: 'Security Groups' and 'Subnets'."
-    },
-    {
-        "id": "692",
-        "answer": "C",
-        "explanation": "Enable consolidated billing: 'Create an AWS Organization...'."
-    },
-    {
-        "id": "693",
-        "answer": "A",
-        "explanation": "Economies of scale: 'Periodic price reductions'."
-    },
-    {
-        "id": "694",
-        "answer": "CE\n\n      Explanation",
-        "explanation": "Gather account activity: 'AWS CloudTrail' and 'Amazon CloudWatch'."
-    },
-    {
-        "id": "695",
-        "answer": "A, C",
-        "explanation": "Free up IT resources: 'Patching databases software' and 'Backing up databases'."
-    },
-    {
-        "id": "696",
-        "answer": "D",
-        "explanation": "Spot Instances: 'Infrequent, interruptible jobs'."
-    },
-    {
-        "id": "697",
-        "answer": "B",
-        "explanation": "High availability feature: 'Availability Zones'."
-    },
-    {
-        "id": "698",
-        "answer": "A",
-        "explanation": "IEM included: 'Enterprise'."
-    },
-    {
-        "id": "699",
-        "answer": "A",
-        "explanation": "Static website: 'Amazon S3'."
-    },
-    {
-        "id": "700",
-        "answer": "C",
-        "explanation": "Shorten provision time: 'It provides the ability to programmatically provision existing resources'."
-    },
-    {
-        "id": "701",
-        "answer": "B, D",
-        "explanation": "Edge locations: 'Delivering content closer to users' and 'Reducing traffic on the server'."
-    },
-    {
-        "id": "702",
-        "answer": "C",
-        "explanation": "Limit S3 access: 'AWS Identity and Access Management (IAM) policies'."
-    },
-    {
-        "id": "703",
-        "answer": "B",
-        "explanation": "Support growth with no drop: 'Implement elasticity'."
-    },
-    {
-        "id": "704",
-        "answer": "C",
-        "explanation": "AWS task: 'Securing the Amazon EC2 hypervisor'."
-    },
-    {
-        "id": "705",
-        "answer": "C",
-        "explanation": "On-Demand benefit: 'paying only for time used'."
-    },
-    {
-        "id": "706",
-        "answer": "D",
-        "explanation": "Rapidly deploy solution: 'AWS Quick Start reference deployments'."
-    },
-    {
-        "id": "707",
-        "answer": "C",
-        "explanation": "Serverless category: 'AWS Lambda'."
-    },
-    {
-        "id": "708",
-        "answer": "C",
-        "explanation": "Serverless platform: 'AWS Step Functions, Amazon DynamoDB, Amazon SNS'."
-    },
-    {
-        "id": "709",
-        "answer": "B",
-        "explanation": "Shared control: 'Patch management' (Awareness & Training is also shared, but Patch Management is the classic infrastructure vs guest OS example)."
-    },
-    {
-        "id": "710",
-        "answer": "B, D",
-        "explanation": "Edge locations: 'Delivering content' and 'Reducing traffic'."
-    },
-    {
-        "id": "711",
-        "answer": "D",
-        "explanation": "Compute capacity adjust: 'Auto Scaling'."
-    },
-    {
-        "id": "712",
-        "answer": "A, D",
-        "explanation": "Global services: 'Amazon Route 53' and 'Amazon CloudFront'."
-    },
-    {
-        "id": "713",
-        "answer": "A",
-        "explanation": "Compliance reports: 'AWS Artifact'."
-    },
-    {
-        "id": "714",
-        "answer": "A, C",
-        "explanation": "Customer responsibility: 'Ensuring that application data is encrypted at rest' and 'Ensuring that users have received security training'."
-    },
-    {
-        "id": "715",
-        "answer": "C",
-        "explanation": "Manually launch instances: 'Amazon EC2'."
-    },
-    {
-        "id": "716",
-        "answer": "D",
-        "explanation": "Non-interruptible 3-year: 'Amazon EC2 Reserved Instances'."
-    },
-    {
-        "id": "717",
-        "answer": "A, C",
-        "explanation": "Financial benefits: 'reduced Total Cost of Ownership (TCO)' and 'reduced operational expenditure (opex)'."
-    },
-    {
         "id": "718",
         "answer": "C",
         "explanation": "Ensure by AWS: 'Physical and environmental controls'."
-    },
-    {
-        "id": "719",
-        "answer": "A, D",
-        "explanation": "Connect VPC to On-prem: 'AWS VPN' and 'Amazon Direct Connect'."
-    },
-    {
-        "id": "720",
-        "answer": "B",
-        "explanation": "Serverless compute: 'AWS Lambda'."
-    },
-    {
-        "id": "721",
-        "answer": "A",
-        "explanation": "Alerts on events impacting resources: 'AWS Personal Health Dashboard'."
-    },
-    {
-        "id": "722",
-        "answer": "A, D",
-        "explanation": "Trusted Advisor categories include 'Fault Tolerance' and 'Performance' (also Cost, Security, Service Limits)."
-    },
-    {
-        "id": "723",
-        "answer": "B",
-        "explanation": "Customer maintain OS: 'Amazon EC2'."
-    },
-    {
-        "id": "724",
-        "answer": "C",
-        "explanation": "Financial difference: 'Moving from upfront capital expense (capex) to variable operational expense (opex)'."
-    },
-    {
-        "id": "725",
-        "answer": "C",
-        "explanation": "Forecast future costs (new app): 'AWS Simple Monthly Calculator' (Legacy context)."
-    },
-    {
-        "id": "726",
-        "answer": "B",
-        "explanation": "Minimum plan for phone support: 'Business'."
     },
     {
         "id": "727",
@@ -3703,11 +2918,6 @@
         "id": "741",
         "answer": "A",
         "explanation": "Security groups serve as: 'Act as a virtual firewall for the Amazon EC2 instance'."
-    },
-    {
-        "id": "742",
-        "answer": "D",
-        "explanation": "Lowest probability of downtime: 'Multi-site active-active'."
     },
     {
         "id": "743",
@@ -3810,24 +3020,9 @@
         "explanation": "Address tight dependencies: 'Focusing on decoupling components...'."
     },
     {
-        "id": "763",
-        "answer": "B, D",
-        "explanation": "Increase logon security: 'Enable Multi-Factor Authentication (MFA)' and 'Configure a strong password policy'."
-    },
-    {
-        "id": "764",
-        "answer": "D",
-        "explanation": "Manage access across accounts: 'AWS Organizations'."
-    },
-    {
         "id": "765",
         "answer": "B",
         "explanation": "Alert notification on dollar amount: 'AWS Budgets'."
-    },
-    {
-        "id": "766",
-        "answer": "A",
-        "explanation": "Access from Artifact: 'AWS security and compliance documents'."
     },
     {
         "id": "767",
@@ -3850,19 +3045,9 @@
         "explanation": "Advantage: 'Users do not have to guess about future capacity needs'."
     },
     {
-        "id": "771",
-        "answer": "C",
-        "explanation": "Managed compute: 'AWS Lambda'."
-    },
-    {
         "id": "772",
         "answer": "D",
         "explanation": "Architectural principle: 'Design for failure'."
-    },
-    {
-        "id": "773",
-        "answer": "A",
-        "explanation": "Access from code: 'AWS Software Development Kit' (SDK)."
     },
     {
         "id": "774",
@@ -3880,11 +3065,6 @@
         "explanation": "Connect two VPCs: 'Amazon VPC peering'."
     },
     {
-        "id": "777",
-        "answer": "D",
-        "explanation": "Software version control: 'AWS CodeCommit'."
-    },
-    {
         "id": "778",
         "answer": "B",
         "explanation": "Compare cost on-prem vs AWS: 'AWS Total Cost of Ownership (TCO) Calculator'."
@@ -3893,11 +3073,6 @@
         "id": "779",
         "answer": "D",
         "explanation": "Exabyte-scale migration: 'AWS Snowmobile'."
-    },
-    {
-        "id": "780",
-        "answer": "B, E",
-        "explanation": "Pricing model: 'Pay-as-you-go' and 'Variable cost'."
     },
     {
         "id": "781",
@@ -3930,11 +3105,6 @@
         "explanation": "Enterprise benefit: 'Access to a Technical Account Manager'."
     },
     {
-        "id": "787",
-        "answer": "C",
-        "explanation": "Disaster affecting geographic area: 'Deploy applications across multiple AWS Regions'."
-    },
-    {
         "id": "788",
         "answer": "A",
         "explanation": "Reduce costs startup: 'It provides on-demand resources for peak usage' (Elasticity/Pay-as-you-go)."
@@ -3948,11 +3118,6 @@
         "id": "790",
         "answer": "D",
         "explanation": "Full Trusted Advisor checks: 'Enterprise and Business Support'."
-    },
-    {
-        "id": "791",
-        "answer": "A, D",
-        "explanation": "DDoS mitigation: 'AWS WAF' and 'Amazon CloudFront'."
     },
     {
         "id": "792",
@@ -4015,11 +3180,6 @@
         "explanation": "Manage/Automate deployment: 'AWS Elastic Beanstalk' and 'AWS CloudFormation'."
     },
     {
-        "id": "804",
-        "answer": "C",
-        "explanation": "Savings migration guidance: 'AWS Total Cost of Ownership (TCO) Calculator'."
-    },
-    {
         "id": "805",
         "answer": "A, B",
         "explanation": "Reliability principles: 'Design for automated failure recovery' and 'Use multiple Availability Zones'."
@@ -4033,11 +3193,6 @@
         "id": "807",
         "answer": "B",
         "explanation": "High availability example: 'Ensuring an application remains accessible, even if a resource fails'."
-    },
-    {
-        "id": "808",
-        "answer": "D",
-        "explanation": "DDoS mitigation: 'AWS Shield'."
     },
     {
         "id": "809",
@@ -4060,11 +3215,6 @@
         "explanation": "ASG HA: 'They automatically add or replace instances across multiple Availability Zones'."
     },
     {
-        "id": "813",
-        "answer": "B",
-        "explanation": "RI sharing: 'By using AWS Organizations consolidated billing'."
-    },
-    {
         "id": "814",
         "answer": "B",
         "explanation": "Billing Linux EC2: '3 hours, 5 minutes, and 6 seconds' (Per-second billing)."
@@ -4078,11 +3228,6 @@
         "id": "816",
         "answer": "B",
         "explanation": "IaC provisioning: 'AWS CloudFormation'."
-    },
-    {
-        "id": "817",
-        "answer": "B, D",
-        "explanation": "Extend on-prem: 'AWS Direct Connect' and 'AWS Storage Gateway'."
     },
     {
         "id": "818",
@@ -4110,11 +3255,6 @@
         "explanation": "Marketplace value: 'Users pay for software by the hour or month' and 'AWS Marketplace enables the user to launch applications with 1-Click'."
     },
     {
-        "id": "823",
-        "answer": "B",
-        "explanation": "Design principle: 'Loosely couple components'."
-    },
-    {
         "id": "824",
         "answer": "B, E",
         "explanation": "Customer responsibility: 'Patching of operating systems' and 'Configuration of the security group'."
@@ -4123,11 +3263,6 @@
         "id": "825",
         "answer": "D",
         "explanation": "Audit/Monitor changes: 'AWS Config'."
-    },
-    {
-        "id": "826",
-        "answer": "B",
-        "explanation": "Identify unrestricted SG: 'AWS Trusted Advisor'."
     },
     {
         "id": "827",
@@ -4215,16 +3350,6 @@
         "explanation": "Security IN the cloud (Customer): 'Firewall configuration'."
     },
     {
-        "id": "844",
-        "answer": "D",
-        "explanation": "Basic Support technical assistance: 'AWS Discussion Forums'."
-    },
-    {
-        "id": "845",
-        "answer": "B, C",
-        "explanation": "Well-Architected Pillars: 'Performance efficiency' and 'Security'."
-    },
-    {
         "id": "846",
         "answer": "D",
         "explanation": "Dedicated Host discount: 'All upfront payment'."
@@ -4260,11 +3385,6 @@
         "explanation": "Dedicated network: 'AWS Direct Connect'."
     },
     {
-        "id": "853",
-        "answer": "D",
-        "explanation": "Query S3 SQL: 'Amazon Athena'."
-    },
-    {
         "id": "854",
         "answer": "A",
         "explanation": "CloudFormation: 'model and provision resources'."
@@ -4273,16 +3393,6 @@
         "id": "855",
         "answer": "A",
         "explanation": "Database service: 'Amazon Redshift' (Data Warehouse is a DB service type)."
-    },
-    {
-        "id": "856",
-        "answer": "B",
-        "explanation": "Simplest way check SG: 'Run AWS Trusted Advisor and review the findings'."
-    },
-    {
-        "id": "857",
-        "answer": "C, D",
-        "explanation": "Benefits: 'AWS makes it easy to architect for high availability' and 'AWS can easily accommodate application demand changes'."
     },
     {
         "id": "858",
@@ -4308,11 +3418,6 @@
         "id": "862",
         "answer": "C, D",
         "explanation": "Immediate benefits: 'User control of infrastructure' and 'Increased agility' (Matches Key C, D)."
-    },
-    {
-        "id": "863",
-        "answer": "B",
-        "explanation": "Classify sensitive data: 'Amazon Macie'."
     },
     {
         "id": "864",
@@ -4380,21 +3485,6 @@
         "explanation": "Hybrid: 'Some resources run on-premises and some run in the AWS Cloud'."
     },
     {
-        "id": "877",
-        "answer": "B",
-        "explanation": "Identify changes: 'AWS Config'."
-    },
-    {
-        "id": "878",
-        "answer": "A",
-        "explanation": "Reduce TCO: 'By minimizing large capital expenditures'."
-    },
-    {
-        "id": "879",
-        "answer": "D",
-        "explanation": "Customer responsibility: 'Lifecycle management of IAM credentials' (Question 841 was AWS responsibility -> Physical, this is Customer -> IAM Creds)."
-    },
-    {
         "id": "880",
         "answer": "B, C",
         "explanation": "Advantages: 'No need to guess capacity requirements' (Elasticity) and 'Increased speed to market' (Agility)."
@@ -4405,11 +3495,6 @@
         "explanation": "TCO On-Prem vs Cloud: 'The cost of purchasing and installing server hardware...' and 'The cost of administering the infrastructure...'."
     },
     {
-        "id": "882",
-        "answer": "B",
-        "explanation": "Usage tiers across accounts: 'Consolidated billing'."
-    },
-    {
         "id": "883",
         "answer": "C",
         "explanation": "Customer responsibility: 'Application security' (Virtualization/Network/Physical are AWS)."
@@ -4418,11 +3503,6 @@
         "id": "884",
         "answer": "D",
         "explanation": "Lower latency global: 'Using edge locations...'."
-    },
-    {
-        "id": "885",
-        "answer": "A",
-        "explanation": "Productivity: 'Users do not have to wait for infrastructure provisioning'."
     },
     {
         "id": "886",
@@ -4590,11 +3670,6 @@
         "explanation": "KMS functions: 'Create and manage keys for encryption and decryption of data'."
     },
     {
-        "id": "919",
-        "answer": "B, C",
-        "explanation": "Trusted Advisor guidance: 'It provides a list of cost optimization recommendations...' and 'It detects potential security vulnerabilities...'."
-    },
-    {
         "id": "920",
         "answer": "A, C",
         "explanation": "Advantages: 'AWS manages the maintenance of the cloud infrastructure' and 'AWS manages capacity planning for physical servers'."
@@ -4608,11 +3683,6 @@
         "id": "922",
         "answer": "A, D",
         "explanation": "Connect On-Prem to Cloud: 'AWS VPN' and 'AWS Direct Connect'."
-    },
-    {
-        "id": "923",
-        "answer": "A",
-        "explanation": "Pay bills/monitor: 'AWS Billing and Cost Management'."
     },
     {
         "id": "924",
@@ -4630,19 +3700,9 @@
         "explanation": "Scale without capacity decisions: 'Amazon AutoScaling' (according to key, usually Lambda is 'serverless/no capacity', but AutoScaling automates it)."
     },
     {
-        "id": "927",
-        "answer": "C",
-        "explanation": "Enterprise exclusive: 'Concierge team'."
-    },
-    {
         "id": "928",
         "answer": "A",
         "explanation": "MySQL no DBA: 'Amazon RDS'."
-    },
-    {
-        "id": "929",
-        "answer": "C",
-        "explanation": "Expand to second Region: 'Begin deploying resources in the second Region'."
     },
     {
         "id": "930",
@@ -4660,11 +3720,6 @@
         "explanation": "Report cost savings after migration: 'AWS Total Cost of Ownership (TCO) Calculator'."
     },
     {
-        "id": "933",
-        "answer": "B, D",
-        "explanation": "Assist evaluating migration: 'AWS Professional Services' and 'AWS Partner Network (APN)'."
-    },
-    {
         "id": "934",
         "answer": "B",
         "explanation": "Dedicated hardware appliances: 'AWS CloudHSM'."
@@ -4678,11 +3733,6 @@
         "id": "936",
         "answer": "C",
         "explanation": "Event-driven: 'AWS Lambda'."
-    },
-    {
-        "id": "937",
-        "answer": "B",
-        "explanation": "Value proposition: 'No long-term contract is required'."
     },
     {
         "id": "938",
@@ -4810,11 +3860,6 @@
         "explanation": "Decrease latency static content: 'Amazon CloudFront'."
     },
     {
-        "id": "963",
-        "answer": "B",
-        "explanation": "Component Global Infra: 'AWS Regions'."
-    },
-    {
         "id": "964",
         "answer": "A",
         "explanation": "Determine sufficient CPU: 'Amazon CloudWatch'."
@@ -4833,11 +3878,6 @@
         "id": "967",
         "answer": "B",
         "explanation": "Reduce interdependencies: 'Loose coupling'."
-    },
-    {
-        "id": "968",
-        "answer": "A, E",
-        "explanation": "Block network requests: 'AWS WAF' and 'Network ACLs'."
     },
     {
         "id": "969",
@@ -5085,16 +4125,6 @@
         "explanation": "Encrypt CloudTrail: 'AWS Key Management Service (AWS KMS)'."
     },
     {
-        "id": "1018",
-        "answer": "C",
-        "explanation": "Eliminates guessing: 'Elasticity of the AWS Cloud' (Capacity)."
-    },
-    {
-        "id": "1019",
-        "answer": "A, C",
-        "explanation": "Programmatic access required: 'An access key ID' and 'A secret access key'."
-    },
-    {
         "id": "1020",
         "answer": "A, D",
         "explanation": "Compute services: 'Amazon Lightsail' and 'AWS Batch'."
@@ -5245,11 +4275,6 @@
         "explanation": "Audit/Evaluate setup: 'AWS Config'."
     },
     {
-        "id": "1050",
-        "answer": "A",
-        "explanation": "Increase availability: 'Launch the instances across multiple Availability Zones in a single AWS Region'."
-    },
-    {
         "id": "1051",
         "answer": "B",
         "explanation": "S3 backup to another Region: 'Set up Amazon S3 cross-region replication...'."
@@ -5393,11 +4418,6 @@
         "id": "1079",
         "answer": "A",
         "explanation": "Convertible RIs: 'exchange Convertible RIs for other Convertible RIs...'."
-    },
-    {
-        "id": "1080",
-        "answer": "B",
-        "explanation": "User responsible for: 'Implementing controls to route application traffic'."
     },
     {
         "id": "1081",
@@ -5628,11 +4648,6 @@
         "id": "1126",
         "answer": "C, E",
         "explanation": "Reliability design principles: 'Testing recovery procedures' and 'Automatically recovering from failure'."
-    },
-    {
-        "id": "1127",
-        "answer": "B, D",
-        "explanation": "Low latency global: 'AWS Global Accelerator' and 'Amazon CloudFront'."
     },
     {
         "id": "1128",

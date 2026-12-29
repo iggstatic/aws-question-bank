@@ -1147,16 +1147,6 @@
         ]
     },
     {
-        "id": "113",
-        "text": "Your company is designing a new application that will store and retrieve photos and videos. Which of the following services should you recommend as the underlying storage mechanism?",
-        "options": [
-            "A. Amazon EBS.",
-            "B. Amazon SQS.",
-            "C. Amazon Instance store.",
-            "D. Amazon S3."
-        ]
-    },
-    {
         "id": "114",
         "text": "Amazon Glacier is an Amazon S3 storage class that is suitable for storing [...] & [...]. (Choose TWO)",
         "options": [
@@ -4048,16 +4038,6 @@
         ]
     },
     {
-        "id": "395",
-        "text": "Which element of the AWS global infrastructure consists of one or more discrete data centers each with redundant power networking and connectivity which are housed in separate facilities?",
-        "options": [
-            "A. AWS Regions.",
-            "B. Availability Zones.",
-            "C. Edge locations.",
-            "D. Amazon CloudFront."
-        ]
-    },
-    {
         "id": "396",
         "text": "How many Availability Zones should compute resources be provisioned across to achieve high availability?",
         "options": [
@@ -4209,16 +4189,6 @@
         ]
     },
     {
-        "id": "411",
-        "text": "According to the AWS shared responsibility model what is the sole responsibility of AWS?",
-        "options": [
-            "A. Application security.",
-            "B. Edge location management.",
-            "C. Patch management.",
-            "D. Client-side data."
-        ]
-    },
-    {
         "id": "412",
         "text": "Which of the following are pillars of the AWS Well-Architected Framework? (Select TWO)",
         "options": [
@@ -4258,16 +4228,6 @@
             "B. Provision capacity for peak load.",
             "C. Use the Scrum development process.",
             "D. Implement elasticity."
-        ]
-    },
-    {
-        "id": "416",
-        "text": "A company has deployed several relational databases on Amazon EC2 instances. Every month the database software vendor releases new security patches that need to be applied to the databases. What is the MOST efficient way to apply the security patches?",
-        "options": [
-            "A. Connect to each database instance on a monthly basis and download and apply the necessary security patches from the vendor.",
-            "B. Enable automate patching for the instances using the Amazon RDS console.",
-            "C. In AWS Config. configure a rule for the instances and the required patch level.",
-            "D. Use AWS Systems Manager to automate database patching according to a schedule."
         ]
     },
     {
@@ -4373,17 +4333,6 @@
         ]
     },
     {
-        "id": "427",
-        "text": "Which AWS services provide a way to extend an on-premises architecture to the aws cloud? (Select TWO)",
-        "options": [
-            "A. Amazon EBS.",
-            "B. Amazon Connect.",
-            "C. AWS Storage Gateway.",
-            "D. Amazon CloudFront.",
-            "E. AWS Direct Connect."
-        ]
-    },
-    {
         "id": "428",
         "text": "Which of the following services will automatically scale with an expected increase in web traffic?",
         "options": [
@@ -4476,17 +4425,6 @@
         ]
     },
     {
-        "id": "437",
-        "text": "What are the benefits of using the AWS Cloud for companies with customers in many countries around the world (Select TWO)",
-        "options": [
-            "A. Companies can deploy applications in multiple AWS Regions to reduce latency.",
-            "B. Amazon Translate automatically translates third-party website interfaces into multiple languages.",
-            "C. Amazon CloudFront has multiple edge locations around the world to reduce latency.",
-            "D. Amazon Comprehend allows users to build applications that can respond to user requests in many languages.",
-            "E. Elastic Load Balancing can distribute application web traffic to multiple AWS Regions around the world which reduces latency."
-        ]
-    },
-    {
         "id": "438",
         "text": "Which of the following are main components of the AWS global infrastructure? (Select TWO)",
         "options": [
@@ -4546,16 +4484,6 @@
             "C. Classic Load Balancer.",
             "D. Auto Scaling.",
             "E. Amazon CloudWatch default metrics."
-        ]
-    },
-    {
-        "id": "444",
-        "text": "Which statement best describes Elastic Load Balancing?",
-        "options": [
-            "A. It translates a domain name into an IP address using DNC.",
-            "B. It distributes incoming application traffic across one or more Amazon EC2 instances.",
-            "C. It collects metrics on connected Amazon EC2 instances.",
-            "D. It automatically adjusts the number of Amazon EC2 instances to support incoming traffic."
         ]
     },
     {
@@ -4682,16 +4610,6 @@
         ]
     },
     {
-        "id": "457",
-        "text": "According to the AWS shared responsibility model who is responsible for configuration management?",
-        "options": [
-            "A. It is solely the responsibility of the customer.",
-            "B. It is solely the responsibility of AWS.",
-            "C. It is shared between AWS and the customer.",
-            "D. It is not part of the AWS shared responsibility model."
-        ]
-    },
-    {
         "id": "458",
         "text": "Which security service automatically recognizes and classifies sensitive data or intellectual property on AWS?",
         "options": [
@@ -4731,16 +4649,6 @@
             "B. Sign up for three years of Reserved Instance pricing up front.",
             "C. Use the consolidated billing feature from AWS Organizations.",
             "D. Sign up for the AWS Enterprise support plan to get volume discounts."
-        ]
-    },
-    {
-        "id": "462",
-        "text": "Which Amazon EC2 pricing model offers the MOST significant discount when compared to OnDemand Instances?",
-        "options": [
-            "A. A Partial Upfront Reserved Instances for a 1-year term.",
-            "B. All Upfront Reserved instances for a 1 year form.",
-            "C. All Upfront Reserved Instances for a 3 year term.",
-            "D. No Upfront Reserved Instances for a 3 year term."
         ]
     },
     {
@@ -4796,16 +4704,6 @@
         ]
     },
     {
-        "id": "468",
-        "text": "A user must meet compliance and software licensing requirements that state a workload must be hosted on a physical server. When Amazon EC2 instance pricing option will meet these requirements?",
-        "options": [
-            "A. Dedicated Hosts.",
-            "B. Dedicated Instances.",
-            "C. Spot Instances.",
-            "D. Reserved Instances."
-        ]
-    },
-    {
         "id": "469",
         "text": "Which of the Reserved Instance (RI) pricing models can change the attributes of the RI as long as the exchange results in the creation of RIs of equal or greater value?",
         "options": [
@@ -4834,17 +4732,6 @@
             "C. For applications that cannot have interruptions.",
             "D. For fault-tolerant flexible applications.",
             "E. For sensitive database applications."
-        ]
-    },
-    {
-        "id": "472",
-        "text": "Which AWS tools assist with estimating costs? (Select three)",
-        "options": [
-            "A. Detailed billing report.",
-            "B. Cost allocation tags.",
-            "C. AWS Simple Monthly Calculator.",
-            "D. AWS Total Cost of Ownership (TCO) Calculator.",
-            "E. Cost Estimator."
         ]
     },
     {
@@ -4980,16 +4867,6 @@
         ]
     },
     {
-        "id": "486",
-        "text": "Which AWS service is a managed NoSQL database?",
-        "options": [
-            "A. Amazon Redshift.",
-            "B. Amazon DynamoDB.",
-            "C. Amazon Aurora.",
-            "D. Amazon RDS for ManaDB."
-        ]
-    },
-    {
         "id": "487",
         "text": "Which of the following is a correct relationship between regions, Availability Zones, and edge locations?",
         "options": [
@@ -5051,26 +4928,6 @@
         ]
     },
     {
-        "id": "493",
-        "text": "What time-savings advantage is offered with the use of Amazon Rekognition?",
-        "options": [
-            "A. Amazon Rekognition provides automatic watermarking of images.",
-            "B. Amazon Rekognition provides automatic detection of objects appearing in pictures.",
-            "C. Amazon Recognition provides the ability to resize millions of images automatically.",
-            "D. Amazon Rekognition uses Amazon Mechanical Turk to allow humans to bid on object detection jobs."
-        ]
-    },
-    {
-        "id": "494",
-        "text": "Which AWS service can be used to automatically scale an application up and down without making capacity planning decisions?",
-        "options": [
-            "A. Amazon AutoScaling.",
-            "B. Amazon Redshift.",
-            "C. AWS CloudTrail.",
-            "D. AWS Lambda."
-        ]
-    },
-    {
         "id": "495",
         "text": "Amazon Relational Database Service (Amazon RDS) offers which of the following benefits over traditional database management?",
         "options": [
@@ -5078,16 +4935,6 @@
             "B. AWS manages the maintenance of the operating system.",
             "C. AWS automatically scales up instance types on demand.",
             "D. AWS manages the database type."
-        ]
-    },
-    {
-        "id": "496",
-        "text": "A company\u2019s web application currently has light dependencies on underlying components so when one component fails the entire web application fails. Applying which AWS Cloud design principle will address the current design issue?",
-        "options": [
-            "A. Implementing elasticity enabling the application to scale up or scale down as demand changes.",
-            "B. Enabling several EC2 instances to run in parallel to achieve better performance.",
-            "C. Focusing on decoupling components by isolating them and ensuring individual components can function when other components.",
-            "D. Doubling EC2 computing resources to increase system fault tolerance."
         ]
     },
     {
@@ -5152,17 +4999,6 @@
         ]
     },
     {
-        "id": "503",
-        "text": "Which of the following will enhance the security of access to the AWS Management Console\u2019? (Select TWO)",
-        "options": [
-            "A. AWS Secrets Manager.",
-            "B. AWS Certificate Manager.",
-            "C. AWS Multi-Factor Authentication (AWS MFA).",
-            "D. Security groups.",
-            "E. Password policies."
-        ]
-    },
-    {
         "id": "504",
         "text": "Which of the following features can be configured through the Amazon Virtual Private Cloud (Amazon VPC) Dashboard? (Select TWO)",
         "options": [
@@ -5216,16 +5052,6 @@
         ]
     },
     {
-        "id": "509",
-        "text": "Why is it beneficial to use Elastic Load Balancers with applications?",
-        "options": [
-            "A. They allow for the conversion from Application Load.",
-            "B. Balancers to Classic Load Balancers.",
-            "C. They are capable of handling constant changes in network traffic patterns.",
-            "D. They automatically adjust capacity. They are provided at no charge to users."
-        ]
-    },
-    {
         "id": "510",
         "text": "Which is the MINIMUM AWS Support plan that allows for one-hour target response time for support cases?",
         "options": [
@@ -5233,26 +5059,6 @@
             "B. Business.",
             "C. Developer",
             "D. Basic"
-        ]
-    },
-    {
-        "id": "511",
-        "text": "What is the lowest-cost, durable storage option for retaining database backups for immediate retrieval?",
-        "options": [
-            "A. Amazon S3.",
-            "B. Amazon Glacier.",
-            "C. Amazon EBS.",
-            "D. Amazon EC2 Instance Store."
-        ]
-    },
-    {
-        "id": "512",
-        "text": "What AWS team assists customers with accelerating cloud adoption through paid engagements in any of several specialty practice areas?",
-        "options": [
-            "A. AWS Enterprise Support.",
-            "B. AWS Solutions Architects.",
-            "C. AWS Professional Services.",
-            "D. AWS Account Managers."
         ]
     },
     {
@@ -5338,26 +5144,6 @@
         ]
     },
     {
-        "id": "521",
-        "text": "Which of the following is a shared control between the customer and AWS?",
-        "options": [
-            "A. Providing a key for Amazon S3 client-side encryption.",
-            "B. Configuration of an Amazon EC2 instance.",
-            "C. Environmental controls of physical AWS data centers.",
-            "D. Awareness."
-        ]
-    },
-    {
-        "id": "522",
-        "text": "Which type of AWS storage is ephemeral and is deleted when an instance is stopped Of terminated?",
-        "options": [
-            "A. Amazon EBS.",
-            "B. Amazon EC2 instance store.",
-            "C. Amazon EFS.",
-            "D. Amazon S3."
-        ]
-    },
-    {
         "id": "523",
         "text": "Which of the following is an advantage of consolidated billing on AWS?",
         "options": [
@@ -5406,16 +5192,6 @@
             "B. AWS CodeDeploy.",
             "C. AWS Direct Connect.",
             "D. AWS CloudFormation."
-        ]
-    },
-    {
-        "id": "528",
-        "text": "What is an advantage of deploying an application across multiple Availability Zones?",
-        "options": [
-            "A. There is a lower risk of service failure if a natural disaster causes a service disruption in a given AWS Region.",
-            "B. The application will have higher availability because it can withstand a service disruption in one Availability Zone.",
-            "C. There will be better coverage as Availability Zones are geographical^ distant and can serve a wider area.",
-            "D. There will be decreased application latency that will improve the user experience."
         ]
     },
     {
@@ -5499,17 +5275,6 @@
         ]
     },
     {
-        "id": "537",
-        "text": "Which of the following AWS services can be used to serve large amounts of online video content with the lowest possible latency? (Select TWO)",
-        "options": [
-            "A. appGateway.",
-            "B. Amazon S3.",
-            "C. Amazon Elastic File System (EFS).",
-            "D. Amazon Glacier.",
-            "E. Amazom CloudFront."
-        ]
-    },
-    {
         "id": "538",
         "text": "What can AWS edge locations be used for? (Select TWO)",
         "options": [
@@ -5518,16 +5283,6 @@
             "C. Running NoSQL database caching services.",
             "D. Reducing traffic on the server by caching responses.",
             "E. Sending notification messages to end users."
-        ]
-    },
-    {
-        "id": "539",
-        "text": "A company is planning to migrate from on-premises to the AWS Cloud. When AWS tool or service provides detailed reports on estimated cost savings after migration?",
-        "options": [
-            "A. AWS Total Cost of Ownership (TCO) Calculator.",
-            "B. Cost Explorer.",
-            "C. AWS Budgets.",
-            "D. AWS Migration Hub."
         ]
     },
     {
@@ -5817,17 +5572,6 @@
         ]
     },
     {
-        "id": "568",
-        "text": "A company wants to migrate its applications to a VPC on AWS These applications will need to access on-premises resources. What combination of actions will enable the company to accomplish this goals? (Select TWO)",
-        "options": [
-            "A. Use the AWS Service Catalog to identify a list of on-premises resources that can be migrated",
-            "B. Build a VPN connection between an on-premises device and a virtual private gateway in the new VPC",
-            "C. Use Amazon Athena to query data from the on-premises database servers",
-            "D. Connect the company\u2019s on-premises data center to AWS using AWS Direct Connect",
-            "E. Leverage Amazon CloudFront to restrict access to static web content provided through the company\u2019s on-premises web servers"
-        ]
-    },
-    {
         "id": "569",
         "text": "A Cloud Practitioner must determine if any security groups in an AWS account have been provisioned to allow unrestricted access for specific ports. What is the SIMPLEST way to do this?",
         "options": [
@@ -5910,36 +5654,6 @@
         ]
     },
     {
-        "id": "577",
-        "text": "Which AWS service would a customer use with a static website to achieve tower latency and high transfer speeds?",
-        "options": [
-            "A. AWS Lambda.",
-            "B. Amazon DynamoDB Accelerator.",
-            "C. Amazon Route 53.",
-            "D. Amazon CloudFront."
-        ]
-    },
-    {
-        "id": "578",
-        "text": "How do Amazon EC2 Auto Scaling groups help achieve high availability for a web application?",
-        "options": [
-            "A. They automatically add more instances across multiple AWS Regions based on global demand of the application.",
-            "B. They automatically add or replace instances across multiple Availability Zones when the application needs it.",
-            "C. They enable the application\u2019s stalk: content to reside closer to end users.",
-            "D. They are able to distribute incoming requests across a tier of web server instances."
-        ]
-    },
-    {
-        "id": "579",
-        "text": "Which of the following can limit Amazon Simple Storage Service (Amazon S3) bucket access to specific users?",
-        "options": [
-            "A. A public and private key-pair.",
-            "B. Amazon Inspector.",
-            "C. AWS Identity and Access Management (IAM) policies.",
-            "D. Security Groups."
-        ]
-    },
-    {
         "id": "580",
         "text": "How should a customer forecast the future costs for running a new web application?",
         "options": [
@@ -5970,17 +5684,6 @@
         ]
     },
     {
-        "id": "583",
-        "text": "Under the shared responsibility model which of the following areas are the customer\u2019s responsibility? (Select TWO)",
-        "options": [
-            "A. Firmware upgrades of network infrastructure.",
-            "B. Patching of operating systems.",
-            "C. Patching of the underlying hypervisor.",
-            "D. Physical security of data centers.",
-            "E. Configuration of the security group."
-        ]
-    },
-    {
         "id": "584",
         "text": "A company is looking for a scalable data warehouse solution. Which of the following AWS solutions would meet the company\u2019s needs?",
         "options": [
@@ -5999,17 +5702,6 @@
             "C. Amazon CloudFront.",
             "D. AWS Storage Gateway.",
             "E. Amazon Connect."
-        ]
-    },
-    {
-        "id": "586",
-        "text": "What are the advantages of the AWS Cloud (Select TWO)",
-        "options": [
-            "A. Fixed rate monthly cost.",
-            "B. No need to guess capacity requirements.",
-            "C. Increased speed to market.",
-            "D. Increased upfront capital expenditure.",
-            "E. Physical access to cloud data centers."
         ]
     },
     {
@@ -6054,17 +5746,6 @@
         ]
     },
     {
-        "id": "591",
-        "text": "Which of the following are advantages of AWS consolidated billing? (Choose two)",
-        "options": [
-            "A. The ability to receive one bill for multiple accounts.",
-            "B. Service limits increasing by default in all accounts.",
-            "C. A fixed discount on the monthly bill.",
-            "D. Potential volume discounts, as usage in all accounts is combined.",
-            "E. The automatic extension of the master account\u2019s AWS support plan to all accounts."
-        ]
-    },
-    {
         "id": "592",
         "text": "A company is considering using AWS for a self-hosted database that requires a nightly shutdown for maintenance and cost-saving purposes. Which service should the company use?",
         "options": [
@@ -6075,26 +5756,6 @@
         ]
     },
     {
-        "id": "593",
-        "text": "The use of what AWS feature or service allows companies to track and categorize spending on a detailed level?",
-        "options": [
-            "A. Cost allocation tags",
-            "B. Consolidated billing",
-            "C. AWS Budgets",
-            "D. AWS Marketplace"
-        ]
-    },
-    {
-        "id": "594",
-        "text": "Which service stores objects, provides real-time access to those objects, and offers versioning and lifecycle capabilities?",
-        "options": [
-            "A. Amazon Glacier",
-            "B. AWS Storage Gateway",
-            "C. Amazon S3",
-            "D. Amazon EBS"
-        ]
-    },
-    {
         "id": "595",
         "text": "What AWS team assists customers with accelerating cloud adoption through paid engagements in any of several specialty practice area ?",
         "options": [
@@ -6102,130 +5763,6 @@
             "B. AWS Solutions Architects",
             "C. AWS Professional Services",
             "D. AWS Account Managers"
-        ]
-    },
-    {
-        "id": "596",
-        "text": "A customer would like to design and build a new workload on AWS Cloud but does not have the AWS-related software technical expertise in-house. <br/>Which of the following AWS programs can a customer take advantage of to achieve that outcome?",
-        "options": [
-            "A. AWS Partner Network Technology Partners",
-            "B. AWS Marketplace",
-            "C. AWS Partner Network Consulting Partners",
-            "D. AWS Service Catalog"
-        ]
-    },
-    {
-        "id": "597",
-        "text": "Distributing workloads across multiple Availability Zones supports which cloud architecture design principle?",
-        "options": [
-            "A. Implement automation.",
-            "B. Design for agility.",
-            "C. Design for failure.",
-            "D. Implement elasticity."
-        ]
-    },
-    {
-        "id": "598",
-        "text": "Which AWS services can host a Microsoft SQL Server database? (Select TWO)",
-        "options": [
-            "A. Amazon EC2",
-            "B. Amazon Relational Database Service (Amazon RDS)",
-            "C. Amazon Aurora",
-            "D. Amazon Redshift",
-            "E. Amazon S3"
-        ]
-    },
-    {
-        "id": "599",
-        "text": "Which of the following inspects AWS environments to find opportunities that can save money for users and also improve system performance ?",
-        "options": [
-            "A. AWS Cost Explorer",
-            "B. AWS Trusted Advisor",
-            "C. Consolidated billing",
-            "D. Detailed billing"
-        ]
-    },
-    {
-        "id": "600",
-        "text": "Which of the following Amazon EC2 pricing models allow customers to use existing server-bound software license ?",
-        "options": [
-            "A. Spot Instances",
-            "B. Reserved Instances",
-            "C. Dedicated Hosts",
-            "D. On-Demand Instances"
-        ]
-    },
-    {
-        "id": "601",
-        "text": "Which AWS characteristics make AWS cost effective for a workload with dynamic user demand? (Select TWO)",
-        "options": [
-            "A. High availability",
-            "B. Shared security model",
-            "C. Elasticity",
-            "D. Pay-as-you-go pricing",
-            "E. Reliability"
-        ]
-    },
-    {
-        "id": "602",
-        "text": "Which service enables risk auditing by continuously monitoring and logging account activity, including user actions in the AWS Management Console and AWS SDKs?",
-        "options": [
-            "A. Amazon CloudWatch",
-            "B. AWS CloudTrail",
-            "C. AWS Config",
-            "D. AWS Health"
-        ]
-    },
-    {
-        "id": "603",
-        "text": "Which of the following are characteristics of Amazon S3? (Select TWO.)",
-        "options": [
-            "A. A global file system",
-            "B. An object store",
-            "C. A local file store",
-            "D. A network file system",
-            "E. A durable storage system"
-        ]
-    },
-    {
-        "id": "604",
-        "text": "Which services can be used across hybrid AWS Cloud architectures? (Select TWO.)",
-        "options": [
-            "A. Amazon Route 53",
-            "B. Virtual Private Gateway",
-            "C. Classic Load Balancer",
-            "D. Auto Scaling",
-            "E. Amazon CloudWatch default metrics"
-        ]
-    },
-    {
-        "id": "605",
-        "text": "What costs are included when comparing AWS Total Cost of Ownership (TCO) with on-premises TCO?",
-        "options": [
-            "A. Project management",
-            "B. Antivirus software licensing",
-            "C. Data center security",
-            "D. Software development"
-        ]
-    },
-    {
-        "id": "606",
-        "text": "A company is considering using AWS for a self-hosted database that requires a nightly shutdown for maintenance and cost-saving purposes. <br/> Which service should the company use?",
-        "options": [
-            "A. Amazon Redshift",
-            "B. Amazon DynamoDB",
-            "C. Amazon Elastic Compute Cloud (Amazon EC2) with Amazon EC2 instance store",
-            "D. Amazon EC2 with Amazon Elastic Block Store (Amazon EBS)"
-        ]
-    },
-    {
-        "id": "607",
-        "text": "Which of the following is a correct relationship between regions, Availability Zones, and edge locations?",
-        "options": [
-            "A. Data centers contain regions.",
-            "B. Regions contain Availability Zones.",
-            "C. Availability Zones contain edge locations.",
-            "D. Edge locations contain regions."
         ]
     },
     {
@@ -6240,190 +5777,6 @@
         ]
     },
     {
-        "id": "609",
-        "text": "Which of the following are advantages of AWS consolidated billing? (Select TWO.)",
-        "options": [
-            "A. The ability to receive one bill for multiple accounts",
-            "B. Service limits increasing by default in all accounts",
-            "C. A fixed discount on the monthly bill",
-            "D. Potential volume discounts, as usage in all accounts is combined",
-            "E. The automatic extension of the master account's AWS support plan to all accounts"
-        ]
-    },
-    {
-        "id": "610",
-        "text": "Which of the following Reserved Instance (RI) pricing models provides the highest average savings compared to On-Demand pricing?",
-        "options": [
-            "A. One-year, No Upfront, Standard RI pricing",
-            "B. One-year, All Upfront, Convertible RI pricing",
-            "C. Three-year, All Upfront, Standard RI pricing",
-            "D. Three-year, No Upfront, Convertible RI pricing"
-        ]
-    },
-    {
-        "id": "611",
-        "text": "Compared with costs in traditional and virtualized data centers, AWS has:",
-        "options": [
-            "A. greater variable costs and greater upfront costs.",
-            "B. fixed usage costs and lower upfront costs.",
-            "C. lower variable costs and greater upfront costs.",
-            "D. lower variable costs and lower upfront costs."
-        ]
-    },
-    {
-        "id": "612",
-        "text": "A characteristic of edge locations is that they:",
-        "options": [
-            "A. host Amazon EC2 instances closer to users.",
-            "B. help lower latency and improve performance for users.",
-            "C. cache frequently changing data without reaching the origin server.",
-            "D. refresh data changes daily."
-        ]
-    },
-    {
-        "id": "613",
-        "text": "Which of the following can limit Amazon Storage Service (Amazon S3) bucket access to specific users?",
-        "options": [
-            "A. A public and private key-pair",
-            "B. Amazon Inspector",
-            "C. AWS Identity and Access Management (IAM) policies",
-            "D. Security Groups"
-        ]
-    },
-    {
-        "id": "614",
-        "text": "Which of the following security-related actions are available at no cost?",
-        "options": [
-            "A. Calling AWS Support",
-            "B. Contacting AWS Professional Services to request a workshop",
-            "C. Accessing forums, blogs, and whitepapers",
-            "D. Attending AWS classes at a local university"
-        ]
-    },
-    {
-        "id": "615",
-        "text": "Which of the Reserved Instance (RI) pricing models can change the attributes of the RI as long as the exchange results in the creation of RIs of equal or greater value?",
-        "options": [
-            "A. Dedicated RIs",
-            "B. Scheduled RIs",
-            "C. Convertible RIs",
-            "D. Standard RIs"
-        ]
-    },
-    {
-        "id": "616",
-        "text": "Which AWS feature will reduce the customer's total cost of ownership (TCO)?",
-        "options": [
-            "A. Shared responsibility security model",
-            "B. Single tenancy",
-            "C. Elastic computing",
-            "D. Encryption"
-        ]
-    },
-    {
-        "id": "617",
-        "text": "Which of the following services will automatically scale with an expected increase in web traffic?",
-        "options": [
-            "A. AWS CodePipeline",
-            "B. Elastic Load Balancing",
-            "C. Amazon EBS",
-            "D. AWS Direct Connect"
-        ]
-    },
-    {
-        "id": "618",
-        "text": "Where are AWS compliance documents, such as an SOC 1 report, located?",
-        "options": [
-            "A. Amazon Inspector",
-            "B. AWS CloudTrail",
-            "C. AWS Artifact",
-            "D. AWS Certificate Manager"
-        ]
-    },
-    {
-        "id": "619",
-        "text": "Under the AWS shared responsibility model, which of the following activities are the customer's responsibility? (Select TWO.)",
-        "options": [
-            "A. Patching operating system components for Amazon Relational Database Server (Amazon RDS)",
-            "B. Encrypting data on the client-side",
-            "C. Training the data center staff",
-            "D. Configuring Network Access Control Lists (ACL)",
-            "E. Maintaining environmental controls within a data center"
-        ]
-    },
-    {
-        "id": "620",
-        "text": "Which is a recommended pattern for designing a highly available architecture on AWS?",
-        "options": [
-            "A. Ensure that components have low-latency network connectivity.",
-            "B. Run enough Amazon EC2 instances to operate at peak load.",
-            "C. Ensure that the application is designed to accommodate failure of any single component.",
-            "D. Use a monolithic application that handles all operations."
-        ]
-    },
-    {
-        "id": "621",
-        "text": "According to best practices, how should an application be designed to run in the AWS Cloud?",
-        "options": [
-            "A. Use tightly coupled components.",
-            "B. Use loosely coupled components.",
-            "C. Use infrequently coupled components.",
-            "D. Use frequently coupled components."
-        ]
-    },
-    {
-        "id": "622",
-        "text": "AWS supports which of the following methods to add security to Identity and Access Management (IAM) users? (Select TWO.)",
-        "options": [
-            "A. Implementing Amazon Rekognition",
-            "B. Using AWS Shield-protected resources",
-            "C. Blocking access with Security Groups",
-            "D. Using Multi-Factor Authentication (MFA)",
-            "E. Enforcing password strength and expiration"
-        ]
-    },
-    {
-        "id": "623",
-        "text": "Which AWS services should be used for read/write of constantly changing data? (Select TWO.)",
-        "options": [
-            "A. Amazon Glacier",
-            "B. Amazon RDS",
-            "C. AWS Snowball",
-            "D. Amazon Redshift",
-            "E. Amazon EFS"
-        ]
-    },
-    {
-        "id": "624",
-        "text": "What is one of the advantages of the Amazon Relational Database Service (Amazon RDS)?",
-        "options": [
-            "A. It simplifies relational database administration tasks.",
-            "B. It provides 99.99999999999% reliability and durability.",
-            "C. It automatically scales databases for loads.",
-            "D. It enabled users to dynamically adjust CPU and RAM resources."
-        ]
-    },
-    {
-        "id": "625",
-        "text": "A customer needs to run a MySQL database that easily scales.<br/>Which AWS service should they use?",
-        "options": [
-            "A. Amazon Aurora",
-            "B. Amazon Redshift",
-            "C. Amazon DynamoDB",
-            "D. Amazon ElastiCache"
-        ]
-    },
-    {
-        "id": "626",
-        "text": "Which of the following components of the AWS Global Infrastructure consists of one or more discrete data centers interconnected through low latency links?",
-        "options": [
-            "A. Availability Zone",
-            "B. Edge location",
-            "C. Region",
-            "D. Private networking"
-        ]
-    },
-    {
         "id": "627",
         "text": "Which of the following is a shared control between the customer and AWS?",
         "options": [
@@ -6431,26 +5784,6 @@
             "B. Configuration of an Amazon EC2 instance",
             "C. Environmental controls of physical AWS data centers",
             "D. Awareness and training"
-        ]
-    },
-    {
-        "id": "628",
-        "text": "How many Availability Zones should compute resources be provisioned across to achieve high availability?",
-        "options": [
-            "A. A minimum of one",
-            "B. A minimum of two",
-            "C. A minimum of three",
-            "D. A minimum of four or more"
-        ]
-    },
-    {
-        "id": "629",
-        "text": "One of the advantages to moving infrastructure from an on-premises data center to the AWS Cloud is:",
-        "options": [
-            "A. it allows the business to eliminate IT bills.",
-            "B. it allows the business to put a server in each customer's data center.",
-            "C. it allows the business to focus on business activities.",
-            "D. it allows the business to leave servers unpatched."
         ]
     },
     {
@@ -6464,178 +5797,6 @@
         ]
     },
     {
-        "id": "631",
-        "text": "Which AWS IAM feature allows developers to access AWS services through the AWS CLI?",
-        "options": [
-            "A. API keys",
-            "B. Access keys",
-            "C. User names/Passwords",
-            "D. SSH keys"
-        ]
-    },
-    {
-        "id": "632",
-        "text": "Which of the following is a fast and reliable NoSQL database service?",
-        "options": [
-            "A. Amazon Redshift",
-            "B. Amazon RDS",
-            "C. Amazon DynamoDB",
-            "D. Amazon S3"
-        ]
-    },
-    {
-        "id": "633",
-        "text": "What is an example of agility in the AWS Cloud?",
-        "options": [
-            "A. Access to multiple instance types",
-            "B. Access to managed services",
-            "C. Using Consolidated Billing to produce one bill",
-            "D. Decreased acquisition time for new compute resources"
-        ]
-    },
-    {
-        "id": "634",
-        "text": "Which service should a customer use to consolidate and centrally manage multiple AWS accounts?",
-        "options": [
-            "A. AWS IAM",
-            "B. AWS Organizations",
-            "C. AWS Schema Conversion Tool",
-            "D. AWS Config"
-        ]
-    },
-    {
-        "id": "635",
-        "text": "What approach to transcoding a large number of individual video files adheres to AWS architecture principles?",
-        "options": [
-            "A. Using many instances in parallel",
-            "B. Using a single large instance during off-peak hours",
-            "C. Using dedicated hardware",
-            "D. Using a large GPU instance type"
-        ]
-    },
-    {
-        "id": "636",
-        "text": "For which auditing process does AWS have sole responsibility?",
-        "options": [
-            "A. AWS IAM policies",
-            "B. Physical security",
-            "C. Amazon S3 bucket policies",
-            "D. AWS CloudTrail Logs"
-        ]
-    },
-    {
-        "id": "637",
-        "text": "Which feature of the AWS Cloud will support an international company's requirement for low latency to all of its customers?",
-        "options": [
-            "A. Fault tolerance",
-            "B. Global reach",
-            "C. Pay-as-you-go pricing",
-            "D. High availability"
-        ]
-    },
-    {
-        "id": "638",
-        "text": "Which of the following is the customer's responsibility under the AWS shared responsibility model?",
-        "options": [
-            "A. Patching underlying infrastructure",
-            "B. Physical security",
-            "C. Patching Amazon EC2 instances",
-            "D. Patching network infrastructure"
-        ]
-    },
-    {
-        "id": "639",
-        "text": "A customer is using multiple AWS accounts with separate billing. <br/>How can the customer take advantage of volume discounts with minimal impact to the AWS resources?",
-        "options": [
-            "A. Create one global AWS account and move all AWS resources to that account.",
-            "B. Sign up for three years of Reserved Instance pricing up front.",
-            "C. Use the consolidated billing feature from AWS Organizations.",
-            "D. Sign up for the AWS Enterprise support plan to get volume discounts."
-        ]
-    },
-    {
-        "id": "640",
-        "text": "Which of the following are features of Amazon CloudWatch Logs? (Select TWO.)",
-        "options": [
-            "A. Summaries by Amazon Simple Notification Service (Amazon SNS)",
-            "B. Free Amazon Elasticsearch Service analytics",
-            "C. Provided at no charge",
-            "D. Real-time monitoring",
-            "E. Adjustable retention"
-        ]
-    },
-    {
-        "id": "641",
-        "text": "Which of the following is an AWS managed Domain Name System (DNS) web service?",
-        "options": [
-            "A. Amazon Route 53",
-            "B. Amazon Neptune",
-            "C. Amazon SageMaker",
-            "D. Amazon Lightsail"
-        ]
-    },
-    {
-        "id": "642",
-        "text": "A customer is deploying a new application and needs to choose an AWS Region. <br/>Which of the following factors could influence the customer's decision? (Select TWO.)",
-        "options": [
-            "A. Reduced latency to users",
-            "B. The application's presentation in the local language",
-            "C. Data sovereignty compliance",
-            "D. Cooling costs in hotter climates",
-            "E. Proximity to the customer's office for on-site visits"
-        ]
-    },
-    {
-        "id": "643",
-        "text": "Which storage service can be used as a low-cost option for hosting static websites?",
-        "options": [
-            "A. Amazon Glacier",
-            "B. Amazon DynamoDB",
-            "C. Amazon Elastic File System (Amazon EFS)",
-            "D. Amazon Simple Storage Service (Amazon S3)"
-        ]
-    },
-    {
-        "id": "644",
-        "text": "Which Amazon EC2 instance pricing model can provide discounts of up to 90%?",
-        "options": [
-            "A. Reserved Instances",
-            "B. On-Demand",
-            "C. Dedicated Hosts",
-            "D. Spot Instances"
-        ]
-    },
-    {
-        "id": "645",
-        "text": "What is the AWS customer responsible for according to the AWS shared responsibility model?",
-        "options": [
-            "A. Physical access controls",
-            "B. Data encryption",
-            "C. Secure disposal of storage devices",
-            "D. Environmental risk management"
-        ]
-    },
-    {
-        "id": "646",
-        "text": "Which of the following AWS Cloud services can be used to run a customer-managed relational database?",
-        "options": [
-            "A. Amazon EC2",
-            "B. Amazon Route 53",
-            "C. Amazon ElastiCache",
-            "D. Amazon DynamoDB"
-        ]
-    },
-    {
-        "id": "647",
-        "text": "A company is looking for a scalable data warehouse solution. <br/> Which of the following AWS solutions would meet the company's needs?",
-        "options": [
-            "A. Amazon Simple Storage Service (Amazon S3)",
-            "B. Amazon DynamoDB",
-            "C. Amazon Kinesis",
-            "D. Amazon Redshift"
-        ]
-    },
-    {
         "id": "648",
         "text": "Which statement best describes Elastic Load Balancing?",
         "options": [
@@ -6643,27 +5804,6 @@
             "B. It distributes incoming application traffic across one or more Amazon EC2 instances.",
             "C. It collects metrics on connected Amazon EC2 instances.",
             "D. It automatically adjusts the number of Amazon EC2 instances to support incoming traffic."
-        ]
-    },
-    {
-        "id": "649",
-        "text": "Which of the following are valid ways for a customer to interact with AWS services? (Select TWO.)",
-        "options": [
-            "A. Command line interface",
-            "B. On-premises",
-            "C. Software Development Kits",
-            "D. Software-as-a-service",
-            "E. Hybrid"
-        ]
-    },
-    {
-        "id": "650",
-        "text": "The AWS Cloud's multiple Regions are an example of:",
-        "options": [
-            "A. agility.",
-            "B. global infrastructure.",
-            "C. elasticity.",
-            "D. pay-as-you-go pricing."
         ]
     },
     {
@@ -6678,381 +5818,6 @@
         ]
     },
     {
-        "id": "652",
-        "text": "Web servers running on Amazon EC2 access a legacy application running in a corporate data center. <br/> What term would describe this model?",
-        "options": [
-            "A. Cloud-native",
-            "B. Partner network",
-            "C. Hybrid architecture",
-            "D. Infrastructure as a service"
-        ]
-    },
-    {
-        "id": "653",
-        "text": "What is the benefit of using AWS managed services, such as Amazon ElastiCache and Amazon Relational Database Service (Amazon RDS)?",
-        "options": [
-            "A. They require the customer to monitor and replace failing instances.",
-            "B. They have better performance than customer-managed services.",
-            "C. They simplify patching and updating underlying OSs.",
-            "D. They do not require the customer to optimize instance type or size selections."
-        ]
-    },
-    {
-        "id": "654",
-        "text": "Which service provides a virtually unlimited amount of online highly durable object storage?",
-        "options": [
-            "A. Amazon Redshift",
-            "B. Amazon Elastic File System (Amazon EFS)",
-            "C. Amazon Elastic Container Service (Amazon ECS)",
-            "D. Amazon S3"
-        ]
-    },
-    {
-        "id": "655",
-        "text": "Which of the following Identity and Access Management (IAM) entities is associated with an access key ID and secret access key when using AWS Command Line Interface (AWS CLI)?",
-        "options": [
-            "A. IAM group",
-            "B. IAM user",
-            "C. IAM role",
-            "D. IAM policy"
-        ]
-    },
-    {
-        "id": "656",
-        "text": "Which of the following security-related services does AWS offer? (Select TWO.)",
-        "options": [
-            "A. Multi-factor authentication physical tokens",
-            "B. AWS Trusted Advisor security checks",
-            "C. Data encryption",
-            "D. Automated penetration testing",
-            "E. Amazon S3 copyrighted content detection"
-        ]
-    },
-    {
-        "id": "657",
-        "text": "Which AWS managed service is used to host databases?",
-        "options": [
-            "A. AWS Batch",
-            "B. AWS Artifact",
-            "C. AWS Data Pipeline",
-            "D. Amazon RDS"
-        ]
-    },
-    {
-        "id": "658",
-        "text": "Which AWS service provides a simple and scalable shared file storage solution for use with Linux-based AWS and on-premises servers?",
-        "options": [
-            "A. Amazon S3",
-            "B. Amazon Glacier",
-            "C. Amazon EBS",
-            "D. Amazon EFS"
-        ]
-    },
-    {
-        "id": "659",
-        "text": "When architecting cloud applications, which of the following are a key design principle?",
-        "options": [
-            "A. Use the largest instance possible",
-            "B. Provision capacity for peak load",
-            "C. Use the Scrum development process",
-            "D. Implement elasticity"
-        ]
-    },
-    {
-        "id": "660",
-        "text": "Which AWS service should be used for long-term, low-cost storage of data backups?",
-        "options": [
-            "A. Amazon RDS",
-            "B. Amazon Glacier",
-            "C. AWS Snowball",
-            "D. AWS EBS"
-        ]
-    },
-    {
-        "id": "661",
-        "text": "Which task is AWS responsible for in the shared responsibility model for security and compliance?",
-        "options": [
-            "A. Granting access to individuals and services",
-            "B. Encrypting data in transit",
-            "C. Updating Amazon EC2 host firmware",
-            "D. Updating operating systems"
-        ]
-    },
-    {
-        "id": "662",
-        "text": "Where should a company go to search software listings from independent software vendors to find, test, buy and deploy software that runs on AWS?",
-        "options": [
-            "A. AWS Marketplace",
-            "B. Amazon Lumberyard",
-            "C. AWS Artifact",
-            "D. Amazon CloudSearch"
-        ]
-    },
-    {
-        "id": "663",
-        "text": "Which of the following is a benefit of using the AWS Cloud?",
-        "options": [
-            "A. Permissive security removes the administrative burden.",
-            "B. Ability to focus on revenue-generating activities.",
-            "C. Control over cloud network hardware.",
-            "D. Choice of specific cloud hardware vendors."
-        ]
-    },
-    {
-        "id": "664",
-        "text": "When performing a cost analysis that supports physical isolation of a customer workload, which compute hosting model should be accounted for in the Total Cost of Ownership (TCO)?",
-        "options": [
-            "A. Dedicated Hosts",
-            "B. Reserved Instances",
-            "C. On-Demand Instances",
-            "D. No Upfront Reserved Instances"
-        ]
-    },
-    {
-        "id": "665",
-        "text": "Which AWS service provides the ability to manage infrastructure as code?",
-        "options": [
-            "A. AWS CodePipeline",
-            "B. AWS CodeDeploy",
-            "C. AWS Direct Connect",
-            "D. AWS CloudFormation"
-        ]
-    },
-    {
-        "id": "666",
-        "text": "If a customer needs to audit the change management of AWS resources, which of the following AWS services should the customer use?",
-        "options": [
-            "A. AWS Config",
-            "B. AWS Trusted Advisor",
-            "C. Amazon CloudWatch",
-            "D. Amazon Inspector"
-        ]
-    },
-    {
-        "id": "667",
-        "text": "What is Amazon CloudWatch?",
-        "options": [
-            "A. A code repository with customizable build and team commit features.",
-            "B. A metrics repository with customizable notification thresholds and channels.",
-            "C. A security configuration repository with threat analytics.",
-            "D. A rule repository of a web application firewall with automated vulnerability prevention features."
-        ]
-    },
-    {
-        "id": "668",
-        "text": "Which service allows a company with multiple AWS accounts to combine its usage to obtain volume discounts?",
-        "options": [
-            "A. AWS Server Migration Service",
-            "B. AWS Organizations",
-            "C. AWS Budgets",
-            "D. AWS Trusted Advisor"
-        ]
-    },
-    {
-        "id": "669",
-        "text": "Which of the following services could be used to deploy an application to servers running on-premises? (Select TWO.)",
-        "options": [
-            "A. AWS Elastic Beanstalk",
-            "B. AWS OpsWorks",
-            "C. AWS CodeDeploy",
-            "D. AWS Batch",
-            "E. AWS X-Ray"
-        ]
-    },
-    {
-        "id": "670",
-        "text": "Which Amazon EC2 pricing model adjusts based on supply and demand of EC2 instances?",
-        "options": [
-            "A. On-Demand Instances",
-            "B. Reserved Instances",
-            "C. Spot Instances",
-            "D. Convertible Reserved Instances"
-        ]
-    },
-    {
-        "id": "671",
-        "text": "Which design principles for cloud architecture are recommended when re-architecting a large monolithic application? (Select TWO.)",
-        "options": [
-            "A. Use manual monitoring.",
-            "B. Use fixed servers.",
-            "C. Implement loose coupling.",
-            "D. Rely on individual components.",
-            "E. Design for scalability."
-        ]
-    },
-    {
-        "id": "672",
-        "text": "Which is the MINIMUM AWS Support plan that allows for one-hour target response time for support cases?",
-        "options": [
-            "A. Enterprise",
-            "B. Business",
-            "C. Developer",
-            "D. Basic"
-        ]
-    },
-    {
-        "id": "673",
-        "text": "Where can AWS compliance and certification reports be downloaded?",
-        "options": [
-            "A. AWS Artifact",
-            "B. AWS Concierge",
-            "C. AWS Certificate Manager",
-            "D. AWS Trusted Advisor"
-        ]
-    },
-    {
-        "id": "674",
-        "text": "Which AWS service provides a customized view of the health of specific AWS services that power a customer's workloads running on AWS?",
-        "options": [
-            "A. AWS Service Health Dashboard",
-            "B. AWS X-Ray",
-            "C. AWS Personal Health Dashboard",
-            "D. Amazon CloudWatch"
-        ]
-    },
-    {
-        "id": "675",
-        "text": "Which of the following is an advantage of consolidated billing on AWS?",
-        "options": [
-            "A. Volume pricing qualification",
-            "B. Shared access permissions",
-            "C. Multiple bills per account",
-            "D. Eliminates the need for tagging"
-        ]
-    },
-    {
-        "id": "676",
-        "text": "Which of the following steps should be taken by a customer when conducting penetration testing on AWS?",
-        "options": [
-            "A. Conduct penetration testing using Amazon Inspector, and then notify AWS support.",
-            "B. Request and wait for approval from the customer's internal security team, and then conduct testing.",
-            "C. Notify AWS support, and then conduct testing immediately.",
-            "D. Request and wait for approval from AWS support, and then conduct testing."
-        ]
-    },
-    {
-        "id": "677",
-        "text": "Which of the following AWS features enables a user to launch a pre-configured Amazon Elastic Compute Cloud (Amazon EC2) instance?",
-        "options": [
-            "A. Amazon Elastic Block Store (Amazon EBS)",
-            "B. Amazon Machine Image",
-            "C. Amazon EC2 Systems Manager",
-            "D. Amazon AppStream 2.0"
-        ]
-    },
-    {
-        "id": "678",
-        "text": "How would an AWS customer easily apply common access controls to a large set of users?",
-        "options": [
-            "A. Apply an IAM policy to an IAM group.",
-            "B. Apply an IAM policy to an IAM role.",
-            "C. Apply the same IAM policy to all IAM users with access to the same workload.",
-            "D. Apply an IAM policy to an Amazon Cognito user pool."
-        ]
-    },
-    {
-        "id": "679",
-        "text": "Which AWS Cost Management tool allows you to view the most granular data about your AWS bill?",
-        "options": [
-            "A. AWS Cost Explorer",
-            "B. AWS Budgets",
-            "C. AWS Cost and Usage report",
-            "D. AWS Billing dashboard"
-        ]
-    },
-    {
-        "id": "680",
-        "text": "Which of the following can an AWS customer use to launch a new Amazon Relational Database Service (Amazon RDS) cluster? (Select TWO.)",
-        "options": [
-            "A. AWS Concierge",
-            "B. AWS CloudFormation",
-            "C. Amazon Simple Storage Service (Amazon S3)",
-            "D. Amazon EC2 Auto Scaling",
-            "E. AWS Management Console"
-        ]
-    },
-    {
-        "id": "681",
-        "text": "Which of the following is an AWS Cloud architecture design principle?",
-        "options": [
-            "A. Implement single points of failure.",
-            "B. Implement loose coupling.",
-            "C. Implement monolithic design.",
-            "D. Implement vertical scaling."
-        ]
-    },
-    {
-        "id": "682",
-        "text": "Which of the following security measures protect access to an AWS account? (Select TWO.)",
-        "options": [
-            "A. Enable AWS CloudTrail.",
-            "B. Grant least privilege access to IAM users.",
-            "C. Create one IAM user and share with many developers and users.",
-            "D. Enable Amazon CloudFront.",
-            "E. Activate multi-factor authentication (MFA) for privileged users."
-        ]
-    },
-    {
-        "id": "683",
-        "text": "Which service provides a hybrid storage service that enables on-premises applications to seamlessly use cloud storage?",
-        "options": [
-            "A. Amazon Glacier",
-            "B. AWS Snowball",
-            "C. AWS Storage Gateway",
-            "D. Amazon Elastic Block Storage (Amazon EBS)"
-        ]
-    },
-    {
-        "id": "684",
-        "text": "Which of the following services falls under the responsibility of the customer to maintain operating system configuration, security patching, and networking?",
-        "options": [
-            "A. Amazon RDS",
-            "B. Amazon EC2",
-            "C. Amazon ElastiCache",
-            "D. AWS Fargate"
-        ]
-    },
-    {
-        "id": "685",
-        "text": "Which of the following is an important architectural design principle when designing cloud applications?",
-        "options": [
-            "A. Use multiple Availability Zones.",
-            "B. Use tightly coupled components.",
-            "C. Use open source software.",
-            "D. Provision extra capacity."
-        ]
-    },
-    {
-        "id": "686",
-        "text": "Which AWS support plan includes a dedicated Technical Account Manager?",
-        "options": [
-            "A. Developer",
-            "B. Enterprise",
-            "C. Business",
-            "D. Basic"
-        ]
-    },
-    {
-        "id": "687",
-        "text": "Amazon Relational Database Service (Amazon RDS) offers which of the following benefits over traditional database management?",
-        "options": [
-            "A. AWS manages the data stored in Amazon RDS tables.",
-            "B. AWS manages the maintenance of the operating system.",
-            "C. AWS automatically scales up instance types on demand.",
-            "D. AWS manages the database type."
-        ]
-    },
-    {
-        "id": "688",
-        "text": "Which service is best for storing common database query results, which helps to alleviate database access load?",
-        "options": [
-            "A. Amazon Machine Learning",
-            "B. Amazon SQS",
-            "C. Amazon ElastiCache",
-            "D. Amazon EC2 Instance Store"
-        ]
-    },
-    {
         "id": "689",
         "text": "Which of the following is a component of the shared responsibility model managed entirely by AWS?",
         "options": [
@@ -7063,295 +5828,6 @@
         ]
     },
     {
-        "id": "690",
-        "text": "Which options does AWS make available for customers who want to learn about security in the cloud in an instructor-led setting? (Select TWO.)",
-        "options": [
-            "A. AWS Trusted Advisor",
-            "B. AWS Online Tech Talks",
-            "C. AWS Blog",
-            "D. AWS Forums",
-            "E. AWS Classroom Training"
-        ]
-    },
-    {
-        "id": "691",
-        "text": "Which of the following features can be configured through the Amazon Virtual Private Cloud (Amazon VPC) Dashboard? (Select TWO.)",
-        "options": [
-            "A. Amazon CloudFront distributions",
-            "B. Amazon Route 53",
-            "C. Security Groups",
-            "D. Subnets",
-            "E. Elastic Load Balancing"
-        ]
-    },
-    {
-        "id": "692",
-        "text": "If each department within a company has its own AWS account, what is one way to enable consolidated billing?",
-        "options": [
-            "A. Use AWS Budgets on each account to pay only to budget.",
-            "B. Contact AWS Support for a monthly bill.",
-            "C. Create an AWS Organization from the payer account and invite the other accounts to join.",
-            "D. Put all invoices into one Amazon Simple Storage Service (Amazon S3) bucket, load data into Amazon Redshift, and then run a billing report."
-        ]
-    },
-    {
-        "id": "693",
-        "text": "How do customers benefit from Amazon's massive economies of scale?",
-        "options": [
-            "A. Periodic price reductions as the result of Amazon's operational efficiencies",
-            "B. New Amazon EC2 instance types providing the latest hardware",
-            "C. The ability to scale up and down when needed",
-            "D. Increased reliability in the underlying hardware of Amazon EC2 instances"
-        ]
-    },
-    {
-        "id": "694",
-        "text": "Which AWS services can be used to gather information about AWS account activity? (Select TWO.)",
-        "options": [
-            "A. Amazon CloudFront",
-            "B. AWS Cloud9",
-            "C. AWS CloudTrail",
-            "D. AWS CloudHSM",
-            "E. Amazon CloudWatch"
-        ]
-    },
-    {
-        "id": "695",
-        "text": "Which of the following common IT tasks can AWS cover to free up company IT resources? (Select TWO.)",
-        "options": [
-            "A. Patching databases software",
-            "B. Testing application releases",
-            "C. Backing up databases",
-            "D. Creating database schema",
-            "E. Running penetration tests"
-        ]
-    },
-    {
-        "id": "696",
-        "text": "In which scenario should Amazon EC2 Spot Instances be used?",
-        "options": [
-            "A. A company wants to move its main website to AWS from an on-premises web server.",
-            "B. A company has a number of application services whose Service Level Agreement (SLA) requires 99.999% uptime.",
-            "C. A company's heavily used legacy database is currently running on-premises.",
-            "D. A company has a number of infrequent, interruptible jobs that are currently using On-Demand Instances."
-        ]
-    },
-    {
-        "id": "697",
-        "text": "Which AWS feature should a customer leverage to achieve high availability of an application?",
-        "options": [
-            "A. AWS Direct Connect",
-            "B. Availability Zones",
-            "C. Data centers",
-            "D. Amazon Virtual Private Cloud (Amazon VPC)"
-        ]
-    },
-    {
-        "id": "698",
-        "text": "Which is the minimum AWS Support plan that includes Infrastructure Event Management without additional costs?",
-        "options": [
-            "A. Enterprise",
-            "B. Business",
-            "C. Developer",
-            "D. Basic"
-        ]
-    },
-    {
-        "id": "699",
-        "text": "Which AWS service can serve a static website?",
-        "options": [
-            "A. Amazon S3",
-            "B. Amazon Route 53",
-            "C. Amazon QuickSight",
-            "D. AWS X-Ray"
-        ]
-    },
-    {
-        "id": "700",
-        "text": "How does AWS shorten the time to provision IT resources?",
-        "options": [
-            "A. It supplies an online IT ticketing platform for resource requests.",
-            "B. It supports automatic code validation services.",
-            "C. It provides the ability to programmatically provision existing resources.",
-            "D. It automates the resource request process from a company's IT vendor list."
-        ]
-    },
-    {
-        "id": "701",
-        "text": "What can AWS edge locations be used for? (Select TWO.)",
-        "options": [
-            "A. Hosting applications",
-            "B. Delivering content closer to users",
-            "C. Running NoSQL database caching services",
-            "D. Reducing traffic on the server by caching responses",
-            "E. Sending notification messages to end users"
-        ]
-    },
-    {
-        "id": "702",
-        "text": "Which of the following can limit Amazon Simple Storage Service (Amazon S3) bucket access to specific users?",
-        "options": [
-            "A. A public and private key-pair",
-            "B. Amazon Inspector",
-            "C. AWS Identity and Access Management (IAM) policies",
-            "D. Security Groups"
-        ]
-    },
-    {
-        "id": "703",
-        "text": "A solution that is able to support growth in users, traffic, or data size with no drop in performance aligns with which cloud architecture principle?",
-        "options": [
-            "A. Think parallel",
-            "B. Implement elasticity",
-            "C. Decouple your components",
-            "D. Design for failure"
-        ]
-    },
-    {
-        "id": "704",
-        "text": "Which of the following tasks is the responsibility of AWS?",
-        "options": [
-            "A. Encrypting client-side data",
-            "B. Configuring AWS Identity and Access Management (IAM) roles",
-            "C. Securing the Amazon EC2 hypervisor",
-            "D. Setting user password policies"
-        ]
-    },
-    {
-        "id": "705",
-        "text": "One benefit of On-Demand Amazon Elastic Compute Cloud (Amazon EC2) pricing is:",
-        "options": [
-            "A. the ability to bid for a lower hourly cost.",
-            "B. paying a daily rate regardless of time used.",
-            "C. paying only for time used.",
-            "D. pre-paying for instances and paying a lower hourly rate."
-        ]
-    },
-    {
-        "id": "706",
-        "text": "An administrator needs to rapidly deploy a popular IT solution and start using it immediately. <br/> Where can the administrator find assistance?",
-        "options": [
-            "A. AWS Well-Architected Framework documentation",
-            "B. Amazon CloudFront",
-            "C. AWS CodeCommit",
-            "D. AWS Quick Start reference deployments"
-        ]
-    },
-    {
-        "id": "707",
-        "text": "Which of the following services is in the category of AWS serverless platform?",
-        "options": [
-            "A. Amazon EMR",
-            "B. Elastic Load Balancing",
-            "C. AWS Lambda",
-            "D. AWS Mobile Hub"
-        ]
-    },
-    {
-        "id": "708",
-        "text": "Which services are parts of the AWS serverless platform?",
-        "options": [
-            "A. Amazon EC2, Amazon S3, Amazon Athena",
-            "B. Amazon Kinesis, Amazon SQS, Amazon EMR",
-            "C. AWS Step Functions, Amazon DynamoDB, Amazon SNS",
-            "D. Amazon Athena, Amazon Cognito, Amazon EC2"
-        ]
-    },
-    {
-        "id": "709",
-        "text": "Under the shared responsibility model, which of the following is a shared control between a customer and AWS?",
-        "options": [
-            "A. Physical controls",
-            "B. Patch management",
-            "C. Zone security",
-            "D. Data center auditing"
-        ]
-    },
-    {
-        "id": "710",
-        "text": "What can AWS edge locations be used for? (Select TWO.)",
-        "options": [
-            "A. Hosting applications",
-            "B. Delivering content closer to users",
-            "C. Running NoSQL database caching services",
-            "D. Reducing traffic on the server by caching responses",
-            "E. Sending notification messages to end users"
-        ]
-    },
-    {
-        "id": "711",
-        "text": "What technology enables compute capacity to adjust as loads change?",
-        "options": [
-            "A. Load balancing",
-            "B. Automatic failover",
-            "C. Round robin",
-            "D. Auto Scaling"
-        ]
-    },
-    {
-        "id": "712",
-        "text": "Which AWS services are defined as global instead of regional? (Select TWO.)",
-        "options": [
-            "A. Amazon Route 53",
-            "B. Amazon EC2",
-            "C. Amazon S3",
-            "D. Amazon CloudFront",
-            "E. Amazon DynamoDB"
-        ]
-    },
-    {
-        "id": "713",
-        "text": "Which AWS service would you use to obtain compliance reports and certificates?",
-        "options": [
-            "A. AWS Artifact",
-            "B. AWS Lambda",
-            "C. Amazon Inspector",
-            "D. AWS Certificate Manager"
-        ]
-    },
-    {
-        "id": "714",
-        "text": "Under the shared responsibility model, which of the following tasks are the responsibility of the AWS customer? (Select TWO.)",
-        "options": [
-            "A. Ensuring that application data is encrypted at rest",
-            "B. Ensuring that AWS NTP servers are set to the correct time",
-            "C. Ensuring that users have received security training in the use of AWS services",
-            "D. Ensuring that access to data centers is restricted",
-            "E. Ensuring that hardware is disposed of properly"
-        ]
-    },
-    {
-        "id": "715",
-        "text": "Which AWS service can be used to manually launch instances based on resource requirements?",
-        "options": [
-            "A. Amazon EBS",
-            "B. Amazon S3",
-            "C. Amazon EC2",
-            "D. Amazon ECS"
-        ]
-    },
-    {
-        "id": "716",
-        "text": "A company is migrating an application that is running non-interruptible workloads for a three-year time frame. <br/> Which pricing construct would provide the MOST cost-effective solution?",
-        "options": [
-            "A. Amazon EC2 Spot Instances",
-            "B. Amazon EC2 Dedicated Instances",
-            "C. Amazon EC2 On-Demand Instances",
-            "D. Amazon EC2 Reserved Instances"
-        ]
-    },
-    {
-        "id": "717",
-        "text": "The financial benefits of using AWS are: (Select TWO.)",
-        "options": [
-            "A. reduced Total Cost of Ownership (TCO).",
-            "B. increased capital expenditure (capex).",
-            "C. reduced operational expenditure (opex).",
-            "D. deferred payment plans for startups.",
-            "E. business credit lines for stratups."
-        ]
-    },
-    {
         "id": "718",
         "text": "Which of the following is entirely the responsibility of AWS, according to the AWS shared responsibility model?",
         "options": [
@@ -7359,86 +5835,6 @@
             "B. Security awareness and training",
             "C. Physical and environmental controls",
             "D. Development of an IAM password policy"
-        ]
-    },
-    {
-        "id": "719",
-        "text": "Which AWS service allows companies to connect an Amazon VPC to an on-premises data center? (Select TWO)",
-        "options": [
-            "A. AWS VPN",
-            "B. Amazon Redshift",
-            "C. API Gateway",
-            "D. Amazon Direct Connect"
-        ]
-    },
-    {
-        "id": "720",
-        "text": "A company wants to reduce the physical compute footprint that developers use to run code. <br/> Which service would meet that need by enabling serverless architectures?",
-        "options": [
-            "A. Amazon Elastic Compute Cloud (Amazon EC2)",
-            "B. AWS Lambda",
-            "C. Amazon DynamoDB",
-            "D. AWS CodeCommit"
-        ]
-    },
-    {
-        "id": "721",
-        "text": "Which AWS service provides alerts when an AWS event may impact a company's AWS resources?",
-        "options": [
-            "A. AWS Personal Health Dashboard",
-            "B. AWS Service Health Dashboard",
-            "C. AWS Trusted Advisor",
-            "D. AWS Infrastructure Event Management"
-        ]
-    },
-    {
-        "id": "722",
-        "text": "Which of the following are categories of AWS Trusted Advisor? (Select TWO.)",
-        "options": [
-            "A. Fault Tolerance",
-            "B. Instance Usage",
-            "C. Infrastructure",
-            "D. Performance",
-            "E. Storage Capacity"
-        ]
-    },
-    {
-        "id": "723",
-        "text": "Which of the following services falls under the responsibility of the customer to maintain operating system configuration, security patching, and networking?    - A. Amazon RDS",
-        "options": [
-            "B. Amazon EC2",
-            "C. Amazon ElastiCache",
-            "D. AWS Fargate"
-        ]
-    },
-    {
-        "id": "724",
-        "text": "A company will be moving from an on-premises data center to the AWS Cloud. <br/> What would be one financial difference after the move?",
-        "options": [
-            "A. Moving from variable operational expense (opex) to upfront capital expense (capex).",
-            "B. Moving from upfront capital expense (capex) to variable capital expense (capex).",
-            "C. Moving from upfront capital expense (capex) to variable operational expense (opex).",
-            "D. Elimination of upfront capital expense (capex) and elimination of variable operational expense (opex)"
-        ]
-    },
-    {
-        "id": "725",
-        "text": "How should a customer forecast the future costs for running a new web application?",
-        "options": [
-            "A. Amazon Aurora Backtrack",
-            "B. Amazon CloudWatch Billing Alarms",
-            "C. AWS Simple Monthly Calculator",
-            "D. AWS Cost and Usage report"
-        ]
-    },
-    {
-        "id": "726",
-        "text": "Which is the MINIMUM AWS Support plan that provides technical support through phone calls?",
-        "options": [
-            "A. Enterprise",
-            "B. Business",
-            "C. Developer",
-            "D. Basic"
         ]
     },
     {
@@ -7595,16 +5991,6 @@
             "B. Secure AWS user accounts with AWS identity and Access Management (IAM) policies.",
             "C. Provide DDoS protection with AWS Shield.",
             "D. Use Amazon CloudFront to protect the Amazon EC2 instance."
-        ]
-    },
-    {
-        "id": "742",
-        "text": "Which disaster recovery scenario offers the lowest probability of down time?",
-        "options": [
-            "A. Backup and restore",
-            "B. Pilot light",
-            "C. Warm standby",
-            "D. Multi-site active-active"
         ]
     },
     {
@@ -7810,27 +6196,6 @@
         ]
     },
     {
-        "id": "763",
-        "text": "How can a customer increase security to AWS account logons? (Choose two.)",
-        "options": [
-            "A. Configure AWS Certificate Manager",
-            "B. Enable Multi-Factor Authentication (MFA)",
-            "C. Use Amazon Cognito to manage access",
-            "D. Configure a strong password policy",
-            "E. Enable AWS Organizations"
-        ]
-    },
-    {
-        "id": "764",
-        "text": "What AWS service would be used to centrally manage AWS access across multiple accounts?",
-        "options": [
-            "A. AWS Service Catalog",
-            "B. AWS Config",
-            "C. AWS Trusted Advisor",
-            "D. AWS Organizations"
-        ]
-    },
-    {
         "id": "765",
         "text": "Which AWS service can a customer use to set up an alert notification when the account is approaching a particular dollar amount?",
         "options": [
@@ -7838,16 +6203,6 @@
             "B. AWS Budgets",
             "C. AWS Cost Explorer",
             "D. AWS Trusted Advisor"
-        ]
-    },
-    {
-        "id": "766",
-        "text": "What can users access from AWS Artifact?",
-        "options": [
-            "A. AWS security and compliance documents",
-            "B. A download of configuration management details for all AWS resources",
-            "C. Training materials for AWS services",
-            "D. A security assessment of the applications deployed in the AWS Cloud"
         ]
     },
     {
@@ -7891,16 +6246,6 @@
         ]
     },
     {
-        "id": "771",
-        "text": "Which of the following is an AWS-managed compute service?",
-        "options": [
-            "A. Amazon SWF",
-            "B. Amazon EC2",
-            "C. AWS Lambda",
-            "D. Amazon Aurora"
-        ]
-    },
-    {
         "id": "772",
         "text": "Which of the following is an important architectural principle when designing cloud applications?",
         "options": [
@@ -7908,16 +6253,6 @@
             "B. Design tightly coupled system components.",
             "C. Avoid multi-threading.",
             "D. Design for failure"
-        ]
-    },
-    {
-        "id": "773",
-        "text": "Which mechanism allows developers to access AWS services from application code?",
-        "options": [
-            "A. AWS Software Development Kit",
-            "B. AWS Management Console",
-            "C. AWS CodePipeline",
-            "D. AWS Config"
         ]
     },
     {
@@ -7951,16 +6286,6 @@
         ]
     },
     {
-        "id": "777",
-        "text": "Which service's PRIMARY purpose is software version control?",
-        "options": [
-            "A. Amazon CodeStar",
-            "B. AWS Command Line Interface (AWS CLI)",
-            "C. Amazon Cognito",
-            "D. AWS CodeCommit"
-        ]
-    },
-    {
         "id": "778",
         "text": "A company is considering migrating its applications to AWS. The company wants to compare the cost of running the workload on-premises to running the equivalent workload on the AWS platform. <br/>Which tool can be used to perform this comparison?",
         "options": [
@@ -7978,17 +6303,6 @@
             "B. AWS Snowball",
             "C. AWS Migration Hub",
             "D. AWS Snowmobile"
-        ]
-    },
-    {
-        "id": "780",
-        "text": "Which of the following BEST describe the AWS pricing model? (Choose two.)",
-        "options": [
-            "A. Fixed-term",
-            "B. Pay-as-you-go",
-            "C. Colocation",
-            "D. Planned",
-            "E. Variable cost"
         ]
     },
     {
@@ -8053,16 +6367,6 @@
         ]
     },
     {
-        "id": "787",
-        "text": "How can a user protect against AWS service disruptions if a natural disaster affects an entire geographic area?",
-        "options": [
-            "A. Deploy applications across multiple Availability Zones within an AWS Region.",
-            "B. Use a hybrid cloud computing deployment model within the geographic area.",
-            "C. Deploy applications across multiple AWS Regions.",
-            "D. Store application artifacts using AWS Artifact and replicate them across multiple AWS Regions."
-        ]
-    },
-    {
         "id": "788",
         "text": "How does AWS MOST effectively reduce computing costs for a growing start-up company?",
         "options": [
@@ -8090,17 +6394,6 @@
             "B. Business and Basic Support",
             "C. Enterprise and Developer Support",
             "D. Enterprise and Business Support"
-        ]
-    },
-    {
-        "id": "791",
-        "text": "Which of the following services have Distributed Denial of Service (DDoS) mitigation features? (Choose two.)",
-        "options": [
-            "A. AWS WAF",
-            "B. Amazon DynamoDB",
-            "C. Amazon EC2",
-            "D. Amazon CloudFront",
-            "E. Amazon Inspector"
         ]
     },
     {
@@ -8227,16 +6520,6 @@
         ]
     },
     {
-        "id": "804",
-        "text": "A user wants guidance on possible savings when migrating from on-premises to AWS. <br/> Which tool is suitable for this scenario?",
-        "options": [
-            "A. AWS Budgets",
-            "B. Cost Explorer",
-            "C. AWS Total Cost of Ownership (TCO) Calculator",
-            "D. AWS Well-Architected Tool"
-        ]
-    },
-    {
         "id": "805",
         "text": "Which principles are used to architect applications for reliability on the AWS Cloud? (Choose two.)",
         "options": [
@@ -8266,16 +6549,6 @@
             "B. Ensuring an application remains accessible, even if a resource fails",
             "C. Making any AWS service available for use by paying on demand",
             "D. Deploying in any part of the world using AWS Regions"
-        ]
-    },
-    {
-        "id": "808",
-        "text": "Which AWS security service protects applications from distributed denial of service attacks with always-on detection and automatic inline mitigations?",
-        "options": [
-            "A. Amazon Inspector",
-            "B. AWS Web Application Firewall (AWS WAF)",
-            "C. Elastic Load Balancing (ELB)",
-            "D. AWS Shield"
         ]
     },
     {
@@ -8320,16 +6593,6 @@
         ]
     },
     {
-        "id": "813",
-        "text": "How can one AWS account use Reserved Instances from another AWS account?",
-        "options": [
-            "A. By using Amazon EC2 Dedicated Instances",
-            "B. By using AWS Organizations consolidated billing",
-            "C. By using the AWS Cost Explorer tool",
-            "D. By using AWS Budgets"
-        ]
-    },
-    {
         "id": "814",
         "text": "A customer runs an On-Demand Amazon Linux EC2 instance for 3 hours, 5 minutes, and 6 seconds. <br/> For how much time will the customer be billed?",
         "options": [
@@ -8358,17 +6621,6 @@
             "B. AWS CloudFormation",
             "C. AWS Data Pipeline",
             "D. AWS Glue"
-        ]
-    },
-    {
-        "id": "817",
-        "text": "Which AWS services provide a way to extend an on-premises architecture to the AWS Cloud? (Choose two.)",
-        "options": [
-            "A. Amazon EBS",
-            "B. AWS Direct Connect",
-            "C. Amazon CloudFront",
-            "D. AWS Storage Gateway",
-            "E. Amazon Connect"
         ]
     },
     {
@@ -8424,16 +6676,6 @@
         ]
     },
     {
-        "id": "823",
-        "text": "Which of the following is a cloud architectural design principle?",
-        "options": [
-            "A. Scale up, not out.",
-            "B. Loosely couple components.",
-            "C. Build monolithic systems.",
-            "D. Use commercial database software."
-        ]
-    },
-    {
         "id": "824",
         "text": "Under the shared responsibility model; which of the following areas are the customer's responsibility? (Choose two.)",
         "options": [
@@ -8452,16 +6694,6 @@
             "B. Amazon GuardDuty",
             "C. Amazon Inspector",
             "D. AWS Config"
-        ]
-    },
-    {
-        "id": "826",
-        "text": "Which AWS service identifies security groups that allow unrestricted access to a user's AWS resources?",
-        "options": [
-            "A. AWS CloudTrail",
-            "B. AWS Trusted Advisor",
-            "C. Amazon CloudWatch",
-            "D. Amazon Inspector"
         ]
     },
     {
@@ -8637,27 +6869,6 @@
         ]
     },
     {
-        "id": "844",
-        "text": "How can an AWS user with an AWS Basic Support plan obtain technical assistance from AWS?",
-        "options": [
-            "A. AWS Senior Support Engineers",
-            "B. AWS Technical Account Managers",
-            "C. AWS Trusted Advisor",
-            "D. AWS Discussion Forums"
-        ]
-    },
-    {
-        "id": "845",
-        "text": "Which of the following are pillars of the AWS Well-Architected Framework? (Choose two.)",
-        "options": [
-            "A. Multiple Availability Zones",
-            "B. Performance efficiency",
-            "C. Security",
-            "D. Encryption usage",
-            "E. High availability"
-        ]
-    },
-    {
         "id": "846",
         "text": "After selecting an Amazon EC2 Dedicated Host reservation, which pricing option would provide the largest discount?",
         "options": [
@@ -8729,16 +6940,6 @@
         ]
     },
     {
-        "id": "853",
-        "text": "Which AWS service can be used to query stored datasets directly from Amazon S3 using standard SQL?",
-        "options": [
-            "A. AWS Glue",
-            "B. AWS Data Pipeline",
-            "C. Amazon CloudSearch",
-            "D. Amazon Athena"
-        ]
-    },
-    {
         "id": "854",
         "text": "AWS CloudFormation is designed to help the user:",
         "options": [
@@ -8756,27 +6957,6 @@
             "B. Amazon Elastic Block Store (Amazon EBS)",
             "C. Amazon S3 Glacier",
             "D. AWS Snowball"
-        ]
-    },
-    {
-        "id": "856",
-        "text": "A Cloud Practitioner must determine if any security groups in an AWS account have been provisioned to allow unrestricted access for specific ports. <br/> What is the SIMPLEST way to do this?",
-        "options": [
-            "A. Review the inbound rules for each security group in the Amazon EC2 management console to check for port 0.0.0.0/0.",
-            "B. Run AWS Trusted Advisor and review the findings.",
-            "C. Open the AWS IAM console and check the inbound rule filters for open access.",
-            "D. In AWS Config, create a custom rule that invokes an AWS Lambda function to review rules for inbound access."
-        ]
-    },
-    {
-        "id": "857",
-        "text": "What are the benefits of developing and running a new application in the AWS Cloud compared to on-premises? (Choose two.)",
-        "options": [
-            "A. AWS automatically distributes the data globally for higher durability.",
-            "B. AWS will take care of operating the application.",
-            "C. AWS makes it easy to architect for high availability.",
-            "D. AWS can easily accommodate application demand changes.",
-            "E. AWS takes care application security patching."
         ]
     },
     {
@@ -8828,16 +7008,6 @@
             "C. User control of infrastructure.",
             "D. Increased agility.",
             "E. AWS holds responsibility for security in the cloud."
-        ]
-    },
-    {
-        "id": "863",
-        "text": "Which security service automatically recognizes and classifies sensitive data or intellectual property on AWS?",
-        "options": [
-            "A. Amazon GuardDuty",
-            "B. Amazon Macie",
-            "C. Amazon Inspector",
-            "D. AWS Shield"
         ]
     },
     {
@@ -8974,36 +7144,6 @@
         ]
     },
     {
-        "id": "877",
-        "text": "Which AWS service allows users to identify the changes made to a resource over time?",
-        "options": [
-            "A. Amazon Inspector",
-            "B. AWS Config",
-            "C. AWS Service Catalog",
-            "D. AWS IAM"
-        ]
-    },
-    {
-        "id": "878",
-        "text": "How can a company reduce its Total Cost of Ownership (TCO) using AWS?",
-        "options": [
-            "A. By minimizing large capital expenditures",
-            "B. By having no responsibility for third-party license costs",
-            "C. By having no operational expenditures",
-            "D. By having AWS manage applications"
-        ]
-    },
-    {
-        "id": "879",
-        "text": "Which activity is a customer responsibility in the AWS Cloud according to the AWS shared responsibility model?",
-        "options": [
-            "A. Ensuring network connectivity from AWS to the internet",
-            "B. Patching and fixing flaws within the AWS Cloud infrastructure",
-            "C. Ensuring the physical security of cloud data centers",
-            "D. Ensuring Amazon EBS volumes are backed up"
-        ]
-    },
-    {
         "id": "880",
         "text": "What are the advantages of the AWS Cloud? (Choose two.)",
         "options": [
@@ -9026,16 +7166,6 @@
         ]
     },
     {
-        "id": "882",
-        "text": "Which AWS feature allows a company to take advantage of usage tiers for services across multiple member accounts?",
-        "options": [
-            "A. Service control policies (SCPs)",
-            "B. Consolidated billing",
-            "C. All Upfront Reserved Instances",
-            "D. AWS Cost Explorer"
-        ]
-    },
-    {
         "id": "883",
         "text": "What is one of the customer's responsibilities according to the AWS shared responsibility model?",
         "options": [
@@ -9053,16 +7183,6 @@
             "B. Using a second Availability Zone in the AWS Region that is using used",
             "C. Enabling caching in the AWS Region that is being used",
             "D. Using edge locations to put content closer to all users"
-        ]
-    },
-    {
-        "id": "885",
-        "text": "How can the AWS Cloud increase user workforce productivity after migration from an on-premises data center?",
-        "options": [
-            "A. Users do not have to wait for infrastructure provisioning.",
-            "B. The AWS Cloud infrastructure is much faster than an on-premises data center infrastructure.",
-            "C. AWS takes over application configuration management on behalf of users.",
-            "D. Users do not need to address security and compliance issues."
         ]
     },
     {
@@ -9403,17 +7523,6 @@
         ]
     },
     {
-        "id": "919",
-        "text": "How does AWS Trusted Advisor provide guidance to users of the AWS Cloud? (Choose two.)",
-        "options": [
-            "A. It identifies software vulnerabilities in applications running on AWS",
-            "B. It provides a list of cost optimization recommendations based on current AWS usage",
-            "C. It detects potential security vulnerabilities caused by permissions settings on account resources",
-            "D. It automatically corrects potential security issues caused by permissions settings on account resources",
-            "E. It provides proactive alerting whenever an Amazon EC2 instance has been compromised"
-        ]
-    },
-    {
         "id": "920",
         "text": "Which of the following are advantages of the AWS Cloud? (Choose two.)",
         "options": [
@@ -9443,16 +7552,6 @@
             "C. Amazon Cognito",
             "D. AWS Direct Connect",
             "E. AWS Managed Services"
-        ]
-    },
-    {
-        "id": "923",
-        "text": "Which AWS service is used to pay AWS bills, and monitor usage and budget costs?",
-        "options": [
-            "A. AWS Billing and Cost Management",
-            "B. Consolidated billing",
-            "C. Amazon CloudWatch",
-            "D. Amazon QuickSight"
         ]
     },
     {
@@ -9486,16 +7585,6 @@
         ]
     },
     {
-        "id": "927",
-        "text": "AWS Enterprise Support users have access to which service or feature that is not available to users with other AWS Support plans?",
-        "options": [
-            "A. AWS Trusted Advisor",
-            "B. AWS Support case",
-            "C. Concierge team",
-            "D. Amazon Connect"
-        ]
-    },
-    {
         "id": "928",
         "text": "A company wants to migrate a MySQL database to AWS but does not have the budget for Database Administrators to handle routine tasks including provisioning, patching, and performing backups. <br/> Which AWS service will support this use case?",
         "options": [
@@ -9503,16 +7592,6 @@
             "B. Amazon DynamoDB",
             "C. Amazon DocumentDB",
             "D. Amazon ElastiCache"
-        ]
-    },
-    {
-        "id": "929",
-        "text": "A company wants to expand from one AWS Region into a second AWS Region. <br/> What does the company need to do to start supporting the new Region?",
-        "options": [
-            "A. Contact an AWS Account Manager to sign a new contract",
-            "B. Move an Availability Zone to the new Region",
-            "C. Begin deploying resources in the second Region",
-            "D. Download the AWS Management Console for the new Region"
         ]
     },
     {
@@ -9547,17 +7626,6 @@
         ]
     },
     {
-        "id": "933",
-        "text": "What can assist in evaluating an application for migration to the cloud? (Choose two.)",
-        "options": [
-            "A. AWS Trusted Advisor",
-            "B. AWS Professional Services",
-            "C. AWS Systems Manager",
-            "D. AWS Partner Network (APN)",
-            "E. AWS Secrets Manager"
-        ]
-    },
-    {
         "id": "934",
         "text": "Which AWS service helps users meet contractual and regulatory compliance requirements for data security by using dedicated hardware appliances within the AWS Cloud?",
         "options": [
@@ -9586,16 +7654,6 @@
             "B. AWS Elastic Beanstalk",
             "C. AWS Lambda",
             "D. Amazon Lumberyard"
-        ]
-    },
-    {
-        "id": "937",
-        "text": "What is a value proposition of the AWS Cloud?",
-        "options": [
-            "A. AWS is responsible for security in the AWS Cloud",
-            "B. No long-term contract is required",
-            "C. Provision new servers in days",
-            "D. AWS manages user applications in the AWS Cloud"
         ]
     },
     {
@@ -9852,16 +7910,6 @@
         ]
     },
     {
-        "id": "963",
-        "text": "Which of the following is a component of the AWS Global Infrastructure?",
-        "options": [
-            "A. Amazon Alexa",
-            "B. AWS Regions",
-            "C. Amazon Lightsail",
-            "D. AWS Organizations"
-        ]
-    },
-    {
         "id": "964",
         "text": "Which AWS service will help users determine if an application running on an Amazon EC2 instance has sufficient CPU capacity?",
         "options": [
@@ -9900,17 +7948,6 @@
             "B. Loose coupling",
             "C. Automation",
             "D. Automatic scaling"
-        ]
-    },
-    {
-        "id": "968",
-        "text": "Which AWS service or feature can enhance network security by blocking requests from a particular network for a web application on AWS? (Choose two.)",
-        "options": [
-            "A. AWS WAF",
-            "B. AWS Trusted Advisor",
-            "C. AWS Direct Connect",
-            "D. AWS Organizations",
-            "E. Network ACLs"
         ]
     },
     {
@@ -10412,27 +8449,6 @@
         ]
     },
     {
-        "id": "1018",
-        "text": "Which AWS Cloud benefit eliminates the need for users to try estimating future infrastructure usage?",
-        "options": [
-            "A. Easy and fast deployment of applications in multiple Regions around the world",
-            "B. Security of the AWS Cloud",
-            "C. Elasticity of the AWS Cloud",
-            "D. Lower variable costs due to massive economies of scale"
-        ]
-    },
-    {
-        "id": "1019",
-        "text": "What credential components are required to gain programmatic access to an AWS account? (Choose two.)",
-        "options": [
-            "A. An access key ID",
-            "B. A primary key",
-            "C. A secret access key",
-            "D. A user ID",
-            "E. A secondary key"
-        ]
-    },
-    {
         "id": "1020",
         "text": "Which of the following are AWS compute services? (Select two.)",
         "options": [
@@ -10738,16 +8754,6 @@
         ]
     },
     {
-        "id": "1050",
-        "text": "A user is planning to launch two additional Amazon EC2 instances to increase availability. <br/> Which action should the user take?",
-        "options": [
-            "A. Launch the instances across multiple Availability Zones in a single AWS Region.",
-            "B. Launch the instances as EC2 Reserved Instances in the same AWS Region and the same Availability Zone.",
-            "C. Launch the instances in multiple AWS Regions, but in the same Availability Zone.",
-            "D. Launch the instances as EC2 Spot Instances in the same AWS Region, but in different Availability Zones."
-        ]
-    },
-    {
         "id": "1051",
         "text": "A company must store critical business data in Amazon S3 with a backup to another AWS Region. <br/> How can this be achieved?",
         "options": [
@@ -11039,16 +9045,6 @@
             "B. Users can exchange Convertible RIs for other Convertible RIs in different AWS Regions.",
             "C. Users can sell and buy Convertible RIs on the AWS Marketplace.",
             "D. Users can shorten the term of their Convertible RIs by merging them with other Convertible RIs."
-        ]
-    },
-    {
-        "id": "1080",
-        "text": "The user is fully responsible for which action when running workloads on AWS?",
-        "options": [
-            "A. Patching the infrastructure components",
-            "B. Implementing controls to route application traffic",
-            "C. Maintaining physical and environmental controls",
-            "D. Maintaining the underlying infrastructure components"
         ]
     },
     {
@@ -11518,17 +9514,6 @@
             "C. Testing recovery procedures",
             "D. Adopting a consumption model",
             "E. Automatically recovering from failure"
-        ]
-    },
-    {
-        "id": "1127",
-        "text": "A company is planning to launch an ecommerce site in a single AWS Region to a worldwide user base. <br/> Which AWS services will allow the company to reach users and provide low latency and high transfer speeds? (Choose two.)",
-        "options": [
-            "A. Application Load Balancer",
-            "B. AWS Global Accelerator",
-            "C. AWS Direct Connect",
-            "D. Amazon CloudFront",
-            "E. AWS Lambda"
         ]
     },
     {

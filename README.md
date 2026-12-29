@@ -1,7 +1,7 @@
 # AWS Certification Question Bank
 
 ![AWS](https://img.shields.io/badge/AWS-Certification-orange.svg?logo=amazonaws)
-![Questions](https://img.shields.io/badge/questions-1826-informational.svg)
+![Questions](https://img.shields.io/badge/questions-1629-informational.svg)
 ![CLF-C02](https://img.shields.io/badge/CLF--C02-Complete-success.svg)
 ![SAA-C03](https://img.shields.io/badge/SAA--C03-Complete-success.svg)
 
@@ -11,7 +11,7 @@ A comprehensive collection of practice questions with detailed explanations for 
 
 ### AWS Certified Cloud Practitioner (CLF-C02)
 
-**Status:** ✅ Complete | **Questions:** 1142
+**Status:** ✅ Complete | **Questions:** 945
 
 **[View Questions →](./CLF-C02/QUESTIONS.md)**
 
