@@ -1,7 +1,7 @@
 # AWS Certification Question Bank
 
 ![AWS](https://img.shields.io/badge/AWS-Certification-orange.svg?logo=amazonaws)
-![Questions](https://img.shields.io/badge/questions-2320-informational.svg)
+![Questions](https://img.shields.io/badge/questions-2099-informational.svg)
 ![CLF-C02](https://img.shields.io/badge/CLF--C02-Complete-success.svg)
 ![SAA-C03](https://img.shields.io/badge/SAA--C03-Complete-success.svg)
 ![AIF-C01](https://img.shields.io/badge/AIF--C01-Complete-success.svg)
@@ -18,7 +18,7 @@ A comprehensive collection of practice questions with detailed explanations for 
 
 ### AWS Certified Solutions Architect - Associate (SAA-C03)
 
-**Status:** ✅ Complete | **Questions:** 684
+**Status:** ✅ Complete | **Questions:** 463
 
 **[View Questions →](./SAA-C03/QUESTIONS.md)**
 
@@ -35,7 +35,8 @@ This is an independent educational resource, not affiliated with or endorsed by 
 ## 🔗 Sources
 
 - [AWS Certified Cloud Practitioner Notes](https://github.com/kananinirav/AWS-Certified-Cloud-Practitioner-Notes)
-- [AWS Certified Solutions Architect Associate (SAA-C03) Exam Dump With Solution](https://github.com/Iamrushabhshahh/AWS-Certified-Solutions-Architect-Associate-SAA-C03-Exam-Dump-With-Solution)
+- [AWS SAA-C03 Independent Practice Bank](https://github.com/BerkayCakibey/aws-saa-tips)
+- [SAA-C03 Practice](https://github.com/zghanw/aws-solutions-architect-associate)
 - [CloudCertPrep (AIF-C01)](https://github.com/nastaso/cloudcertprep)
 - [AWS Certified AI Practitioner (AIF-C01)](https://github.com/ChathurangaVKD/AWS-Certified-AI-Practitioner-AIF-C01)
 
