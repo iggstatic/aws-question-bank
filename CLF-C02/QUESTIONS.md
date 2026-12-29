@@ -288,7 +288,7 @@ Hybrid storage: 'AWS Storage Gateway'.
 
 ## Question #16
 
-A company with a Developer-level AWS Support plan provisioned an Amazon RDS database and cannot connect to it. <br/> Who should the developer contact for this level of support?
+A company with a Developer-level AWS Support plan provisioned an Amazon RDS database and cannot connect to it. Who should the developer contact for this level of support?
 
 - **A.** AWS Support using a support case
 - **B.** AWS Professional Services
@@ -307,7 +307,7 @@ Developer support: 'AWS Support using a support case' (Cloud Support Associate).
 
 ## Question #17
 
-A company's application has flexible start and end times. <br/> Which Amazon EC2 pricing model will be the MOST cost-effective?
+A company's application has flexible start and end times. Which Amazon EC2 pricing model will be the MOST cost-effective?
 
 - **A.** On-Demand Instances
 - **B.** Spot Instances
@@ -383,7 +383,7 @@ A Virtual Private Cloud (VPC) allows you to isolate resources within a logically
 
 ## Question #21
 
-A user has underutilized on-premises resources. <br/> Which AWS Cloud concept can BEST address this issue?
+A user has underutilized on-premises resources. Which AWS Cloud concept can BEST address this issue?
 
 - **A.** High availability
 - **B.** Elasticity
@@ -498,7 +498,7 @@ On-demand security/compliance docs: 'AWS Artifact'.
 
 ## Question #27
 
-A company has an AWS-hosted website located behind an Application Load Balancer. The company wants to safeguard the website from SQL injection or cross-site scripting. <br/> Which AWS service should the company use?
+A company has an AWS-hosted website located behind an Application Load Balancer. The company wants to safeguard the website from SQL injection or cross-site scripting. Which AWS service should the company use?
 
 - **A.** Amazon GuardDuty
 - **B.** AWS WAF
@@ -710,7 +710,7 @@ Amazon ElastiCache allows you to retrieve information from fast, managed, in-mem
 
 ## Question #38
 
-An Amazon EC2 instance runs only when needed yet must remain active for the duration of the process. <br/> What is the most appropriate purchasing option?
+An Amazon EC2 instance runs only when needed yet must remain active for the duration of the process. What is the most appropriate purchasing option?
 
 - **A.** Dedicated Instances
 - **B.** Spot Instances
@@ -1360,7 +1360,7 @@ AWS Lambda is the serverless compute service that runs code in response to event
 
 ## Question #72
 
-A pharmaceutical company operates its infrastructure in a single AWS Region. The company has thousands of VPCs in a various AWS accounts that it wants to interconnect. <br/> Which AWS service or feature should the company use to help simplify management and reduce operational costs?
+A pharmaceutical company operates its infrastructure in a single AWS Region. The company has thousands of VPCs in a various AWS accounts that it wants to interconnect. Which AWS service or feature should the company use to help simplify management and reduce operational costs?
 
 - **A.** VPC endpoint
 - **B.** AWS Direct Connect
@@ -1647,7 +1647,7 @@ The ability to 'pay upfront to get lower hourly costs' is a key option when purc
 
 ## Question #87
 
-A director has been tasked with investigating hybrid cloud architecture. The company currently accesses AWS over the public internet.<br/>Which service will facilitate private hybrid connectivity?
+A director has been tasked with investigating hybrid cloud architecture. The company currently accesses AWS over the public internet. Which service will facilitate private hybrid connectivity?
 
 - **A.** Amazon Virtual Private Cloud (Amazon VPC) NAT Gateway
 - **B.** AWS Direct Connect
@@ -2128,7 +2128,7 @@ Consolidate/Manage accounts: 'AWS Organizations'.
 
 ## Question #112
 
-A company is building an application that needs to deliver images and videos globally with minimal latency. <br/> Which approach can the company use to accomplish this in a cost effective manner?
+A company is building an application that needs to deliver images and videos globally with minimal latency. Which approach can the company use to accomplish this in a cost effective manner?
 
 - **A.** Deliver the content through Amazon CloudFront.
 - **B.** Store the content on Amazon S3 and enable S3 cross-region replication.
@@ -2262,7 +2262,7 @@ Infrastructure Event Management (IEM) is a structured program (available with En
 
 ## Question #119
 
-During a compliance review, one of the auditors requires a copy of the AWS SOC 2 report. <br/> Which service should be used to submit this request?
+During a compliance review, one of the auditors requires a copy of the AWS SOC 2 report. Which service should be used to submit this request?
 
 - **A.** AWS Personal Health Dashboard
 - **B.** AWS Trusted Advisor
@@ -2319,7 +2319,7 @@ Find/buy software: 'AWS Marketplace'.
 
 ## Question #122
 
-A company wants to set up a highly available workload in AWS with a disaster recovery plan that will allow the company to recover in case of a regional service interruption. <br/> Which configuration will meet these requirements?
+A company wants to set up a highly available workload in AWS with a disaster recovery plan that will allow the company to recover in case of a regional service interruption. Which configuration will meet these requirements?
 
 - **A.** Run on two Availability Zones in one AWS Region, using the additional Availability Zones in the AWS Region for the disaster recovery site.
 - **B.** Run on two Availability Zones in one AWS Region, using another AWS Region for the disaster recovery site.
@@ -2338,7 +2338,7 @@ Disaster recovery plan: 'Run on two Availability Zones in one AWS Region, using 
 
 ## Question #123
 
-A company has multiple AWS accounts and wants to simplify and consolidate its billing process. <br/>Which AWS service will achieve this?
+A company has multiple AWS accounts and wants to simplify and consolidate its billing process. Which AWS service will achieve this?
 
 - **A.** AWS Cost and Usage Reports
 - **B.** AWS Organizations
@@ -2377,7 +2377,7 @@ Customer responsibility: 'Configuration management of user's applications' and '
 
 ## Question #125
 
-A company wants to build its new application workloads in the AWS Cloud instead of using on-premises resources. <br/> What expense can be reduced using the AWS Cloud?
+A company wants to build its new application workloads in the AWS Cloud instead of using on-premises resources. What expense can be reduced using the AWS Cloud?
 
 - **A.** The cost of writing custom-built Java or Node .js code
 - **B.** Penetration testing for security
@@ -2613,8 +2613,8 @@ Trusted Advisor checks: 'Information on Amazon S3 bucket permissions' and 'Multi
 
 A company needs to host a database in Amazon RDS for at least three years. Which of the following options would be the most cost-effective solution?
 
-- **A.** Reserved instances     - No Upfront.
-- **B.** Reserved instances     - Partial Upfront.
+- **A.** Reserved Instances - No Upfront.
+- **B.** Reserved Instances - Partial Upfront.
 - **C.** On-Demand instances.
 - **D.** Spot Instances.
 
@@ -2649,7 +2649,7 @@ Amazon RDS (Relational Database Service) supports ACID (Atomicity, Consistency, 
 
 ## Question #139
 
-A company is hosting a web application in a Docker container on Amazon EC2. <br/> AWS is responsible for which of the following tasks?
+A company is hosting a web application in a Docker container on Amazon EC2. AWS is responsible for which of the following tasks?
 
 - **A.** Scaling the web application and services developed with Docker
 - **B.** Provisioning or scheduling containers to run on clusters and maintain their availability
@@ -2707,7 +2707,7 @@ Serverless: 'AWS Lambda' and 'Amazon DynamoDB'.
 
 ## Question #142
 
-A company wants to allow full access to an Amazon S3 bucket for a particular user. <br/> Which element in the S3 bucket policy holds the user details that describe who needs access to the S3 bucket?
+A company wants to allow full access to an Amazon S3 bucket for a particular user. Which element in the S3 bucket policy holds the user details that describe who needs access to the S3 bucket?
 
 - **A.** Principal
 - **B.** Action
@@ -2803,7 +2803,7 @@ Alerts spending thresholds: 'AWS Budgets'.
 
 ## Question #147
 
-A user is running an application on AWS and notices that one or more AWS-owned IP addresses is involved in a distributed denial-of-service (DDoS) attack. <br/> Who should the user contact FIRST about this situation?
+A user is running an application on AWS and notices that one or more AWS-owned IP addresses is involved in a distributed denial-of-service (DDoS) attack. Who should the user contact FIRST about this situation?
 
 - **A.** AWS Premium Support
 - **B.** AWS Technical Account Manager
@@ -2974,7 +2974,7 @@ Concept: 'least privilege access'.
 
 ## Question #156
 
-A web application is hosted on AWS using an Elastic Load Balancer, multiple Amazon EC2 instances, and Amazon RDS. <br/> Which security measures fall under the responsibility of AWS? (Choose two.)
+A web application is hosted on AWS using an Elastic Load Balancer, multiple Amazon EC2 instances, and Amazon RDS. Which security measures fall under the responsibility of AWS? (Choose two.)
 
 - **A.** Running a virus scan on EC2 instances
 - **B.** Protecting against IP spoofing and packet sniffing
@@ -2994,7 +2994,7 @@ AWS responsibility (Security): 'Protecting against IP spoofing...' and 'Installi
 
 ## Question #157
 
-A customer runs an On-Demand Amazon Linux EC2 instance for 3 hours, 5 minutes, and 6 seconds. <br/> For how much time will the customer be billed?
+A customer runs an On-Demand Amazon Linux EC2 instance for 3 hours, 5 minutes, and 6 seconds. For how much time will the customer be billed?
 
 - **A.** 3 hours, 5 minutes
 - **B.** 3 hours, 5 minutes, and 6 seconds
@@ -3111,7 +3111,7 @@ Edge locations 'Help lower latency and improve performance for users'.
 
 ## Question #163
 
-A developer has been hired by a large company and needs AWS credentials. <br/> Which are security best practices that should be followed? (Choose two.)
+A developer has been hired by a large company and needs AWS credentials. Which are security best practices that should be followed? (Choose two.)
 
 - **A.** Grant the developer access to only the AWS resources needed to perform the job.
 - **B.** Share the AWS account root user credentials with the developer.
@@ -3169,7 +3169,7 @@ Enable SSO: 'AWS Directory Service' (or IAM Identity Center which uses it).
 
 ## Question #166
 
-A company wants to monitor the CPU usage of its Amazon EC2 resources. <br/> Which AWS service should the company use?
+A company wants to monitor the CPU usage of its Amazon EC2 resources. Which AWS service should the company use?
 
 - **A.** AWS CloudTrail
 - **B.** Amazon CloudWatch
@@ -3325,7 +3325,7 @@ Advantages: 'No need to guess capacity requirements' (Elasticity) and 'Increased
 
 ## Question #174
 
-A company wants to connect to AWS over a private, low-latency connection from its remote office. <br/> What is the recommended method to meet these requirements?
+A company wants to connect to AWS over a private, low-latency connection from its remote office. What is the recommended method to meet these requirements?
 
 - **A.** Create a VPN tunnel
 - **B.** Connect across the public internet
@@ -3654,7 +3654,7 @@ Add login security: 'Enable Multi-Factor Authentication'.
 
 ## Question #191
 
-A company has multiple AWS accounts within AWS Organizations and wants to apply the Amazon EC2 Reserved Instances benefit to a single account only. <br/> Which action should be taken?
+A company has multiple AWS accounts within AWS Organizations and wants to apply the Amazon EC2 Reserved Instances benefit to a single account only. Which action should be taken?
 
 - **A.** Purchase the Reserved Instances from master payer account and turn off Reserved Instance sharing.
 - **B.** Enable billing alerts in the AWS Billing and Cost Management console.
@@ -3673,7 +3673,7 @@ RI single account: 'Purchase the Reserved Instances in individual linked account
 
 ## Question #192
 
-A company is planning to migrate from on-premises to the AWS Cloud. <br/> Which AWS tool or service provides detailed reports on estimated cost savings after migration?
+A company is planning to migrate from on-premises to the AWS Cloud. Which AWS tool or service provides detailed reports on estimated cost savings after migration?
 
 - **A.** AWS Total Cost of Ownership (TCO) Calculator
 - **B.** Cost Explorer
@@ -3770,7 +3770,7 @@ Amazon ElastiCache is an in-memory data store service. Storing frequently access
 
 ## Question #197
 
-A batch workload takes 5 hours to finish on an Amazon EC2 instance. The amount of data to be processed doubles monthly and the processing time is proportional. <br/> What is the best cloud architecture to address this consistently growing demand?
+A batch workload takes 5 hours to finish on an Amazon EC2 instance. The amount of data to be processed doubles monthly and the processing time is proportional. What is the best cloud architecture to address this consistently growing demand?
 
 - **A.** Run the application on a bigger EC2 instance size.
 - **B.** Switch to an EC2 instance family that better matches batch requirements.
@@ -3829,7 +3829,7 @@ The primary IAM identities are 'IAM Users' (individuals) and 'IAM Roles' (identi
 
 ## Question #200
 
-A Cloud Practitioner is developing a disaster recovery plan and intends to replicate data between multiple geographic areas.<br/> Which of the following meets these requirements?
+A Cloud Practitioner is developing a disaster recovery plan and intends to replicate data between multiple geographic areas. Which of the following meets these requirements?
 
 - **A.** AWS Accounts
 - **B.** AWS Regions
@@ -4097,12 +4097,12 @@ Amazon Simple Notification Service (Amazon SNS) allows you to send SMS messages 
 
 ## Question #214
 
-Which AWS service provides alerts when an AWS event may impact a company's AWS resources?
+Which AWS service provides alerts when an AWS event may impact a company’s AWS resources?
 
-- **A.** AWS Personal Health Dashboard
-- **B.** AWS Service Health Dashboard
-- **C.** AWS Trusted Advisor
-- **D.** AWS Infrastructure Event Management
+- **A.** AWS Personal Health Dashboard.
+- **B.** AWS Service Health Dashboard.
+- **C.** AWS Trusted Advisor.
+- **D.** AWS Infrastructure Event Management.
 
 <details>
 <summary>Solution</summary>
@@ -4213,7 +4213,7 @@ Customer responsibility: 'Ensuring application data is encrypted at rest' (A) an
 
 ## Question #220
 
-A company wants to be notified when its AWS Cloud costs or usage exceed defined thresholds. <br/> Which AWS service will support these requirements?
+A company wants to be notified when its AWS Cloud costs or usage exceed defined thresholds. Which AWS service will support these requirements?
 
 - **A.** AWS Budgets
 - **B.** Cost Explorer
@@ -4386,7 +4386,7 @@ Amazon S3 (Simple Storage Service) is the best choice for storing and retrieving
 
 ## Question #229
 
-A web application running on AWS has been spammed with malicious requests from a recurring set of IP addresses. <br/> Which AWS service can help secure the application and block the malicious traffic?
+A web application running on AWS has been spammed with malicious requests from a recurring set of IP addresses. Which AWS service can help secure the application and block the malicious traffic?
 
 - **A.** AWS IAM
 - **B.** Amazon GuardDuty
@@ -4463,7 +4463,7 @@ For Amazon RDS, AWS performs 'Database setup' (provisioning the instance and DB 
 
 ## Question #233
 
-A cloud practitioner needs an Amazon EC2 instance to launch and run for 7 hours without interruptions. <br/> What is the most suitable and cost-effective option for this task?
+A cloud practitioner needs an Amazon EC2 instance to launch and run for 7 hours without interruptions. What is the most suitable and cost-effective option for this task?
 
 - **A.** On-Demand Instance
 - **B.** Reserved Instance
@@ -4540,7 +4540,7 @@ Security IN the cloud (Customer): 'Firewall configuration'.
 
 ## Question #237
 
-An application runs on multiple Amazon EC2 instances that access a shared file system simultaneously. <br/> Which AWS storage service should be used?
+An application runs on multiple Amazon EC2 instances that access a shared file system simultaneously. Which AWS storage service should be used?
 
 - **A.** Amazon EBS
 - **B.** Amazon EFS
@@ -4598,7 +4598,7 @@ Free security resources: 'AWS Bulletins' (security advisories) and 'AWS Security
 
 ## Question #240
 
-A company has an application with users in both Australia and Brazil. All the company infrastructure is currently provisioned in the Asia Pacific (Sydney) Region in Australia, and Brazilian users are experiencing high latency. <br/> What should the company do to reduce latency?
+A company has an application with users in both Australia and Brazil. All the company infrastructure is currently provisioned in the Asia Pacific (Sydney) Region in Australia, and Brazilian users are experiencing high latency. What should the company do to reduce latency?
 
 - **A.** Implement AWS Direct Connect for users in Brazil
 - **B.** Provision resources in the South America (São Paulo) Region in Brazil.
@@ -4636,7 +4636,7 @@ Amazon Athena allows you to query data directly from S3 using standard SQL.
 
 ## Question #242
 
-A user needs to automatically discover, classify, and protect sensitive data stored in Amazon S3. <br/> Which AWS service can meet these requirements?
+A user needs to automatically discover, classify, and protect sensitive data stored in Amazon S3. Which AWS service can meet these requirements?
 
 - **A.** Amazon Inspector
 - **B.** Amazon Macie
@@ -5119,7 +5119,7 @@ The Chat feature for technical support is available in the 'Business' and 'Enter
 
 ## Question #267
 
-A company wants to ensure that AWS Management Console users are meeting password complexity requirements. <br/> How can the company configure password complexity?
+A company wants to ensure that AWS Management Console users are meeting password complexity requirements. How can the company configure password complexity?
 
 - **A.** Using an AWS IAM user policy
 - **B.** Using an AWS Organizations service control policy (SCP)
@@ -5170,7 +5170,7 @@ Which services use AWS edge locations? (Choose two.)
 
 <br>
 
-**Correct Answer:** A,B
+**Correct Answer:** A, B
 
 Edge locations services: 'Amazon CloudFront' and 'AWS Shield'.
 </details>
@@ -5196,7 +5196,7 @@ RDS Multi-AZ (Multi-Availability Zone) performs automatic failover to the standb
 
 ## Question #271
 
-A company wants to track AWS resource configuration changes for compliance reasons. <br/> Which AWS feature can be used to meet this requirement?
+A company wants to track AWS resource configuration changes for compliance reasons. Which AWS feature can be used to meet this requirement?
 
 - **A.** AWS Cost and Usage Report
 - **B.** AWS Organizations service control policies (SCPs)
@@ -5616,7 +5616,7 @@ In the Shared Responsibility Model, 'AWS customers are responsible for patching 
 
 ## Question #293
 
-A company wants to migrate a MySQL database to AWS but does not have the budget for Database Administrators to handle routine tasks including provisioning, patching, and performing backups. <br/> Which AWS service will support this use case?
+A company wants to migrate a MySQL database to AWS but does not have the budget for Database Administrators to handle routine tasks including provisioning, patching, and performing backups. Which AWS service will support this use case?
 
 - **A.** Amazon RDS
 - **B.** Amazon DynamoDB
@@ -5846,7 +5846,7 @@ Benefit: 'Ability to focus on revenue-generating activities' (Undifferentiated h
 
 ## Question #305
 
-A user needs to regularly audit and evaluate the setup of all AWS resources, identify non-compliant accounts, and be notified when a resource changes. <br/> Which AWS service can be used to meet these requirements?
+A user needs to regularly audit and evaluate the setup of all AWS resources, identify non-compliant accounts, and be notified when a resource changes. Which AWS service can be used to meet these requirements?
 
 - **A.** AWS Trusted Advisor
 - **B.** AWS Config
@@ -6327,7 +6327,7 @@ Amazon EC2 Auto Scaling helps maintain availability by automatically replacing u
 
 ## Question #330
 
-A company is planning to launch an ecommerce site in a single AWS Region to a worldwide user base. <br/> Which AWS services will allow the company to reach users and provide low latency and high transfer speeds? (Choose two.)
+A company is planning to launch an ecommerce site in a single AWS Region to a worldwide user base. Which AWS services will allow the company to reach users and provide low latency and high transfer speeds? (Choose two.)
 
 - **A.** Application Load Balancer
 - **B.** AWS Global Accelerator
@@ -6423,7 +6423,7 @@ Amazon RDS is the best choice for migrating *structured* data (relational data) 
 
 ## Question #335
 
-A workload on AWS will run for the foreseeable future by using a consistent number of Amazon EC2 instances. <br/> What pricing model will minimize cost while ensuring that compute resources remain available?
+A workload on AWS will run for the foreseeable future by using a consistent number of Amazon EC2 instances. What pricing model will minimize cost while ensuring that compute resources remain available?
 
 - **A.** Dedicated Hosts
 - **B.** On-Demand Instances
@@ -6538,7 +6538,7 @@ Pay-as-you-go: 'reduces capital expenditures'.
 
 ## Question #341
 
-A startup is working on a new application that needs to go to market quickly. The application requirements may need to be adjusted in the near future. <br/> Which of the following is a characteristic of the AWS Cloud that would meet this specific need?
+A startup is working on a new application that needs to go to market quickly. The application requirements may need to be adjusted in the near future. Which of the following is a characteristic of the AWS Cloud that would meet this specific need?
 
 - **A.** Elasticity
 - **B.** Reliability
@@ -6766,7 +6766,7 @@ Which of the following AWS support plans provides access to only the seven core 
 
 ## Question #353
 
-A company has a MySQL database running on a single Amazon EC2 instance. The company now requires higher availability in the event of an outage. <br/> Which set of tasks would meet this requirement?
+A company has a MySQL database running on a single Amazon EC2 instance. The company now requires higher availability in the event of an outage. Which set of tasks would meet this requirement?
 
 - **A.** Add an Application Load Balancer in front of the EC2 instance
 - **B.** Configure EC2 Auto Recovery to move the instance to another Availability Zone
@@ -6785,7 +6785,7 @@ MySQL HA outage: 'Migrate to Amazon RDS and enable Multi-AZ'.
 
 ## Question #354
 
-A company has distributed its workload on both the AWS Cloud and some on-premises servers. <br/> What type of architecture is this?
+A company has distributed its workload on both the AWS Cloud and some on-premises servers. What type of architecture is this?
 
 - **A.** Virtual private network
 - **B.** Virtual private cloud
@@ -7117,10 +7117,10 @@ Amazon EC2 (Elastic Compute Cloud) and AWS Lambda are both compute services. EC2
 
 One benefit of On-Demand Amazon Elastic Compute Cloud (Amazon EC2) pricing is:
 
-- **A.** the ability to bid for a lower hourly cost.
-- **B.** paying a daily rate regardless of time used.
-- **C.** paying only for time used.
-- **D.** pre-paying for instances and paying a lower hourly rate.
+- **A.** The ability to bid for a lower hourly cost.
+- **B.** Paying a daily rate regardless of time used.
+- **C.** Paying only for time used.
+- **D.** Pre-paying for instances and paying a lower hourly rate.
 
 <details>
 <summary>Solution</summary>
@@ -7129,7 +7129,7 @@ One benefit of On-Demand Amazon Elastic Compute Cloud (Amazon EC2) pricing is:
 
 **Correct Answer:** C
 
-On-Demand benefit: 'paying only for time used'.
+On-Demand benefit: 'Paying only for time used'.
 </details>
 
 ## Question #372
@@ -7191,7 +7191,7 @@ Amazon Cloud Directory (deprecated/legacy service name often, or specific direct
 
 ## Question #375
 
-A Cloud Practitioner needs to store data for 7 years to meet regulatory requirements. <br/> Which AWS service will meet this requirement at the LOWEST cost?
+A Cloud Practitioner needs to store data for 7 years to meet regulatory requirements. Which AWS service will meet this requirement at the LOWEST cost?
 
 - **A.** Amazon S3
 - **B.** AWS Snowball
@@ -7406,10 +7406,10 @@ Amazon EC2 Auto Scaling automatically adds or removes instances based on demand.
 
 Which AWS feature should a customer leverage to achieve high availability of an application?
 
-- **A.** AWS Direct Connect
-- **B.** Availability Zones
-- **C.** Data centers
-- **D.** Amazon Virtual Private Cloud (Amazon VPC)
+- **A.** AWS Direct Connect.
+- **B.** Availability Zones.
+- **C.** Data centers.
+- **D.** Amazon Virtual Private Cloud (Amazon VPC).
 
 <details>
 <summary>Solution</summary>
@@ -7924,7 +7924,7 @@ AWS Artifact provides access to security and compliance reports (SOC, PCI, ISO).
 
 ## Question #413
 
-IT systems should be designed to reduce interdependencies, so that a change or failure in one component does not cascade to other components. <br/> This is an example of which principle of cloud architecture design?
+IT systems should be designed to reduce interdependencies, so that a change or failure in one component does not cascade to other components. This is an example of which principle of cloud architecture design?
 
 - **A.** Scalability
 - **B.** Loose coupling
@@ -8115,7 +8115,7 @@ Which of the following is a correct relationship between regions, Availability Z
 
 ## Question #423
 
-A company is building an application that requires the ability to send, store, and receive messages between application components. The company has another requirement to process messages in first-in, first-out (FIFO) order. <br/> Which AWS service should the company use?
+A company is building an application that requires the ability to send, store, and receive messages between application components. The company has another requirement to process messages in first-in, first-out (FIFO) order. Which AWS service should the company use?
 
 - **A.** AWS Step Functions
 - **B.** Amazon Simple Notification Service (Amazon SNS)
@@ -8345,7 +8345,7 @@ AWS CodeDeploy is a deployment service that automates software deployments to a 
 
 ## Question #435
 
-A user would like to encrypt data that is received, stored, and managed by AWS CloudTrail. <br/> Which AWS service will provide this capability?
+A user would like to encrypt data that is received, stored, and managed by AWS CloudTrail. Which AWS service will provide this capability?
 
 - **A.** AWS Secrets Manager
 - **B.** AWS Systems Manager
@@ -8422,7 +8422,7 @@ IaC allows: 'automate the infrastructure provisioning process'.
 
 ## Question #439
 
-A company wants to provide one of its employees with access to Amazon RDS. The company also wants to limit the interaction to only the AWS CLI and AWS software development kits (SDKs). <br/> Which combination of actions should the company take to meet these requirements while following the principles of least privilege? (Choose two.)
+A company wants to provide one of its employees with access to Amazon RDS. The company also wants to limit the interaction to only the AWS CLI and AWS software development kits (SDKs). Which combination of actions should the company take to meet these requirements while following the principles of least privilege? (Choose two.)
 
 - **A.** Create an IAM user and provide AWS Management Console access only.
 - **B.** Create an IAM user and provide programmatic access only.
@@ -8805,7 +8805,7 @@ For Amazon RDS (a managed service), AWS manages the OS, patching the database so
 
 ## Question #459
 
-A company is piloting a new customer-facing application on Amazon Elastic Compute Cloud (Amazon EC2) for one month. <br/> What pricing model is appropriate?
+A company is piloting a new customer-facing application on Amazon Elastic Compute Cloud (Amazon EC2) for one month. What pricing model is appropriate?
 
 - **A.** Reserved Instances
 - **B.** Spot Instances
@@ -9556,7 +9556,7 @@ TCO Calculator: 'estimate savings when comparing the AWS Cloud to an on-premises
 
 ## Question #498
 
-A company has a 500 TB image repository that needs to be transported to AWS for processing. <br/> Which AWS service can import this data MOST cost-effectively?
+A company has a 500 TB image repository that needs to be transported to AWS for processing. Which AWS service can import this data MOST cost-effectively?
 
 - **A.** AWS Snowball
 - **B.** AWS Direct Connect
@@ -9825,7 +9825,7 @@ Most significant discount: 'All Upfront Reserved Instances for a 3-year term'.
 
 ## Question #512
 
-A Cloud Practitioner is asked how to estimate the cost of using a new application on AWS. <br/> What is the MOST appropriate response?
+A Cloud Practitioner is asked how to estimate the cost of using a new application on AWS. What is the MOST appropriate response?
 
 - **A.** Inform the user that AWS pricing allows for on-demand pricing.
 - **B.** Direct the user to the AWS Simple Monthly Calculator for an estimate.
@@ -9939,7 +9939,7 @@ EC2 secure write S3: 'AWS IAM role'.
 
 ## Question #518
 
-A company's web application currently has tight dependencies on underlying components, so when one component fails the entire web application fails. <br> Applying which AWS Cloud design principle will address the current design issue?
+A company's web application currently has tight dependencies on underlying components, so when one component fails the entire web application fails. Applying which AWS Cloud design principle will address the current design issue?
 
 - **A.** Implementing elasticity, enabling the application to scale up or scale down as demand changes.
 - **B.** Enabling several EC2 instances to run in parallel to achieve better performance.
@@ -9997,7 +9997,7 @@ Amazon RDS provides 'Lower administrative burden' (managed service) and 'Scalabi
 
 ## Question #521
 
-A company has multiple data sources across the organization and wants to consolidate data into one data warehouse. <br/> Which AWS service can be used to meet this requirement?
+A company has multiple data sources across the organization and wants to consolidate data into one data warehouse. Which AWS service can be used to meet this requirement?
 
 - **A.** Amazon DynamoDB
 - **B.** Amazon Redshift
@@ -10096,7 +10096,7 @@ For managed services like DynamoDB, AWS is responsible for 'Operating system mai
 
 ## Question #526
 
-Users are reporting latency when connecting to a website with a global customer base. <br/> Which AWS service will improve the customer experience by reducing latency?
+Users are reporting latency when connecting to a website with a global customer base. Which AWS service will improve the customer experience by reducing latency?
 
 - **A.** Amazon CloudFront
 - **B.** AWS Direct Connect
@@ -10328,7 +10328,7 @@ Amazon Rekognition is a deep learning-based image and video analysis service tha
 
 ## Question #538
 
-A company must store critical business data in Amazon S3 with a backup to another AWS Region. <br/> How can this be achieved?
+A company must store critical business data in Amazon S3 with a backup to another AWS Region. How can this be achieved?
 
 - **A.** Use an Amazon CloudFront Content Delivery Network (CDN) to cache data globally
 - **B.** Set up Amazon S3 cross-region replication to another AWS Region
@@ -10385,7 +10385,7 @@ AWS Service Catalog allows organizations to create and manage catalogs of IT ser
 
 ## Question #541
 
-A user is planning to migrate an application workload to the AWS Cloud. <br/> Which control becomes the responsibility of AWS once the migration is complete?
+A user is planning to migrate an application workload to the AWS Cloud. Which control becomes the responsibility of AWS once the migration is complete?
 
 - **A.** Patching the guest operating system
 - **B.** Maintaining physical and environmental controls
@@ -10560,10 +10560,10 @@ ELB types: 'Classic Load Balancers' and 'Application Load Balancers'.
 
 Which Amazon EC2 instance pricing model can provide discounts of up to 90%?
 
-- **A.** Reserved Instances
-- **B.** On-Demand
-- **C.** Dedicated Hosts
-- **D.** Spot Instances
+- **A.** Reserved Instances.
+- **B.** On-Demand.
+- **C.** Dedicated Hosts.
+- **D.** Spot Instances.
 
 <details>
 <summary>Solution</summary>
@@ -11092,7 +11092,7 @@ Unlink member account: 'The member account must meet the requirements of a stand
 
 ## Question #578
 
-A company wants to ensure its infrastructure is designed for fault tolerance and business continuity in the event of an environmental disruption. <br/> Which AWS infrastructure component should the company replicate across?
+A company wants to ensure its infrastructure is designed for fault tolerance and business continuity in the event of an environmental disruption. Which AWS infrastructure component should the company replicate across?
 
 - **A.** Edge locations
 - **B.** Availability Zones
@@ -11149,7 +11149,7 @@ When comparing TCO, you include 'Data center security' costs (which are part of 
 
 ## Question #581
 
-Each department within a company has its own independent AWS account and its own payment method. New company leadership wants to centralize departmental governance and consolidate payments. <br/> How can this be achieved using AWS services or features?
+Each department within a company has its own independent AWS account and its own payment method. New company leadership wants to centralize departmental governance and consolidate payments. How can this be achieved using AWS services or features?
 
 - **A.** Forward monthly invoices for each account. Then create IAM roles to allow cross-account access.
 - **B.** Create a new AWS account. Then configure AWS Organizations and invite all existing accounts to join.
@@ -11572,7 +11572,7 @@ Shared Controls are controls which apply to both the infrastructure layer and cu
 
 ## Question #603
 
-A Cloud Practitioner needs a consistent and dedicated connection between AWS resources and an on-premises system. <br/> Which AWS service can fulfill this requirement?
+A Cloud Practitioner needs a consistent and dedicated connection between AWS resources and an on-premises system. Which AWS service can fulfill this requirement?
 
 - **A.** AWS Direct Connect
 - **B.** AWS VPN
@@ -11765,7 +11765,7 @@ Highest redundancy: 'Deploy the application in multiple Availability Zones in mu
 
 ## Question #613
 
-A user must meet compliance and software licensing requirements that state a workload must be hosted on a physical server. <br/> Which Amazon EC2 instance pricing option will meet these requirements?
+A user must meet compliance and software licensing requirements that state a workload must be hosted on a physical server. Which Amazon EC2 instance pricing option will meet these requirements?
 
 - **A.** Dedicated Hosts
 - **B.** Dedicated Instances
@@ -12614,7 +12614,7 @@ Amazon GuardDuty is a threat detection service that continuously monitors for ma
 
 ## Question #657
 
-A system in the AWS Cloud is designed to withstand the failure of one or more components. <br/> What is this an example of?
+A system in the AWS Cloud is designed to withstand the failure of one or more components. What is this an example of?
 
 - **A.** Elasticity
 - **B.** High Availability
@@ -12671,7 +12671,7 @@ Access services from code: 'AWS Software Development Kit' (SDK).
 
 ## Question #660
 
-An external auditor has requested that a company provide a list of all its IAM users, including the status of users' credentials and access keys. <br/> What it the SIMPLEST way to provide this information?
+An external auditor has requested that a company provide a list of all its IAM users, including the status of users' credentials and access keys. What it the SIMPLEST way to provide this information?
 
 - **A.** Create an IAM user account for the auditor, granting the auditor administrator permissions.
 - **B.** Take a screenshot of each user's page in the AWS Management Console, then provide the screenshots to the auditor.
@@ -12748,7 +12748,7 @@ Benefits of CloudFormation: 'Automates provisioning... safe and controlled manne
 
 ## Question #664
 
-A company is launching an e-commerce site that will store and process credit card data. The company requires information about AWS compliance reports and AWS agreements. <br/> Which AWS service provides on-demand access to these items?
+A company is launching an e-commerce site that will store and process credit card data. The company requires information about AWS compliance reports and AWS agreements. Which AWS service provides on-demand access to these items?
 
 - **A.** AWS Certificate Manager
 - **B.** AWS Config
@@ -13208,7 +13208,7 @@ Spot Instance benefit: 'When there is flexibility in when an application needs t
 
 ## Question #688
 
-A Cloud Practitioner identifies a billing issue after examining the AWS Cost and Usage report in the AWS Management Console. <br/> Which action can be taken to resolve this?
+A Cloud Practitioner identifies a billing issue after examining the AWS Cost and Usage report in the AWS Management Console. Which action can be taken to resolve this?
 
 - **A.** Open a detailed case related to billing and submit it to AWS Support for help.
 - **B.** Upload data describing the issue to a new object in a private Amazon S3 bucket.
@@ -13250,8 +13250,8 @@ What is the most cost-effective purchasing option for running a set of EC2 insta
 
 - **A.** On-Demand Instances.
 - **B.** Spot Instances.
-- **C.** Reserved Instances     - All Upfront.
-- **D.** Reserved Instances     - No Upfront.
+- **C.** Reserved Instances - All Upfront.
+- **D.** Reserved Instances - No Upfront.
 
 <details>
 <summary>Solution</summary>
@@ -13515,7 +13515,7 @@ Amazon Redshift is the AWS data warehousing service.
 
 ## Question #704
 
-A company is running a self-managed Oracle database directly on Amazon EC2 for its steady-state database. The company wants to reduce compute costs. <br/> Which option should the company use to maximize savings over a 3-year term?
+A company is running a self-managed Oracle database directly on Amazon EC2 for its steady-state database. The company wants to reduce compute costs. Which option should the company use to maximize savings over a 3-year term?
 
 - **A.** EC2 Dedicated Instances
 - **B.** EC2 Spot Instances
@@ -13824,7 +13824,7 @@ Hybrid architecture services: 'Amazon Route 53' (DNS resolution across hybrid) a
 
 ## Question #720
 
-A company is migrating from on-premises data centers to the AWS Cloud and is looking for hands-on help with the project. <br/> How can the company get this support? (Choose two.)
+A company is migrating from on-premises data centers to the AWS Cloud and is looking for hands-on help with the project. How can the company get this support? (Choose two.)
 
 - **A.** Ask for a quote from the AWS Marketplace team to perform a migration into the company's AWS account.
 - **B.** Contact AWS Support and open a case for assistance
@@ -14093,7 +14093,7 @@ Compliance reports: 'AWS Artifact'.
 
 ## Question #734
 
-A company is running an ecommerce application hosted in Europe. To decrease latency for users who access the website from other parts of the world, the company would like to cache frequently accessed static content closer to the users. <br/> Which AWS service will support these requirements?
+A company is running an ecommerce application hosted in Europe. To decrease latency for users who access the website from other parts of the world, the company would like to cache frequently accessed static content closer to the users. Which AWS service will support these requirements?
 
 - **A.** Amazon ElastiCache
 - **B.** Amazon CloudFront
@@ -14112,7 +14112,7 @@ Decrease latency static content: 'Amazon CloudFront'.
 
 ## Question #735
 
-A company requires a dedicated network connection between its on-premises servers and the AWS Cloud. <br/> Which AWS service should be used?
+A company requires a dedicated network connection between its on-premises servers and the AWS Cloud. Which AWS service should be used?
 
 - **A.** AWS VPN
 - **B.** AWS Direct Connect
@@ -14461,7 +14461,7 @@ Site-to-site VPN components: 'Customer gateway' and 'Virtual private gateway'.
 
 ## Question #753
 
-A new service using AWS must be highly available. Yet, due to regulatory requirements, all of its Amazon EC2 instances must be located in a single geographic area. <br/> According to best practices, to meet these requirements, the EC2 instances must be placed in at least two:
+A new service using AWS must be highly available. Yet, due to regulatory requirements, all of its Amazon EC2 instances must be located in a single geographic area. According to best practices, to meet these requirements, the EC2 instances must be placed in at least two:
 
 - **A.** AWS Regions
 - **B.** Availability Zones
@@ -14577,7 +14577,7 @@ Customer manages: 'Security group and ACL configuration' and 'Patch management o
 
 ## Question #759
 
-A company wants to use Amazon Elastic Compute Cloud (Amazon EC2) to deploy a global commercial application. The deployment solution should be built with the highest redundancy and fault tolerance. <br/> Based on this situation, the Amazon EC2 instances should be deployed:
+A company wants to use Amazon Elastic Compute Cloud (Amazon EC2) to deploy a global commercial application. The deployment solution should be built with the highest redundancy and fault tolerance. Based on this situation, the Amazon EC2 instances should be deployed:
 
 - **A.** in a single Availability Zone in one AWS Region
 - **B.** with multiple Elastic Network Interfaces belonging to different subnets
@@ -14769,7 +14769,7 @@ Lower variable costs: 'Economies of scale'.
 
 ## Question #769
 
-A company that does business online needs to quickly deliver new functionality in an iterative manner, minimizing the time to market. <br/> Which AWS Cloud feature can provide this?
+A company that does business online needs to quickly deliver new functionality in an iterative manner, minimizing the time to market. Which AWS Cloud feature can provide this?
 
 - **A.** Elasticity
 - **B.** High availability
@@ -14788,7 +14788,7 @@ Quickly deliver/Iterative: 'Agility'.
 
 ## Question #770
 
-A company wants to use an AWS service to monitor the health of application endpoints, with the ability to route traffic to healthy regional endpoints to improve application availability. <br/> Which service will support these requirements?
+A company wants to use an AWS service to monitor the health of application endpoints, with the ability to route traffic to healthy regional endpoints to improve application availability. Which service will support these requirements?
 
 - **A.** Amazon Inspector
 - **B.** Amazon CloudWatch
@@ -14845,7 +14845,7 @@ AWS shortens provision time by providing 'the ability to programmatically provis
 
 ## Question #773
 
-A company is designing an application hosted in a single AWS Region serving end-users spread across the world. The company wants to provide the end-users low latency access to the application data. <br/> Which of the following services will help fulfill this requirement?
+A company is designing an application hosted in a single AWS Region serving end-users spread across the world. The company wants to provide the end-users low latency access to the application data. Which of the following services will help fulfill this requirement?
 
 - **A.** Amazon CloudFront
 - **B.** AWS Direct Connect
@@ -14941,7 +14941,7 @@ Security groups act as a virtual firewall for your instance to control inbound a
 
 ## Question #778
 
-A company has a compliance requirement to record and evaluate configuration changes, as well as perform remediation actions on AWS resources. <br/> Which AWS service should the company use?
+A company has a compliance requirement to record and evaluate configuration changes, as well as perform remediation actions on AWS resources. Which AWS service should the company use?
 
 - **A.** AWS Config
 - **B.** AWS Secrets Manager
@@ -14960,7 +14960,7 @@ Record/evaluate config: 'AWS Config'.
 
 ## Question #779
 
-A company operating in the AWS Cloud requires separate invoices for specific environments, such as development, testing, and production. <br/> How can this be achieved?
+A company operating in the AWS Cloud requires separate invoices for specific environments, such as development, testing, and production. How can this be achieved?
 
 - **A.** Use multiple AWS accounts
 - **B.** Use resource tagging
@@ -15153,7 +15153,7 @@ Amazon Aurora is a MySQL and PostgreSQL-compatible relational database built for
 
 ## Question #789
 
-A web developer is concerned that a DDoS attack could target an application. <br/> Which AWS services or features can help protect against such an attack? (Choose two.)
+A web developer is concerned that a DDoS attack could target an application. Which AWS services or features can help protect against such an attack? (Choose two.)
 
 - **A.** AWS Shield
 - **B.** AWS CloudTrail
@@ -15269,7 +15269,7 @@ Amazon DynamoDB is a fast and reliable NoSQL database service.
 
 ## Question #795
 
-A company needs an Amazon S3 bucket that cannot have any public objects due to compliance requirements. <br/> How can this be accomplished?
+A company needs an Amazon S3 bucket that cannot have any public objects due to compliance requirements. How can this be accomplished?
 
 - **A.** Enable S3 Block Public Access from the AWS Management Console.
 - **B.** Hold a team meeting to discuss the importance if only uploading private S3 objects.
@@ -15307,8 +15307,9 @@ Amazon Lightsail is the easiest way to launch and manage a virtual private serve
 
 ## Question #797
 
-What is a user responsible for when running an application in the AWS Cloud?   - A. Managing physical hardware
+What is a user responsible for when running an application in the AWS Cloud?
 
+- **A.** Managing physical hardware
 - **B.** Updating the underlying hypervisor
 - **C.** Providing a list of users approved for data center access
 - **D.** Managing application software updates
@@ -15325,7 +15326,7 @@ User responsible for: 'Managing application software updates'.
 
 ## Question #798
 
-A company must ensure that its endpoint for a database instance remains the same after a single Availability Zone service interruption. The application needs to resume database operations without the need for manual administrative intervention. <br/> How can these requirements be met?
+A company must ensure that its endpoint for a database instance remains the same after a single Availability Zone service interruption. The application needs to resume database operations without the need for manual administrative intervention. How can these requirements be met?
 
 - **A.** Use multiple Amazon Route 53 routes to the standby database instance endpoint hosted on AWS Storage Gateway.
 - **B.** Configure Amazon RDS Multi-Availability Zone deployments with automatic failover to the standby.
@@ -15614,7 +15615,7 @@ Serverless compute options: 'AWS Fargate' (serverless for containers) and 'AWS L
 
 ## Question #813
 
-A company wants to try a third-party ecommerce solution before deciding to use it long term. <br/> Which AWS service or tool will support this effort?
+A company wants to try a third-party ecommerce solution before deciding to use it long term. Which AWS service or tool will support this effort?
 
 - **A.** AWS Marketplace
 - **B.** AWS Partner Network (APN)
@@ -16079,7 +16080,7 @@ EC2 costs are driven by Instance Type, Region, AMI, and usage duration. 'Number 
 
 ## Question #837
 
-A company is considering migrating its applications to AWS. The company wants to compare the cost of running the workload on-premises to running the equivalent workload on the AWS platform. <br/>Which tool can be used to perform this comparison?
+A company is considering migrating its applications to AWS. The company wants to compare the cost of running the workload on-premises to running the equivalent workload on the AWS platform. Which tool can be used to perform this comparison?
 
 - **A.** AWS Simple Monthly Calculator
 - **B.** AWS Total Cost of Ownership (TCO) Calculator
@@ -16098,7 +16099,7 @@ Compare cost on-prem vs AWS: 'AWS Total Cost of Ownership (TCO) Calculator'.
 
 ## Question #838
 
-An architecture design includes Amazon EC2, an Elastic Load Balancer, and Amazon RDS. <br/> What is the BEST way to get a monthly cost estimation for this architecture?
+An architecture design includes Amazon EC2, an Elastic Load Balancer, and Amazon RDS. What is the BEST way to get a monthly cost estimation for this architecture?
 
 - **A.** Open an AWS Support case, provide the architecture proposal, and ask for a monthly cost estimation.
 - **B.** Collect the published prices of the AWS services and calculate the monthly estimate.
@@ -16136,7 +16137,7 @@ Uninterruptible, 24h once a year: 'On-Demand Instances' (No commitment, guarante
 
 ## Question #840
 
-AnyCompany recently purchased Example Corp. Both companies use AWS resources, and AnyCompany wants a single aggregated bill.  <br/> Which option allows AnyCompany to receive a single bill?
+AnyCompany recently purchased Example Corp. Both companies use AWS resources, and AnyCompany wants a single aggregated bill. Which option allows AnyCompany to receive a single bill?
 
 - **A.** Example Corp. must submit a request to its AWS solutions architect or AWS technical account manager to link the accounts and consolidate billing.
 - **B.** AnyCompany must create a new support case in the AWS Support Center requesting that both bills be combined.
@@ -16155,7 +16156,7 @@ Aggregated bill: 'Send an invitation to join the organization...'.
 
 ## Question #841
 
-A company is expecting a short-term spike in internet traffic for its application. During the traffic increase, the application cannot be interrupted. The company also needs to minimize cost and maximize flexibility. <br/> Which Amazon EC2 instance type should the company use to meet these requirements?
+A company is expecting a short-term spike in internet traffic for its application. During the traffic increase, the application cannot be interrupted. The company also needs to minimize cost and maximize flexibility. Which Amazon EC2 instance type should the company use to meet these requirements?
 
 - **A.** On-Demand Instances
 - **B.** Spot Instances
@@ -16443,7 +16444,7 @@ Customer responsibility: 'Patching of operating systems' and 'Configuration of t
 
 ## Question #856
 
-A user needs to generate a report that outlines the status of key security checks in an AWS account. The report must include: <br/> (The status of Amazon S3 bucket permissions, Whether multi-factor authentication is enabled for the AWS account root user, If any security groups are configured to allow unrestricted access.) <br/> Where can all this information be found in one location?
+A user needs to generate a report that outlines the status of key security checks in an AWS account. The report must include: (The status of Amazon S3 bucket permissions, Whether multi-factor authentication is enabled for the AWS account root user, If any security groups are configured to allow unrestricted access.) Where can all this information be found in one location?
 
 - **A.** Amazon QuickSight dashboard
 - **B.** AWS CloudTrail trails
@@ -16540,7 +16541,7 @@ Valid EC2 Reserved Instance types are 'Convertible' and 'Standard'. 'Expedited' 
 
 ## Question #861
 
-A company wants to migrate its applications to a VPC on AWS. These applications will need to access on-premises resources. <br/> What combination of actions will enable the company to accomplish this goal? (Choose two.)
+A company wants to migrate its applications to a VPC on AWS. These applications will need to access on-premises resources. What combination of actions will enable the company to accomplish this goal? (Choose two.)
 
 - **A.** Use the AWS Service Catalog to identify a list of on-premises resources that can be migrated.
 - **B.** Build a VPN connection between an on-premises device and a virtual private gateway in the new VPC.
@@ -16579,7 +16580,7 @@ Low-cost durable storage for immediate retrieval: 'Amazon S3'. (Glacier is not i
 
 ## Question #863
 
-A user has limited knowledge of AWS services, but wants to quickly deploy a scalable Node.js application in the AWS Cloud. <br/> Which service should be used to deploy the application?
+A user has limited knowledge of AWS services, but wants to quickly deploy a scalable Node.js application in the AWS Cloud. Which service should be used to deploy the application?
 
 - **A.** AWS CloudFormation
 - **B.** AWS Elastic Beanstalk
@@ -16676,7 +16677,7 @@ Re-architecting monolithic: 'Implement loose coupling' (Microservices) and 'Desi
 
 ## Question #868
 
-A user deploys an Amazon RDS DB instance in multiple Availability Zones. <br/> This strategy involves which pillar of the AWS Well-Architected Framework?
+A user deploys an Amazon RDS DB instance in multiple Availability Zones. This strategy involves which pillar of the AWS Well-Architected Framework?
 
 - **A.** Performance efficiency
 - **B.** Reliability
@@ -17061,7 +17062,7 @@ Identify user terminating instance: 'AWS CloudTrail'.
 
 ## Question #888
 
-A user needs an automated security assessment report that will identify unintended network access to Amazon EC2 instances and vulnerabilities on those instances. <br/> Which AWS service will provide this assessment report?
+A user needs an automated security assessment report that will identify unintended network access to Amazon EC2 instances and vulnerabilities on those instances. Which AWS service will provide this assessment report?
 
 - **A.** EC2 security groups
 - **B.** AWS Config
@@ -17272,7 +17273,7 @@ Free security action: 'Accessing forums, blogs, and whitepapers'.
 
 ## Question #899
 
-A company needs protection from expanded distributed denial of service (DDoS) attacks on its website and assistance from AWS experts during such events. <br/> Which AWS managed service will meet these requirements?
+A company needs protection from expanded distributed denial of service (DDoS) attacks on its website and assistance from AWS experts during such events. Which AWS managed service will meet these requirements?
 
 - **A.** AWS Shield Advanced
 - **B.** AWS Firewall Manager
@@ -17539,7 +17540,7 @@ The AWS Cost & Usage Report (CUR) provides the most granular data about your cos
 
 ## Question #913
 
-A user needs to quickly deploy a non-relational database on AWS. The user does not want to manage the underlying hardware or the database software. <br/> Which AWS service can be used to accomplish this?
+A user needs to quickly deploy a non-relational database on AWS. The user does not want to manage the underlying hardware or the database software. Which AWS service can be used to accomplish this?
 
 - **A.** Amazon RDS
 - **B.** Amazon DynamoDB
@@ -17812,7 +17813,7 @@ AWS Resource Groups allow you to create a custom console view for resources that
 
 ## Question #927
 
-An ecommerce company anticipates a huge increase in web traffic for two very popular upcoming shopping holidays. <br/> Which AWS service or feature can be configured to dynamically adjust resources to meet this change in demand?
+An ecommerce company anticipates a huge increase in web traffic for two very popular upcoming shopping holidays. Which AWS service or feature can be configured to dynamically adjust resources to meet this change in demand?
 
 - **A.** AWS CloudTrail
 - **B.** Amazon EC2 Auto Scaling
@@ -17831,7 +17832,7 @@ Dynamic adjust resources: 'Amazon EC2 Auto Scaling'.
 
 ## Question #928
 
-A company has deployed several relational databases on Amazon EC2 instances. Every month, the database software vendor releases new security patches that need to be applied to the databases. <br/> What is the MOST efficient way to apply the security patches?
+A company has deployed several relational databases on Amazon EC2 instances. Every month, the database software vendor releases new security patches that need to be applied to the databases. What is the MOST efficient way to apply the security patches?
 
 - **A.** Connect to each database instance on a monthly basis, and download and apply the necessary security patches from the vendor.
 - **B.** Enable automatic patching for the instances using the Amazon RDS console.
@@ -17869,7 +17870,7 @@ Amazon Inspector is an automated security assessment service that helps improve 
 
 ## Question #930
 
-A user has a stateful workload that will run on Amazon EC2 for the next 3 years. <br/> What is the MOST cost-effective pricing model for this workload?
+A user has a stateful workload that will run on Amazon EC2 for the next 3 years. What is the MOST cost-effective pricing model for this workload?
 
 - **A.** On-Demand Instances
 - **B.** Reserved Instances
@@ -17987,9 +17988,9 @@ Per-core license: 'Dedicated Hosts'.
 A company’s AWS workflow requires that it periodically perform large-scale image and video processing jobs. The customer is seeking to minimize cost and has stated that the amount of time it takes to process these jobs is not critical, but that cost minimization is the most important factor in designing the solution. Which EC2 instance class is best suited for this processing?
 
 - **A.** EC2 On-Demand Instances.
-- **B.** EC2 Reserved Instances     - No Upfront.
+- **B.** EC2 Reserved Instances - No Upfront.
 - **C.** EC2 Spot Instances.
-- **D.** EC2 Reserved Instances     - All Upfront.
+- **D.** EC2 Reserved Instances - All Upfront.
 
 <details>
 <summary>Solution</summary>

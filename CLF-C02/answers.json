@@ -3883,7 +3883,7 @@
     },
     {
         "id": "819",
-        "answer": "A,B",
+        "answer": "A, B",
         "explanation": "Edge locations services: 'Amazon CloudFront' and 'AWS Shield'.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
