@@ -50,6 +50,26 @@ Copyright (c) 2026 zghanw
 - **Questions used:** 200
 - **Commit:** [`49ece49`](https://github.com/zghanw/aws-solutions-architect-associate/tree/49ece49e57d4cc0846037a91a173245887fabc5e)
 
+## SOA-C03
+
+### [zghanw/aws-cloudops-engineer-associate](https://github.com/zghanw/aws-cloudops-engineer-associate)
+
+Copyright (c) 2026 zghanw
+
+- **License:** MIT
+- **Questions used:** 325
+- **Commit:** [`77911e7`](https://github.com/zghanw/aws-cloudops-engineer-associate/tree/77911e7e757ac409e4823fd5365f47fd052d29d6)
+
+## DVA-C03
+
+### [zghanw/aws-developer-associate](https://github.com/zghanw/aws-developer-associate)
+
+Copyright (c) 2026 zghanw
+
+- **License:** MIT
+- **Questions used:** 200
+- **Commit:** [`f74c344`](https://github.com/zghanw/aws-developer-associate/tree/f74c34467ade3e47ed272221cede8fdb11ec95a8)
+
 ## MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

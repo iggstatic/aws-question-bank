@@ -1,0 +1,1202 @@
+[
+    {
+        "id": "1",
+        "answer": "D",
+        "explanation": "The queue stores orders durably, so the order service succeeds even when the inventory service is down. The inventory service pulls messages when it has capacity, which is the loose coupling the scenario asks for.\n- A: A longer timeout and retries keep the two services tightly coupled. If the inventory service is down for longer than the retries, the order still fails.\n- B: The order service still waits for the inventory service to answer before it confirms the order. When the inventory service is down, no reply arrives and orders still fail, so the services stay coupled.\n- C: SNS pushes messages to the endpoint instead of letting the service pull at its own pace. After the retry policy runs out, undelivered messages are lost unless a dead-letter queue is set, so orders can be dropped during a long outage.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "2",
+        "answer": "D",
+        "explanation": "This is the SNS to SQS fan-out pattern. Each queue holds a copy of every event until its service is ready, and a new consumer only needs a new queue subscribed to the topic.\n- A: Consumers of one queue compete for messages, so each trip event reaches only one of the three services. Every service needs its own copy of each event.\n- B: Each service gets a copy, but the trip service must know every queue. Adding a consumer means changing the trip service, which the team wants to avoid.\n- C: Direct HTTPS delivery depends on the endpoint being reachable. A service that is offline for hours can miss events after the delivery retries run out, because no queue holds them.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "3",
+        "answer": "D, E",
+        "explanation": "- A: One message group keeps every instruction in order, but it also serializes all merchants. The scenario needs merchants processed in parallel.\n- B: Content-based deduplication hashes the message body. Each retry has a new timestamp, so the hash changes and the retry is not treated as a duplicate.\n- C: A standard queue does not guarantee order and can deliver duplicates. A delivery delay does not remove retries.\n- D (correct): A deduplication ID taken from the instruction stays the same across retries. SQS drops any message with an ID it already accepted within the 5-minute deduplication interval.\n- E (correct): Messages in the same message group are delivered in strict order, and different groups can be consumed in parallel. Grouping by merchant gives per-merchant ordering with parallelism across merchants.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "4",
+        "answer": "D",
+        "explanation": "With the header set to Event, API Gateway invokes the function asynchronously. Lambda queues the event and the method returns at once while the export runs and sends its email, with no new resources.\n- A: This also returns quickly, but it adds a queue and a second function to build and run. The asynchronous invocation header gets the same result with one setting.\n- B: Provisioned concurrency removes cold starts and more memory adds CPU, but the export still takes minutes. The method would still time out.\n- C: The client would still wait about 4 minutes for a response, which breaks the few-seconds requirement. Raising the timeout above 29 seconds can also require a lower account throttle quota.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "5",
+        "answer": "D",
+        "explanation": "The API returns at once with a job ID, and the queue and worker create the report in the background. The client polls the status route with the job ID and downloads the report when it is ready.\n- A: The client would wait minutes for the response, which breaks the 2-second requirement. A longer timeout does not change the synchronous pattern.\n- B: More memory and no cold starts may shorten the work a little, but a report still takes minutes. The client still cannot get a response within 2 seconds.\n- C: A synchronous workflow makes the client wait until the report is done. Express Workflows also have a maximum duration of 5 minutes, and some reports take 6.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "6",
+        "answer": "D",
+        "explanation": "A Synchronous Express Workflow starts, waits until it completes, and returns the output. API Gateway can pass that output straight back in the HTTP response, and the workflow handles retries between steps.\n- A: StartExecution returns as soon as the execution starts, with only an execution ARN. The API cannot return the result of the steps in the same response.\n- B: Polling moves the waiting to the client and needs extra requests. The API itself still does not return the combined result in its response.\n- C: Asynchronous Express Workflows confirm that the workflow started but do not wait for it to finish. The result is not available in the HTTP response.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "7",
+        "answer": "D",
+        "explanation": "Standard mode retries with exponential backoff and full jitter, and AWS_MAX_ATTEMPTS raises the attempt count. The SDK reads both environment variables, so every client changes without a code change.\n- A: A redrive policy controls how many times a consumer can receive a message before it moves to a dead-letter queue. It does not retry the SDK calls to S3 and DynamoDB that are throttled.\n- B: Adaptive mode adds client-side rate limiting, but the attempt count stays at the default. The calls would still stop after the default number of attempts.\n- C: This changes the application code, which is not allowed. A fixed 1-second sleep also has no backoff or jitter.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "8",
+        "answer": "C",
+        "explanation": "The conditional write records each payment ID once, and a second attempt fails the condition and skips the charge. This makes the function idempotent, which AWS recommends for event source mappings that deliver at least once.\n- A: Two copies of a message processed at the same time can both find no record and both charge. A read followed by a separate write is not atomic, and an eventually consistent read can also miss a recent write.\n- B: A longer visibility timeout reduces redelivery while a message is in progress. A standard queue still delivers at least once, so a duplicate can still arrive and be charged.\n- D: A standard queue can deliver a second copy that the function receives anyway. Deleting first also loses the payment if the charge then fails.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "9",
+        "answer": "C",
+        "explanation": "The Retry field multiplies the interval by BackoffRate after each attempt, and JitterStrategy FULL randomizes each delay. When the retries are used up, the Catch field moves the execution to the fallback state instead of failing.\n- A: A fixed delay has no backoff or jitter, and a loop back to the Task state has no limit on attempts. This builds retry logic by hand that the Retry field already provides.\n- B: A longer task timeout does not retry the call, and the workflow still fails. Handling the failure afterward with EventBridge does not meet the requirement that the workflow does not fail.\n- D: A MaxAttempts value of 0 means the error is never retried. The workflow would go to the fallback on the first timeout.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "10",
+        "answer": "D",
+        "explanation": "API Gateway checks required parameters and validates the body against the model before the integration runs. Invalid requests get a 400 response and never invoke the function.\n- A: WAF rules can match strings, but writing a rule for every field is more work than a schema and does not validate the body structure. Request validation is the built-in feature for this.\n- B: Lambda authorizers receive headers, query strings, and context, not the request body, so the body checks cannot work. It also adds a second function to maintain.\n- C: The function would still be invoked for every bad request. The scenario needs the API to reject them before the function runs.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "11",
+        "answer": "C",
+        "explanation": "A mapping template is a Velocity Template Language script that runs on the integration request. It can read the old fields and write the nested object that the new service expects, with no change to clients or service.\n- A: A request validator only checks a request against a model. It rejects requests that do not match instead of changing them, so every existing client would fail.\n- B: Stage variables hold configuration values such as an endpoint name. They do not rewrite a request body, and a proxy integration passes the body through as it is.\n- D: HTTP API parameter mapping can change headers, query strings, and paths, but HTTP APIs do not support request body transformation. The body would reach the service unchanged.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "12",
+        "answer": "A",
+        "explanation": "REST APIs support API keys and usage plans, which set a rate limit, a burst, and a quota for the keys associated with each plan. Partners get their own key and their tier's limits with no custom code.\n- B: Route throttling applies to everyone who calls the route, not to each partner. HTTP APIs have no per-client quotas, and duplicating routes for tiers is hard to maintain.\n- C: This builds key checks and quota counting in custom code, which the company wants to avoid. HTTP APIs do not offer API keys or usage plans.\n- D: Stage and method throttling apply to all callers together, and one shared key cannot identify partners. There would be no quota or rate limit for each partner.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "13",
+        "answer": "B",
+        "explanation": "With a Lambda proxy integration, the backend must return the CORS headers itself, because there is no integration response for API Gateway to add them. The function must include the header in its response.\n- A: Integration response mappings apply to non-proxy integrations. A proxy integration returns the function's response as it is, so there is no mapping to configure.\n- C: The preflight request succeeds, so the OPTIONS method exists and answers correctly. The failure is on the GET response.\n- D: If the allowed origin did not match, the preflight request would fail. The browser reports that the header is missing from the GET response, not that it is wrong.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "14",
+        "answer": "B",
+        "explanation": "When the response is truncated, S3 returns a NextContinuationToken. Passing it as ContinuationToken in the next call returns the next page, and an SDK paginator does this loop for the developer.\n- A: ListObjectsV2 returns at most 1,000 keys for each call. A larger MaxKeys value does not raise that limit.\n- C: StartAfter set to the prefix starts the listing at the same place every time, so each call returns the same first 1,000 keys. The loop would never move past the first page.\n- D: The 1,000-key limit is a property of each call, not of the function's resources. More memory or time does not return more keys.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "15",
+        "answer": "C",
+        "explanation": "Multipart upload sends parts in parallel for better throughput, and a network error only means uploading the interrupted parts again. AWS recommends it for large objects and spotty networks.\n- A: Transfer Acceleration helps clients far from the bucket's Region, but this service is in the same Region. A single PUT still restarts from the beginning after an error.\n- B: Video files compress poorly, and the upload is still one request. Any network error still restarts the whole file.\n- D: A presigned URL grants access but does not change how the data moves. One PUT request still restarts the whole file after an error.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "16",
+        "answer": "B",
+        "explanation": "When some writes in a batch are throttled, BatchWriteItem still succeeds and returns the failed writes in UnprocessedItems. Resending them with backoff gets every reading into the table.\n- A: This only detects missing readings after the fact. It does not write them, so the data is still lost unless more code resends it.\n- C: BatchWriteItem does not support conditions on individual put requests. Conditions would not report throttled writes anyway.\n- D: Smaller batches can still have throttled writes. A 200 response does not mean every item was written, so readings would still go missing.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "17",
+        "answer": "A",
+        "explanation": "The partition key decides which shard gets each record. With 20,000 distinct truck IDs, records spread across all shards, and records with the same key go to the same shard, so each truck's readings stay in order.\n- B: The API call type does not change which shard a record goes to. The same three keys still overload the same shards, with more request overhead.\n- C: Three partition key values still map to at most three shards. The new shards would sit idle while the hot shards keep throttling.\n- D: One hash value sends every record to the same shard. This makes the hot shard problem worse.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "18",
+        "answer": "B",
+        "explanation": "Enhanced fan-out gives each registered consumer its own read throughput per shard and pushes records to it. AWS documents a typical average delay of about 70 ms, whether there is one consumer or five.\n- A: More shards add capacity, but every polling consumer still shares the read limits of each shard. Propagation delay stays high with five shared consumers.\n- C: Firehose buffers records before it delivers them, which adds seconds to minutes of delay. This increases latency.\n- D: Each shard supports only five read transactions per second, shared by all consumers. A higher polling rate leads to throttling, not lower latency.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "19",
+        "answer": "C",
+        "explanation": "Firehose buffers incoming records and invokes the function to transform them before delivery. One function handles the conversion and enrichment inside the managed stream.\n- A: This writes each object twice and adds a second pipeline to run. Firehose can do the transformation before the data is written.\n- B: This works, but a KCL application on EC2 means servers, scaling, and checkpointing to manage. That is more overhead than a Firehose transformation.\n- D: Record format conversion turns JSON input into Apache Parquet or Apache ORC. It does not convert CSV to JSON and cannot add the region field.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "20",
+        "answer": "D",
+        "explanation": "On-demand mode needs no capacity planning, and Kinesis Data Streams manages the shards as throughput changes. It scales with each new peak, with no scripts.\n- A: Scheduled scaling needs a script and only works when sales are known in advance. The spikes here are unpredictable, and the team does not want scaling scripts.\n- B: Sizing for the peak is capacity planning, which the team wants to avoid, and it pays for idle shards for weeks. A spike larger than planned still throttles.\n- C: This is a custom scaling script that reacts after throttling starts. The team does not want to run scaling code.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "21",
+        "answer": "B",
+        "explanation": "Lambda delivers the data of each Kinesis record as a Base64 encoded string. The function must decode it to text first, and then the JSON parses normally.\n- A: The value is Base64 text, not escaped JSON. Parsing it a second time fails in the same way.\n- C: Server-side encryption of a stream is transparent to consumers that have permission to read it. The data reaches the function decrypted, so KMS is not the cause.\n- D: Batch size controls how many records arrive in each event. Each record's data is still Base64 encoded, so parsing still fails.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "22",
+        "answer": "D",
+        "explanation": "The document client marshalls native JavaScript values into DynamoDB attribute values on writes and unmarshalls them on reads. The code works with plain objects only.\n- A: The low-level client expects attribute values with type descriptors. Plain objects fail validation instead of being converted.\n- B: The low-level client still needs a type descriptor for the string attribute. Storing one string also stops the code from using individual attributes in expressions or indexes.\n- C: A table definition declares only the key attributes, and other attributes have no schema. The SDK calls would still need type descriptors.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "23",
+        "answer": "A",
+        "explanation": "S3 filters notifications by the prefix and suffix of the object key. Only .jpg objects under uploads/ invoke the function, so thumbnails written to thumbnails/ never trigger it.\n- B: The thumbnails also end in .jpg, so each one still matches the filter. The loop continues.\n- C: The check stops the loop, but S3 still invokes the function for every thumbnail. The function must not run for anything except new .jpg uploads.\n- D: Reserved concurrency of 1 only slows the loop and throttles real uploads. The function still runs for its own thumbnails.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "24",
+        "answer": "D",
+        "explanation": "Event patterns support numeric comparisons and lists of allowed values. The rule invokes the function only for matching orders, with no extra resources or code.\n- A: Event source mapping filters can do this, but the design adds a queue and a mapping to run. Filtering in the existing rule does the same with less to manage.\n- B: An input transformer changes the shape of the event that the target receives. It cannot drop events, so the function still runs for every order.\n- C: This moves routing logic into the publisher and needs a code change. A second bus is more to manage than one updated pattern.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "25",
+        "answer": "B",
+        "explanation": "With the MessageBody scope, SNS applies the filter policy to the JSON body. Only messages with a status of shipped reach the shipping queue, and the publisher is unchanged.\n- A: The default scope applies the filter policy to message attributes. These messages have no attributes, so no message matches and the queue receives nothing.\n- C: The order service would have to publish shipped orders to the new topic, which changes the publisher code. The requirement does not allow that.\n- D: Raw message delivery removes the SNS envelope, but the queue still receives every message. The filtering happens in the consumer instead of before delivery.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "26",
+        "answer": "B",
+        "explanation": "A one-time schedule invokes its target only once, at the time in the at() expression, evaluated in the chosen time zone. EventBridge Scheduler is built for large numbers of schedules, and it can delete them after they run.\n- A: SQS message timers and delay queues support delays of up to 15 minutes. A reminder due hours or days later cannot wait in the queue this way.\n- C: TTL deletes expired items typically within a few days after the expiration time, not at a precise moment. Reminders would arrive at unpredictable times.\n- D: Rules are built for recurring patterns on an event bus and have a quota per bus. Thousands of short-lived rules also need cleanup code.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "27",
+        "answer": "C",
+        "explanation": "A feature spec produces requirements.md with user stories and acceptance criteria, design.md with the architecture and sequence diagrams, and tasks.md with trackable tasks. The files live in .kiro/specs/ in the repository, so they can be reviewed in pull requests.\n- A: Steering files give Kiro persistent context about the product, stack, and structure. They do not produce requirements, a design, or a tracked task list for one feature.\n- B: The hook writes notes only after Kiro creates code, which is too late. It also produces no requirements or task list.\n- D: Bugfix specs capture the current, expected, and unchanged behavior of a defect. They are for fixing bugs, not for planning a new feature.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "28",
+        "answer": "B",
+        "explanation": "Workspace steering files in .kiro/steering/ travel with the repository. The fileMatch inclusion mode loads the file only when Kiro works with files that match the pattern.\n- A: AGENTS.md files are picked up automatically, but they do not support inclusion modes and are always included. The conventions would load in every session.\n- C: Global steering applies to every workspace on that one computer. Other developers do not get it, and it loads for all files.\n- D: Workspace steering in the repository reaches every developer, but always inclusion loads the file into every interaction. Sessions that never touch src/api/ would still get the context.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "29",
+        "answer": "B",
+        "explanation": "A PostFileSave hook fires when the agent saves or edits a file whose path matches the matcher. The command action runs ESLint each time, with no prompt from anyone.\n- A: Post Task Execution fires after a spec task completes, not after each file save. Edits outside spec tasks would never be linted.\n- C: Steering is guidance that the agent reads, not an event-driven action. Linting would depend on the agent choosing to follow the instruction each time.\n- D: PreToolUse fires before the agent runs a tool, such as a shell command. It does not fire when files are saved, so ESLint would run at the wrong times.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "30",
+        "answer": "A",
+        "explanation": "The workspace-level mcp.json is the place for project-specific MCP servers. Committed with the repository, it gives every developer the same server and its tools.\n- B: A command hook runs a shell command when the event fires. It does not register the server's tools with the agent.\n- C: Steering adds text to the agent's context. It does not configure or connect an MCP server, so the tools would not exist.\n- D: The user-level file applies to all workspaces, but only on that developer's computer. Developers who clone the repository do not get it.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "31",
+        "answer": "B",
+        "explanation": "The Converse API works with all Bedrock models that support messages, so the same code runs with different models. Multi-turn conversations use the same messages list, and switching models is a configuration change.\n- A: Streaming does not change the request format, which is still different for each provider. Managing templates for each provider is extra work that Converse removes.\n- C: Agents add orchestration, instructions, and resources to manage for each model. That is far more than the feature needs to compare models. This service is now Amazon Bedrock Agents Classic and is closed to new customers.\n- D: This works, but the team must write and maintain an adapter for every provider. The Converse API already gives one request and response format.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "32",
+        "answer": "B",
+        "explanation": "ConverseStream returns the response as a stream of events, and each contentBlockDelta carries the next piece of text. The function streams those pieces to the widget, for example with Lambda response streaming.\n- A: Splitting starts only after the full answer has been generated. The wait before the first text appears stays the same.\n- C: Batch inference is asynchronous and built for large offline jobs. Users would wait longer, not see text sooner.\n- D: A lower token limit can cut answers short, but the widget still shows nothing until the whole response is ready. It also changes the answers that users get.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "33",
+        "answer": "D",
+        "explanation": "AWS recommends retrying throttling errors with exponential backoff and random jitter within a bounded retry budget. The delays spread retries out and give the quota time to recover.\n- A: More parallel requests use the quota faster. This increases throttling instead of handling it.\n- B: Immediate, unlimited retries add load at the moment the quota is already exceeded. Synchronized retries from many invocations make throttling worse.\n- C: Bedrock quotas are scoped to the model and to how it is called, such as on demand or through an inference profile, not to the API operation. Switching operations does not add capacity.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "34",
+        "answer": "A",
+        "explanation": "Batch inference takes JSONL input files from S3, processes the prompts asynchronously, and writes the outputs to S3. One job request replaces 80,000 individual calls.\n- B: The queue spreads the work out, but each message is still an individual model call. The developer still owns the throttling and retry logic.\n- C: This sends 80,000 separate requests from custom code that must handle throttling and resume after failures. The developer wants to avoid that code.\n- D: Streaming helps interactive users see text sooner, which this offline job does not need. It is still one call per article from a server to manage.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "35",
+        "answer": "A, B",
+        "explanation": "- A (correct): Lambda creates network interfaces in the chosen subnets with the chosen security group. The database security group already trusts app-sg, so the connection is allowed inside the VPC.\n- B (correct): The managed policy grants the network interface permissions, such as ec2:CreateNetworkInterface, that Lambda needs to attach the function to a VPC. Without them, the VPC configuration fails.\n- C: This exposes the database to the internet, which the requirements forbid. Lambda does not offer a fixed IP range to allow either.\n- D: A NAT gateway gives private subnets outbound internet access. The database is inside the VPC, so traffic to it does not need a NAT gateway.\n- E: Connecting a function to a public subnet does not give it a public IP address or internet access. It is also not needed to reach a database inside the VPC.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "36",
+        "answer": "C",
+        "explanation": "A gateway endpoint adds a route to S3 in the subnet route tables, so the function reaches S3 privately. There is no additional charge for gateway endpoints.\n- A: The function needs the VPC to reach the private RDS database. Exposing the database through a public endpoint weakens security to fix an S3 routing problem.\n- B: A NAT gateway works, but it has an hourly charge and a charge for each gigabyte processed. A gateway endpoint reaches S3 for free.\n- D: An interface endpoint also works, but it is billed by the hour and by data processed. The gateway endpoint for S3 has no extra charge.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "37",
+        "answer": "C",
+        "explanation": "RDS Proxy pools and shares database connections, so many function instances reuse a smaller number of connections to the database. Connections that cannot be served right away are queued instead of failing.\n- A: Capping concurrency at 50 reduces connections, but the developer must keep the function's concurrency. Orders would also queue or fail during sales.\n- B: Opening and closing a connection on every invocation still creates one connection per concurrent execution, and it adds the cost of creating connections at a high rate.\n- D: The function writes orders, and a read replica accepts only reads. The replica also has its own connection limit.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "38",
+        "answer": "B",
+        "explanation": "A layer holds shared dependencies apart from the function code. Each update is published once as a new layer version, and the functions reference it instead of bundling the library.\n- A: A build script automates the copying, but every package still contains the library. The team wants to stop copying it.\n- C: Extensions integrate with the execution environment for tasks such as monitoring. Shipping a library does not need one.\n- D: Downloading code at run time adds latency to invocations and custom loading logic. A layer delivers the library to /opt without code.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "39",
+        "answer": "C",
+        "explanation": "The extension retrieves parameters and caches them for the TTL, so most invocations read from a local cache instead of calling Parameter Store. A 300-second TTL fits the accepted delay with no custom caching code.\n- A: More retries make throttled calls succeed more often but add latency, and the call volume stays the same. The root cause, one call for each value on every invocation, remains.\n- B: This works, but it adds a scheduled function and a table to build and run. The extension provides the same caching as a managed layer.\n- D: Environment variables change only when the function configuration is updated. A parameter change would need a redeployment instead of taking effect within 5 minutes.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "40",
+        "answer": "D",
+        "explanation": "Code outside the handler runs once when the execution environment initializes. Later invocations in the same environment reuse the client and the loaded file.\n- A: More /tmp space does not stop the function from downloading the file on every invocation. The download still happens inside the handler.\n- B: A longer timeout lets slow invocations finish but does not make them faster. The repeated setup work stays in every invocation.\n- C: Environment variables are limited to 4 KB in total for a function. A 20 MB file does not fit.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "41",
+        "answer": "B",
+        "explanation": "Ephemeral storage sets the size of /tmp, which can be configured between 512 MB and 10,240 MB. That holds a 4 GB input and its converted output.\n- A: The error is about disk space, not time. A longer timeout does not add space in /tmp.\n- C: Memory and /tmp storage are separate settings. More memory adds CPU but leaves the /tmp space unchanged.\n- D: The /opt directory holds layer content and is read-only at run time. The function cannot write the files there.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "42",
+        "answer": "A",
+        "explanation": "Reserved concurrency sets both the maximum and the minimum number of concurrent instances for one function. Events over the limit are throttled and retried by Lambda, and other functions keep the rest of the account's concurrency.\n- B: Retry settings control what happens after a failure. They do not limit how many instances run at once.\n- C: An account quota applies to every function in the Region. It would limit the other functions too.\n- D: Provisioned concurrency keeps environments initialized, but it does not cap scaling. The function can still scale past 20 with standard concurrency.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "43",
+        "answer": "D",
+        "explanation": "An on-failure destination receives an invocation record with the request and the response details, including the error. This gives the team the event and the failure information in one message.\n- A: A dead-letter queue receives the content of the event, with only a request ID, an error code, and the first 1 KB of the error message as message attributes. It does not include the function's response, so the stack trace would be missing.\n- B: The queue would receive every upload event, with no error details. Matching it against logs is manual and does not capture the stack trace.\n- C: Reporting failures as successes hides real errors from metrics and retries. It is a workaround for a feature that destinations already provide.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "44",
+        "answer": "B",
+        "explanation": "Lambda discards events that wait longer than the maximum event age, which can be as low as 60 seconds. One retry attempt matches the requirement exactly.\n- A: The function timeout limits how long one invocation runs. It does not stop Lambda from delivering an event that has waited in the queue for minutes.\n- C: Events could be delivered up to 6 hours late, and failed alerts would never be retried. Both settings miss the requirements.\n- D: The event age is right, but Lambda would retry a failed invocation twice. The requirement allows at most one retry.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "45",
+        "answer": "A, C",
+        "explanation": "- A (correct): This setting tells Lambda to read a partial batch response from the function. Without it, Lambda treats the batch as fully successful or fully failed.\n- B: Bisecting a batch on error applies to stream sources such as Kinesis and DynamoDB Streams. It is not a setting for SQS event source mappings.\n- C (correct): The function catches errors and lists the IDs of the messages that failed. Lambda deletes the rest of the batch and only the listed messages become visible again.\n- D: Messages would move to the dead-letter queue after one failed receive, so failed messages lose their retries. When the function throws an error, the messages that already succeeded in that batch would also move to the dead-letter queue.\n- E: A longer visibility timeout prevents a message from reappearing while it is still being processed. The whole batch still returns after a failure.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "46",
+        "answer": "B, D",
+        "explanation": "- A: A larger batch does not remove the bad record. The batch that contains it still fails and is retried.\n- B (correct): Bisecting splits a failed batch to isolate the bad record, and a retry limit stops Lambda from retrying it until it expires. The shard then moves past the failed record.\n- C: LATEST only affects where a new mapping starts reading. It skips data and does not stop a bad record from blocking the shard later.\n- D (correct): When records are discarded after the retries, Lambda sends a JSON document with metadata about the failed batch to the destination. The team can use it to find and review the records.\n- E: A function's dead-letter queue applies to asynchronous invocations. Event source mappings for streams use their own on-failure destination instead.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "47",
+        "answer": "A",
+        "explanation": "Event source mapping filters can match the event name and attribute values in NewImage. Lambda drops records that do not match before it invokes the function, with no new resources.\n- B: This can filter events, but it adds a pipe, a bus, and a rule to manage. The event source mapping can filter the same records by itself.\n- C: The function still runs for every record, now one at a time. That adds invocations instead of removing them.\n- D: KEYS_ONLY removes the item attributes that the function needs to check the status. The function would still run for every change.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "48",
+        "answer": "A",
+        "explanation": "This matches the proxy output format: statusCode, an optional headers map, and body as a string. API Gateway sends the status, the Location header, and the serialized order to the client.\n- B: API Gateway expects statusCode, headers, and body keys in the output. An order object with extra fields does not match that format, so API Gateway returns a 502 error.\n- C: The body field must be a string. Returning an object there does not match the required output format, and API Gateway returns a 502 error.\n- D: A proxy integration has no integration response to configure. API Gateway uses the function's output directly as the response.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "49",
+        "answer": "A",
+        "explanation": "A function URL is a dedicated HTTPS endpoint for one function, with no extra service to run. The provider cannot sign requests with AWS credentials, so the function checks the shared-secret HMAC signature instead.\n- B: A load balancer works, but it is another resource to configure, secure, and pay for. It adds overhead that a function URL avoids.\n- C: AWS_IAM requires every request to be signed with SigV4, which a third-party webhook sender does not do. Handing out long-term access keys is also unsafe.\n- D: This works, but it adds an API, a stage, and deployments for features that the endpoint does not need. A function URL is simpler for one webhook.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "50",
+        "answer": "C",
+        "explanation": "SNS needs permission in the function's resource-based policy to invoke it. Scoping the statement to the SNS service principal and the topic ARN allows only this topic.\n- A: The execution role controls what the function can do, not who can invoke it. SNS still has no permission to call the function.\n- B: This lets SNS invoke the function, but it also opens the function to any principal. That breaks least privilege.\n- D: The topic policy controls who can use the topic, not who can invoke the function. The function's resource-based policy must allow SNS.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "51",
+        "answer": "C",
+        "explanation": "Each transition matches the access pattern: Standard-IA for rare reads, then Deep Archive, the lowest-cost class, for logs that can wait hours. The expiration action lets S3 delete expired objects with no code.\n- A: S3 Standard is the most expensive class for logs that are rarely read, and the cleanup function is custom code to run. A lifecycle expiration action deletes objects with no code.\n- B: Archived objects are not available in real time and must be restored before they can be read. Engineers who read logs often in the first 30 days would wait and pay for every retrieval.\n- D: Standard-IA fits the 30 to 90 day period, but keeping audit-only logs there for the rest of the year costs more than an archive class.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "52",
+        "answer": "A, E",
+        "explanation": "- A (correct): TTL deletes expired items typically within a few days, not at the exact expiration time. A filter on the expiration time keeps the app from returning sessions that have expired but are still in the table.\n- B: Scheduled scans and deletes consume read and write capacity, which the requirement forbids. TTL deletes items at no write cost.\n- C: TTL ignores attributes that are not a Number type. These sessions would never be deleted.\n- D: A value in milliseconds is read as seconds, which puts the expiration thousands of years in the future. The sessions would never expire.\n- E (correct): TTL reads a Number attribute in epoch seconds and deletes expired items without consuming write throughput. This removes sessions automatically.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "53",
+        "answer": "D",
+        "explanation": "Sorted sets keep members ordered by score in memory, so top-N queries and rank lookups are single commands. ElastiCache documents this as a leaderboard use case with in-memory latency.\n- A: A GSI can sort scores within each partition key value, but computing a global rank across millions of players is not a native operation. Reads also take single-digit milliseconds, not sub-millisecond.\n- B: A relational query can sort and rank players, but ranking every player on each request gets slow as the table grows. It does not deliver sub-millisecond reads.\n- C: S3 is object storage with no way to sort or rank across objects. Every rank lookup would read many objects.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "54",
+        "answer": "A",
+        "explanation": "DAX is an in-memory cache that is API-compatible with DynamoDB. It cuts eventually consistent read times from milliseconds to microseconds, and the code only switches to the DAX client.\n- B: Strongly consistent reads cost more and are still served from the table in milliseconds. More capacity does not reach microsecond latency.\n- C: A GSI is another table-backed index with the same millisecond latency. It also needs code changes to query it.\n- D: ElastiCache can be fast, but the team must write and maintain the caching logic around every call. DAX caches DynamoDB reads with almost no code change.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "55",
+        "answer": "C",
+        "explanation": "Lazy loading caches only requested data, and a node failure only causes cache misses that read from the database. A 600-second TTL limits stale articles to 10 minutes.\n- A: Write-through puts every saved article in the cache, including articles that nobody reads. The team wants only requested articles cached.\n- B: Without a TTL, an edited article can stay stale in the cache indefinitely if it is read often enough to avoid eviction. That breaks the 10-minute limit.\n- D: Loading every article fills the cache with data that is rarely read. With no database fallback, a node failure breaks the site.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "56",
+        "answer": "D",
+        "explanation": "Package IDs have many distinct values, so writes spread across partitions instead of one date, and the key matches how the app reads events. The key schema cannot change in place, so this means a new table and a data copy.\n- A: DAX is a read cache and passes writes through to the table. It does not fix throttled writes on a hot key.\n- B: Each partition has its own maximum throughput, whatever the table capacity. All of a day's writes still go to one partition key and are throttled.\n- C: Local secondary indexes can only be created with the table and share its partition key. The writes still land on the same date key.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "57",
+        "answer": "C",
+        "explanation": "A GSI can be added to an existing table and can have a different partition key and sort key. Querying it returns a store's orders already sorted by date, with the eventual consistency that GSIs provide.\n- A: Local secondary indexes are created when the table is created and cannot be added later. An LSI also keeps customerId as its partition key, so it cannot list orders across customers by store.\n- B: A Scan reads the entire table and consumes capacity for every item, even with a filter. Sorting in the application adds more work for each request.\n- D: A key condition can only use the table's key attributes, and storeId is not one of them. Filter expressions also cannot sort results.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "58",
+        "answer": "B",
+        "explanation": "A strongly consistent read returns the most up-to-date data, reflecting all prior successful writes. Eventually consistent reads, the default, can return older values.\n- A: Read capacity affects throttling, not consistency. Eventually consistent reads can still return old data.\n- C: DAX serves eventually consistent reads from its cache, which can hold older values. It does not make reads more current.\n- D: Reads from a global secondary index are always eventually consistent. The app could still see the old profile.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "59",
+        "answer": "A, E",
+        "explanation": "- A (correct): A Query reads only the items with the given partition key value instead of the entire table. This cuts the read capacity that the job consumes.\n- B: Strongly consistent reads consume twice the read capacity of eventually consistent reads. This makes the problem worse.\n- C: Limit only changes the page size. The job still pages through the entire table and consumes the same capacity overall.\n- D: Filter expressions are applied after items are read, so they do not reduce read capacity. The Scan still reads the whole table.\n- E (correct): A projection expression returns only the listed attributes. It reduces the data sent to the job, although read capacity still depends on item size.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "60",
+        "answer": "C",
+        "explanation": "This is optimistic locking: the condition expression rejects a write if another instance changed the item first. The service rereads the item and retries, so no update is lost.\n- A: This reacts after data has been overwritten and needs custom logic to decide which value wins. A conditional write prevents the conflict instead.\n- B: BatchWriteItem is not atomic and does not support conditions on individual writes. The lost update can still happen.\n- D: A strongly consistent read returns current data at read time, but another instance can still write between the read and the write. The second PutItem still overwrites the first.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "61",
+        "answer": "A",
+        "explanation": "An identity pool accepts the user pool token and returns temporary, limited-privilege AWS credentials for an IAM role. The app can then call S3 and DynamoDB directly without any long-term keys.\n- B: Access keys for IAM users are long-term credentials, which the app must not store. One IAM user per app user also does not scale and is hard to manage.\n- C: User pool tokens are JSON Web Tokens for your own APIs. They cannot sign AWS requests, and an app client cannot have an IAM policy attached, so S3 and DynamoDB would reject the calls.\n- D: The authorizer protects the API, but the videos would pass through API Gateway and a function instead of going directly to S3. Large videos would also hit the API payload size limit.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "62",
+        "answer": "B",
+        "explanation": "A user pool federates SAML and social providers and then issues its own ID, access, and refresh tokens. Every user ends up with the same JWT format, and managed login supplies the sign-in pages.\n- A: Custom authentication flows with Lambda triggers mean writing and maintaining SAML and OIDC validation code. User pools already federate these providers as a built-in feature.\n- C: An identity pool returns temporary AWS credentials, not JWTs for the company's own APIs. The app would still need a separate token to call the APIs.\n- D: This returns AWS credentials instead of JWTs, and the company would maintain IAM providers for every corporate IdP. It does not give the app one consistent token format.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "63",
+        "answer": "D",
+        "explanation": "Identity pools issue temporary credentials to guests (unauthenticated identities) and to signed-in users, each through its own IAM role. Each role carries only the permissions for that type of user.\n- A: A check inside the app does not limit the credentials. Visitors would receive DynamoDB write permissions, which breaks least privilege.\n- B: User pools authenticate users and issue tokens, but they do not grant AWS credentials to visitors who have not signed in. Groups do not carry IAM policies on their own.\n- C: Presigned URLs expire, at most after 7 days, so links shipped in an app release would stop working. New trailers would also need a new app release.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "64",
+        "answer": "A",
+        "explanation": "The workflow exchanges its GitHub OIDC token for temporary role credentials, so no long-term key remains. A sub condition that names the repository and branch limits the role to main branch runs.\n- B: Rotation shortens the life of the key, but the workflow still depends on a long-term IAM user key. The team wants to remove the key entirely.\n- C: Assuming a role gives temporary credentials, but the workflow still needs the stored long-term key to call AssumeRole. The key has not been removed.\n- D: OIDC removes the key, but any repository in the organization and any branch could assume the role. That is broader than the requirement allows.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "65",
+        "answer": "A",
+        "explanation": "With scopes on the method, the Cognito authorizer accepts the call only when the access token claims a matching scope. Methods without scopes keep accepting the tokens that the app sends today.\n- B: When a method has authorization scopes, API Gateway checks the scope claim, which only access tokens carry. An ID token has no scopes, so every call to the method would fail with 401.\n- C: API keys identify callers for usage plans and throttling. AWS advises against using them for authorization, and they do not check OAuth scopes.\n- D: API Gateway resource policies control access by principal, source IP address, or VPC endpoint. They cannot evaluate OAuth scopes inside a Cognito token.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "66",
+        "answer": "C",
+        "explanation": "A REQUEST authorizer receives headers, query string parameters, stage variables, and context variables. With caching on, API Gateway builds the cache key from these identity sources.\n- A: A Cognito authorizer validates user pool tokens. It cannot make a decision that combines a custom header, a query string parameter, and the stage.\n- B: A TOKEN authorizer receives a single header value as a bearer token. It cannot see the query string parameter or the stage variables that the decision needs.\n- D: Resource policies work with conditions such as the source IP address or VPC endpoint, not arbitrary request headers or query strings. The callers would also need to sign requests with SigV4.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "67",
+        "answer": "B, C",
+        "explanation": "- A: dynamodb:Attributes limits which attributes a request can read or write. It does not stop a user from reading another user's items.\n- B (correct): dynamodb:LeadingKeys checks the partition key of each request. With the identity ID policy variable, one role policy limits every user to the items that carry that user's ID.\n- C (correct): Keying each note by the identity ID puts every user's items under a partition key value that belongs to that user. The IAM condition can then match on it.\n- D: An index changes how items can be queried, but it does not limit access. Any user could still query any other user's notes.\n- E: A role per user does not scale with the number of app users and still needs a policy that names each user's key. One role with a policy variable does the same job.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "68",
+        "answer": "A",
+        "explanation": "A JWT authorizer validates the signature against the issuer's published keys and checks the issuer, the audience, and the expiry time. API Gateway does this with no custom code.\n- B: IAM authorization expects SigV4 signed requests, not OIDC tokens. Partners would need an extra token exchange and signing step.\n- C: Mutual TLS authenticates clients with certificates instead of OIDC access tokens. It does not check the token audience or expiry that the requirement names.\n- D: A Lambda authorizer can validate the token, but the developer would write and maintain the key download and claim checks. That is the code the developer wants to avoid.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "69",
+        "answer": "B",
+        "explanation": "Required MFA makes every user complete a second factor at each sign-in. With only TOTP turned on, users enroll an authenticator app (the app calls AssociateSoftwareToken and VerifySoftwareToken), and no SMS or email codes are offered.\n- A: Adaptive authentication asks for MFA only on risky sign-ins. Low-risk sign-ins would skip MFA, which breaks the rule.\n- C: With optional MFA, users can skip enrollment and sign in with only a password. The rule requires MFA for every user at every sign-in.\n- D: Required MFA covers every user, but turning on SMS offers a factor that the rule forbids.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "70",
+        "answer": "D",
+        "explanation": "The user pool adds the group's role to the ID token in the cognito:roles and cognito:preferred_role claims. With role selection from the token, the identity pool issues credentials for that role.\n- A: Group roles appear in the token, but the identity pool ignores them when it uses the default authenticated role. Every user would get the same permissions.\n- B: Hiding screens does not limit the credentials. Drivers would still receive DynamoDB permissions, which breaks least privilege.\n- C: User pool groups hold an IAM role, not attached policies, and S3 and DynamoDB do not accept ID tokens. The app needs AWS credentials from the identity pool.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "71",
+        "answer": "A",
+        "explanation": "aws configure sso stores an IAM Identity Center profile for each account. One aws sso login refreshes the session, and the CLI gets temporary credentials for whichever profile a command names.\n- B: IAM users with access keys are long-term credentials, which the company does not allow.\n- C: This needs an extra role and trust policy in the test account, and the developer must assume it again each session. Identity Center already gives access to both accounts.\n- D: The portal credentials work, but they expire and must be copied again for each account and session. That adds daily work that the CLI can handle for the developer.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "72",
+        "answer": "B",
+        "explanation": "The SDK finds the role's temporary credentials through the instance metadata service and refreshes them before they expire. No keys are stored anywhere on the instance.\n- A: SecureString encrypts the stored keys, but they remain long-term credentials. If the instance already has a role, that role should hold the S3 permissions itself.\n- C: User data is readable by anyone who can view the instance attributes, and the keys are still long-term credentials. This is less secure than a role.\n- D: The keys move out of the file, but the application still uses long-term IAM user keys. It would also need a role to read the secret, and that role could call S3 directly.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "73",
+        "answer": "C",
+        "explanation": "CloudShell runs in the browser with the AWS CLI and Python already installed. It uses the credentials from the console sign-in, and the home directory keeps up to 1 GB per Region between sessions.\n- A: The code would run with the function's execution role instead of the developer's own permissions. A Lambda function is also an awkward place to run ad hoc CLI commands.\n- B: CloudShell VPC environments do not have persistent storage. The home directory is deleted when the environment times out, so the scripts would be lost.\n- D: Session Manager gives a shell without SSH, but commands run with the instance role's permissions, not the developer's console permissions. The developer would also run and pay for an instance.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "74",
+        "answer": "C",
+        "explanation": "The backend checks the customer's session and signs a URL for one object key with its own role. The browser uploads straight to S3 with that URL and never holds AWS credentials.\n- A: The browser would receive temporary AWS credentials, which the requirement forbids. The credentials would also allow uploads to any key the policy covers until they expire.\n- B: Guest access hands temporary AWS credentials to anyone who opens the app, without the company's login. Customers must not receive AWS credentials at all.\n- D: The upload would still pass through API Gateway, which has a payload limit far below 200 MB. More memory and time do not raise that limit.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "75",
+        "answer": "A",
+        "explanation": "A presigned URL can't outlive the credentials that signed it. Lambda signs with the execution role's session credentials, so each URL stops working when that session expires, well before 7 days.\n- B: The 12-hour cap applies to presigned URLs created in the S3 console. With the SDK or AWS CLI, the expiration can be as long as 7 days.\n- C: Rotating a KMS key keeps the older key material available for decryption. Rotation does not break access to existing objects or presigned URLs.\n- D: An HTTPS rule would block plain HTTP requests from the start with AccessDenied. It would not make working links fail hours later with ExpiredToken.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "76",
+        "answer": "A",
+        "explanation": "One set of signed cookies with a custom policy covers every file under the course path. The player keeps its existing URLs, and CloudFront checks the cookies on each segment request.\n- B: Origin access control keeps viewers from reaching the bucket directly, but it does not decide which viewers CloudFront serves. A sign-in screen in the player alone does not protect the files.\n- C: Signed URLs work, but every segment URL changes and the playlists must be rewritten for each viewer. That breaks the existing URLs and adds work on every request.\n- D: This bypasses CloudFront and changes every URL that the player uses. Each segment would also need its own presigned URL.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "77",
+        "answer": "D",
+        "explanation": "Origin access control signs each request to S3 and supports SSE-KMS. The bucket policy and key policy allow the CloudFront service principal with the distribution's ARN as the source, so only this distribution can read and decrypt.\n- A: Origin access control would work, but SSE-S3 breaks the company policy that requires a customer managed key.\n- B: OAI does not support objects encrypted with SSE-KMS without extra workarounds. CloudFront would still fail to read the encrypted objects.\n- C: Origin access control and OAI do not work with website endpoints, and a Referer header can be copied by anyone. Users could then read objects from the bucket directly.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "78",
+        "answer": "B",
+        "explanation": "Cross-account calls need an allow on both sides: the caller's identity policy and the function's resource-based policy. Naming the task role ARN keeps every other principal out.\n- A: NONE makes the URL public, and a header is easy to fake. The function would accept requests from anyone on the internet.\n- C: For a caller in another account, the resource-based policy alone is not enough. The task role's identity policy in account B must also allow the actions.\n- D: For a caller in another account, an identity policy alone is not enough. The function's resource-based policy in account A must also allow the caller.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "79",
+        "answer": "D",
+        "explanation": "With IAM authorization, API Gateway invokes the route only when the SigV4 signed request comes from a principal with execute-api:Invoke on that route. The execution role supplies the credentials for signing.\n- A: HTTP APIs do not support resource policies. The caller's identity policy must grant the permission instead.\n- B: apigateway actions manage API configuration and do not invoke routes. API Gateway also needs a SigV4 signature, not credentials passed as a bearer token.\n- C: API keys meter and throttle callers in usage plans. They do not satisfy IAM authorization, and AWS advises against using them for access control.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "80",
+        "answer": "C, D",
+        "explanation": "- A: The managed policy grants every DynamoDB action on every table, which breaks least privilege.\n- B: The execution role controls what the function can call, not who can invoke the function. S3 would still be denied.\n- C (correct): S3 invokes the function as a service principal, so the permission belongs in the function's resource-based policy. The source ARN condition limits it to this bucket.\n- D (correct): The execution role defines what the function can do once it runs. PutItem on one table ARN is the least privilege that the write needs.\n- E: A bucket policy controls access to the bucket. It cannot grant a service the right to invoke a Lambda function.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "81",
+        "answer": "C",
+        "explanation": "Queries on the table are checked against the table ARN, and queries on the index against the index ARN. Naming both grants exactly what the function uses.\n- A: A global secondary index has its own ARN under the table. A statement that names only the table ARN denies Query calls on the index.\n- B: dynamodb:Query supports resource-level permissions on table and index ARNs. An asterisk would allow queries on every table in the account.\n- D: This allows queries on the index but denies the queries that the function runs against the table itself.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "82",
+        "answer": "A",
+        "explanation": "The Resource element limits which role can be passed, and iam:PassedToService limits which service can receive it. Together they meet both rules from the security team.\n- B: aws:CalledVia describes requests that a service makes on the principal's behalf. It is not the key that controls which service receives a passed role.\n- C: Passing a role is a separate permission from assuming it. The deployment still fails without iam:PassRole, and ci-deployer would gain the role's permissions.\n- D: The service condition is right, but ci-deployer could pass any role in the account to Lambda, including roles with broader permissions.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "83",
+        "answer": "C",
+        "explanation": "The backend always passes the external ID from the calling customer's own record. A role ARN supplied for someone else fails because that role expects a different external ID.\n- A: Long-term access keys for every customer are a larger risk to store and rotate. Roles with temporary credentials are the documented approach.\n- B: One shared value is the same for every customer, so it cannot tell customers apart. A customer could still point the backend at another customer's role.\n- D: Any customer could register another customer's role ARN, and the backend would assume it. This leaves the confused deputy problem open.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "84",
+        "answer": "C",
+        "explanation": "The task role's credentials are delivered to the containers, and the SDK picks them up. The execution role is used only by the ECS agent for actions such as pulling images and sending logs.\n- A: The application does not run with the execution role's credentials, so a bucket policy for that role has no effect on its calls.\n- B: That managed policy covers image pulls and log delivery for the agent. The application still would not receive any S3 permissions.\n- D: The service-linked role lets Amazon ECS manage resources such as network interfaces. Its credentials are never given to the application.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "85",
+        "answer": "B",
+        "explanation": "A role session that comes from another role session is limited to one hour. A one-hour session covers the 45-minute deployment, and the call succeeds.\n- A: GetSessionToken cannot be called with role credentials. It is meant for IAM users.\n- C: The role's maximum session duration does not apply when one role assumes another. Role chaining is capped at one hour no matter what the role allows.\n- D: The cap comes from role chaining, not from the first role's settings. Changing the service role does not lift the one-hour limit.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "86",
+        "answer": "B",
+        "explanation": "An explicit deny overrides any allow. Every request without TLS fails, whatever permissions the caller has.\n- A: Block Public Access stops public grants. It has no effect on whether requests use HTTPS.\n- C: An allow statement does not block anything. A principal whose identity policy allows S3 access could still send plain HTTP requests in the same account.\n- D: Default encryption protects data at rest. It does not stop requests that are sent without TLS.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "87",
+        "answer": "C",
+        "explanation": "A bucket-level key generates data keys inside S3 for a period of time, so S3 calls KMS far less often. The customer managed key still protects every object, and KMS request costs drop sharply.\n- A: Dual-layer encryption adds a second layer of encryption and costs more per request than SSE-KMS. It raises the bill instead of lowering it.\n- B: SSE-S3 has no KMS charges, but it stops using the customer managed key that the requirement keeps.\n- D: A higher quota allows more requests but does not reduce how many are made or what they cost.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "88",
+        "answer": "C",
+        "explanation": "In-transit encryption makes the cache accept TLS connections, and AUTH requires a password before any command runs. The client library already supports both.\n- A: You cannot install software on ElastiCache nodes, and a proxy is not a built-in feature. In-transit encryption does the same job natively.\n- B: ElastiCache allows AUTH only on clusters with in-transit encryption. A security group limits who can connect but does not encrypt traffic.\n- D: Encryption at rest protects data on disk, not traffic between the app and the cache. AUTH also requires in-transit encryption to be turned on.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "89",
+        "answer": "D",
+        "explanation": "CloudFront requires the certificate in us-east-1. With DNS validation, ACM renews the public certificate automatically as long as the validation record exists.\n- A: The Region is right, but email validation needs someone to approve the renewal email. DNS validation lets ACM renew on its own while the CNAME record stays in place.\n- B: CloudFront uses only ACM certificates from the US East (N. Virginia) Region. A certificate in eu-west-1 can serve the load balancer but not the distribution.\n- C: ACM does not provide managed renewal for imported certificates. The team would have to get and import a new certificate before each expiry.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "90",
+        "answer": "D",
+        "explanation": "ACM issues private certificates from the private CA and renews them automatically. Clients trust them once the CA certificate is in their trust stores.\n- A: Public CAs do not issue certificates for internal names such as corp.internal. Imported certificates would also need renewing by hand each time.\n- B: Public certificates need a domain that public DNS can validate. A name that exists only in a private hosted zone cannot be validated for a public certificate.\n- C: Imported certificates do not get managed renewal, so someone must replace each one before it expires. Self-signed certificates also have to be trusted one by one.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "91",
+        "answer": "D",
+        "explanation": "The Encryption SDK is a client-side library that encrypts data under a data key and wraps that key with the KMS key. S3 only ever stores ciphertext, and each KMS call is logged in CloudTrail.\n- A: SSE-KMS is server-side encryption: S3 receives the unencrypted data over TLS and encrypts it on arrival. The contract requires encryption before the data leaves the servers.\n- B: TLS protects data in transit and SSE-S3 encrypts it at rest, but S3 still receives the unencrypted data. SSE-S3 also does not use a KMS key that CloudTrail can log.\n- C: SSE-C is also server-side encryption. S3 receives the unencrypted object along with the key and does the encryption itself.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "92",
+        "answer": "D",
+        "explanation": "Default encryption applies SSE-KMS to every new object without code changes. The company controls the customer managed key, can disable it, and CloudTrail logs each use.\n- A: SSE-C requires adding the key to every request, which changes the upload code. The company would also store and manage the keys itself, outside AWS KMS.\n- B: SSE-S3 uses keys that S3 manages, so the company cannot disable them and there are no KMS calls to log. Versioning does not change the encryption.\n- C: Client-side encryption works but requires changes to the upload code and key handling in the application.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "93",
+        "answer": "B",
+        "explanation": "Envelope encryption uses a data key from KMS to encrypt the document locally. The encrypted copy of the data key is stored with the document and is decrypted by KMS only when needed.\n- A: The 4,096-byte limit for Encrypt is fixed. It cannot be raised through Service Quotas.\n- C: Compression does not guarantee that a 5 MB document fits in the 4,096-byte limit of the Encrypt operation.\n- D: Chunking would make more than a thousand KMS calls per document and leave the developer to reassemble the pieces safely. Envelope encryption is the documented pattern for large data.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "94",
+        "answer": "A, C",
+        "explanation": "- A (correct): The key policy decides who can use a key at all. Naming only the execution role from account B keeps every other principal in that account out.\n- B: SCPs only limit the maximum permissions in an account. They never grant access to a key.\n- C (correct): Cross-account use also needs an IAM policy in the caller's account that delegates the permission. Neither policy alone is enough.\n- D: The key policies of AWS managed keys cannot be changed, so these keys cannot be shared with other accounts.\n- E: Aliases are local to the account and Region where they are created. An alias in account B cannot point to a key in account A.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "95",
+        "answer": "A",
+        "explanation": "Data key caching reuses a data key for several messages within the limits that the developer sets, so the SDK calls KMS far less often. Every message is still encrypted.\n- B: Calling Encrypt is still one KMS request per message, and it only works for data up to 4 KB. The number of calls does not go down.\n- C: Backoff smooths retries after throttling, but the service still makes one KMS call per message plus the retries.\n- D: A higher quota may stop the errors for a while, but it does not reduce the number of KMS calls. The requirement is to cut the calls.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "96",
+        "answer": "C",
+        "explanation": "The SSM Agent opens an outbound connection to Systems Manager, so no inbound ports, bastion hosts, or SSH keys are needed. The instance profile needs the AmazonSSMManagedInstanceCore policy, and IAM policies decide who can start a session.\n- A: The endpoint reaches private instances without a bastion host, but it still uses SSH. The instances' security groups must allow inbound SSH from the endpoint.\n- B: Instance Connect removes long-lived keys, but the connection is still SSH, so the instances must allow inbound traffic on the SSH port.\n- D: Key pairs per developer still require SSH keys and an open inbound SSH port on each instance.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "97",
+        "answer": "A",
+        "explanation": "An account-level policy applies to all existing log groups and to log groups created later. Matching values are masked when they are ingested, and only principals with logs:Unmask can see them.\n- B: Each function must adopt and keep using the library, and any missed code path still leaks data. This is more work than a managed policy.\n- C: Policies on each log group mask the data, but every new function's log group needs its own policy. Functions added later would be missed until someone adds one.\n- D: The original events stay unmasked in the source log groups, and the team must run and maintain extra functions and log groups.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "98",
+        "answer": "B",
+        "explanation": "dynamodb:Attributes lists the top-level attributes that a request may access, and the list must include the table's key attributes. Requiring SPECIFIC_ATTRIBUTES blocks requests that would return whole items, so the sensitive attributes stay hidden.\n- A: The portal code would limit what it asks for, but IAM does not enforce it. Any request without the expression would return every attribute.\n- C: The index helps the portal, but the role can still read the base table and see every attribute. Nothing in IAM limits it.\n- D: dynamodb:LeadingKeys matches partition key values, not attribute names. It controls which items a role can read, not which attributes.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "99",
+        "answer": "B",
+        "explanation": "RDS stores the master password in Secrets Manager and rotates it with managed rotation, every seven days by default. The function always reads the current value, and no rotation code is needed.\n- A: Secrets Manager rotation works, but the team would write and maintain the rotation function. Managed rotation for RDS removes that work.\n- C: The team would write and maintain the function that changes the password in both places. That is the rotation code the team wants to avoid.\n- D: Each rotation needs a deployment, and functions that already loaded the old value would fail until they restart. This is neither automatic nor free of downtime.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "100",
+        "answer": "A",
+        "explanation": "Standard parameters have no storage charge, and SecureString encrypts each value with a KMS key. Every function and the ECS service read the same parameters.\n- B: Advanced parameters cost money each month and add features such as parameter policies and larger values, which this use case does not need.\n- C: Environment variables live in each function, so the values would be updated in many places. The ECS service also cannot read them.\n- D: Secrets Manager charges for each secret every month. Its main extra, automatic rotation, is not needed for keys that never rotate.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "101",
+        "answer": "B, C",
+        "explanation": "- A: The task role gives permissions to the application code, but secret injection happens before the containers start and uses the task execution role.\n- B (correct): The ECS agent retrieves secrets for injection with the task execution role. It needs to read the secret and decrypt it with the customer managed key.\n- C (correct): ECS reads the secret when the task starts and injects its value as the DB_PASSWORD environment variable. Only the ARN is in the task definition.\n- D: Values in an environment entry are passed as literal text. The application would receive the ARN instead of the password.\n- E: A sidecar writes the password to a file, not to the environment variable that the application reads. It also adds a container to build and maintain.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "102",
+        "answer": "C",
+        "explanation": "Cross-account access needs an allow in the secret's resource policy and in the role's identity policy. A customer managed key lets the key policy allow the role to decrypt.\n- A: The key policies of AWS managed keys cannot be edited. A customer managed key is required for cross-account access.\n- B: The resource policy and identity policy are needed, but the AWS managed key cannot be used from another account. Decryption would still fail.\n- D: Secrets Manager replication copies a secret to other Regions in the same account. It does not share a secret with another account.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "103",
+        "answer": "B",
+        "explanation": "Bedrock evaluates the inference profile and the foundation model in each Region that the profile can route to. Granting InvokeModel on exactly these ARNs allows only this model.\n- A: Converse calls are authorized with bedrock:InvokeModel. There is no separate permission that this policy could grant instead.\n- C: Bedrock also checks the foundation model in the source Region and in every destination Region. Without those resources, the requests are denied.\n- D: Bedrock also authorizes the inference profile resource itself. Without the profile ARN, requests are denied even though the model ARNs are allowed.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "104",
+        "answer": "C",
+        "explanation": "Denying the invoke actions on the bedrock-runtime and bedrock-mantle endpoints blocks the model whether or not an account is subscribed. An SCP on the root covers all member accounts, including new ones.\n- A: Serverless models are enabled by default in commercial Regions, and the Model access page no longer grants or removes that access. It would also be work in every account.\n- B: This only stops new subscriptions. Accounts that already invoked the model are subscribed and could keep calling it.\n- D: Denying the subscription does not stop invocations in accounts that are already subscribed. It also needs a policy on every role in every account.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "105",
+        "answer": "C",
+        "explanation": "PrivateLink keeps the calls on the AWS network, and private DNS sends the SDK's default endpoint to the VPC endpoint. The endpoint policy adds a network-level limit on which principal and model can be used.\n- A: The default endpoint policy allows full access to Bedrock through the endpoint. Any principal in the VPC with Bedrock permissions could use any model, so there is no network-level control.\n- B: The bedrock endpoint serves control plane operations. Converse calls go to bedrock-runtime, so they would not use this endpoint and would fail without internet access.\n- D: A NAT gateway gives the subnets a path to the internet and to the public Bedrock endpoint. A security group cannot filter by IAM principal or model, so there is no network-level control over who calls Bedrock or which model they use.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "106",
+        "answer": "C",
+        "explanation": "A geographic profile routes requests only among Regions in that geography. The EU profile keeps processing in EU Regions while still spreading the load.\n- A: A global profile cannot be limited to EU Regions. Its requests are authorized against an unspecified Region, so an SCP that denies every Region outside the EU blocks the calls instead of keeping them in the EU.\n- B: Logging records requests in an EU Region, but the global profile can still process them anywhere. Logging does not change routing.\n- D: Guardrails filter the content of prompts and responses. They do not control which Regions process a request.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "107",
+        "answer": "B, D",
+        "explanation": "- A: The misconduct filter targets content about criminal activity. It does not recognize ordinary requests for investment advice.\n- B (correct): Masking replaces each detected value with its PII type, such as {EMAIL}, and lets the rest of the response through. The conversation continues with placeholders.\n- C: The prompt attack filter detects jailbreaks and prompt injection. A plain request for investment advice is not a prompt attack.\n- D (correct): A denied topic defines a subject that the guardrail blocks in prompts and responses. Investment recommendations are a business topic, which denied topics cover.\n- E: Block stops the whole response and returns the blocked message. The requirement is to keep the conversation going with placeholders.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "108",
+        "answer": "C",
+        "explanation": "ApplyGuardrail evaluates any text against a guardrail without invoking a Bedrock model. The same guardrail checks inputs and outputs for both models, and no filtering logic needs to be built.\n- A: Invocation logging covers only calls to Bedrock models, and daily reviews find problems after users have seen them.\n- B: Converse calls only models that Amazon Bedrock serves. It cannot send requests to a model on EKS or to a third-party API.\n- D: This is the separate filtering logic that the developer wants to avoid, and regular expressions miss much of what content filters detect.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "109",
+        "answer": "D",
+        "explanation": "Input tags mark the user's message for evaluation and leave the system prompt out. A random suffix for each request stops users from guessing the tag and closing it early.\n- A: Denied topics block subjects, not manipulation techniques, and would also scan the system prompt. The prompt attack filter is the right control once input is tagged.\n- B: This evaluates the developer's instructions and skips the user's message, the opposite of what is needed. A fixed suffix is also easier to guess.\n- C: Strength does not fix the problem. With InvokeModel, the prompt attack filter skips requests that have no input tags.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "110",
+        "answer": "B",
+        "explanation": "With user confirmation turned on, the agent returns a confirmation request, and the action group function runs only if the user confirms. A denial means the function does not run.\n- A: An instruction in the prompt depends on the model following it. It does not guarantee that the function never runs without approval.\n- C: A denied topic would block conversations about cancellations entirely instead of asking the user to approve them.\n- D: Return of control sends the action details to the application, which would then perform the cancellation itself instead of the existing Lambda function.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "111",
+        "answer": "B",
+        "explanation": "Policy in AgentCore checks each tool call at the gateway and denies by default. Permit rules allow the tools, and a forbid rule, which always wins, blocks large refunds for every agent on the gateway.\n- A: Prompt rules depend on the model and are not deterministic. They also live inside each agent instead of at the gateway.\n- C: Session isolation and memory keep users' data apart, but neither blocks a tool call. The agent could still issue a large refund.\n- D: Guardrails filter the text of prompts and responses. They do not evaluate the parameters of a tool call before the tool runs.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "112",
+        "answer": "A",
+        "explanation": "A data protection policy masks matching values as events are ingested, and only principals with logs:Unmask can view them. Everyone else sees masked data.\n- B: Encrypting the log group protects the data at rest. Anyone allowed to read the log group still sees the full values.\n- C: Encryption at rest in S3 does not mask anything. Anyone who can read the objects still sees the full values.\n- D: Guardrail masking changes what the model receives and returns, but invocation logs always keep the original request. The names and numbers would still appear in the logs.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "113",
+        "answer": "C",
+        "explanation": "The --use-container flag compiles the function and its native dependencies inside a container that matches the Lambda environment. The resulting binaries load correctly after deployment, with no code change.\n- A: Matching the CPU architecture is not enough, because the library was compiled for the macOS operating system, not Linux. The import error remains.\n- B: The cached build reuses the same artifacts that were compiled for macOS. Lambda runs on Amazon Linux, so the compiled module still fails to load.\n- D: A layer built on the laptop contains the same macOS binaries. Moving them into a layer changes where they are stored, not whether Lambda can load them.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "114",
+        "answer": "A",
+        "explanation": "Lambda extracts layer content into /opt, and for Python only folders such as python or python/lib/python3.x/site-packages are on the import path. Files at the root of the .zip file are present but cannot be imported.\n- B: An oversized layer is rejected when it is published or attached, not partially extracted. The publish and the function update both succeeded.\n- C: The GetLayerVersion permission is checked for the principal that adds the layer to the function, not for the execution role at run time. The update already succeeded, so permissions are not the problem.\n- D: A function must reference a specific layer version ARN, and the scenario says the functions use the new version. An older version is not being loaded.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "115",
+        "answer": "A",
+        "explanation": "ECR lifecycle policies support a sinceImagePushed rule for untagged images and an imageCountMoreThan rule for tagged images that match a pattern. ECR evaluates the rules automatically, with no code to run.\n- B: A single any rule also expires release images after 14 days. The company must keep the 20 most recent release images regardless of age.\n- C: A scheduled function can delete the right images, but the company would write, test, and maintain custom code that a built-in feature already provides.\n- D: ECR manages the storage of image layers itself. Customers do not get access to an S3 bucket for the repository, so an S3 Lifecycle configuration cannot apply.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "116",
+        "answer": "A, D",
+        "explanation": "- A (correct): A commit SHA is unique to each build, so the tag in the task definition identifies exactly which code each task runs. Each new build gets a new tag and a new task definition revision.\n- B: Scan on push checks images for software vulnerabilities. It does not stop a tag from being reused or link tasks to builds.\n- C: Lifecycle rules can expire images that became untagged, but they run after the tag has already moved. They do not prevent a tag from being reused.\n- D (correct): With tag immutability turned on, ECR rejects a push that reuses an existing tag with ImageTagAlreadyExistsException. A tag can then never point to a different image.\n- E: The latest tag moves with every push, which is the problem the team wants to remove. Forcing a deployment does not make the tag traceable.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "117",
+        "answer": "D",
+        "explanation": "A manifest list groups images for different architectures under one reference. ECS and Fargate pull the image that matches the task's CPU architecture, so both task definitions can use the same tag.\n- A: A tag points to one manifest at a time, so the second push moves the tag (or is rejected if tags are immutable). The x86_64 tasks would then pull the ARM64 image.\n- B: Fargate does not translate x86_64 binaries to ARM64. A task on ARM64 needs an image built for ARM64, so this task fails to start.\n- C: An image built for ARM64 does not run on x86_64 hosts. The existing x86_64 service would fail when it pulls that image.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "118",
+        "answer": "C",
+        "explanation": "CodeConnections uses the AWS Connector for GitHub app, so no personal access token is stored in AWS. The GitHub (via GitHub App) source action starts the pipeline on pushes to the configured branch.\n- A: This stores a long-lived personal access token in AWS, which the company does not want. The GitHub version 1 action is also not the recommended way to connect GitHub.\n- B: A connection created with the AWS CLI stays Pending until someone completes it in the console, and a pending connection cannot be used. GitHub also does not send push events to an EventBridge bus by default.\n- D: The IAM user's access keys are long-lived credentials stored in GitHub, and the extra workflow adds work. The company wants to avoid long-lived credentials.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "119",
+        "answer": "A, D",
+        "explanation": "- A (correct): The login command fetches a CodeArtifact authorization token with the build role's temporary credentials and writes it to the npm configuration. The token expires after 12 hours by default.\n- B: CodeArtifact tokens last between 15 minutes and 12 hours, so a token that never expires is not possible. The requirement is short-lived credentials anyway.\n- C: Amazon ECR stores container images and OCI artifacts. It does not serve the npm registry protocol, so npm install cannot use it as a registry.\n- D (correct): CodeArtifact stores the internal packages, and the upstream repository with an external connection fetches public npm packages on request. Builds then use only the CodeArtifact endpoint.\n- E: A long-lived npmjs.com token does not meet the short-lived credential requirement. It also gives the team no private registry in AWS for the internal packages.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "120",
+        "answer": "A",
+        "explanation": "AppConfig deploys the flag to 20% more targets every 6 minutes and watches the alarms set on the environment. If an alarm fires, AppConfig rolls the configuration back automatically, and the function reads the flag without a code deployment.\n- B: AllAtOnce turns the flag on for every user immediately instead of over 30 minutes. A notification also leaves the rollback to the team.\n- C: Parameter Store has no gradual rollout, so every user gets the flag at once. The rollback also depends on custom code that the developer must maintain.\n- D: Publishing a version is a deployment of the function, and shifting alias weights by hand needs a script or manual steps. Nothing reverts the change automatically when the alarm fires.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "121",
+        "answer": "D",
+        "explanation": "A path per environment lets each execution role be scoped to its own hierarchy, so the development role cannot read production parameters. SecureString encrypts the API keys with AWS KMS.\n- A: Each function's role can read the whole secret, so the development function can read production API keys. Selecting keys in code is not an access control.\n- B: Restricting updates does not stop anyone who can view the function configuration from seeing the decrypted values, including the API keys. Parameter Store with KMS encryption and path-scoped read access protects the keys better.\n- C: Read access to the parent /orders path lets the development function read production values too. The function only chooses not to, which does not meet the requirement.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "122",
+        "answer": "D",
+        "explanation": "When a version is published, Lambda takes an immutable snapshot of the code and most configuration, including environment variables. The alias still points to version 7, which has the old value.\n- A: Aliases do not have environment variables. An alias only points to one version, or splits traffic between two versions.\n- B: Execution environments use the configuration of the version they run. Version 7 never received the new value, so recycling environments would not help.\n- C: Environment variables on $LATEST can be changed at any time. The change did apply, but only to the unpublished version.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "123",
+        "answer": "C, D",
+        "explanation": "- A: Aliases do not have their own environment variables, and forwarding calls between aliases adds an extra invocation. The stage should choose the alias directly.\n- B: The execution role controls what the function can do, not who can invoke it. API Gateway needs permission in the function's resource-based policy.\n- C (correct): API Gateway replaces ${stageVariables.alias} at run time, so the dev stage calls orders:dev and the prod stage calls orders:prod through one integration.\n- D (correct): When the function name comes from a stage variable, API Gateway cannot add the invoke permission for you. Each alias needs a resource-based policy statement for API Gateway, or calls fail with a 500 error.\n- E: A canary splits traffic between deployments of the same stage. It does not map stages to Lambda aliases, and the dev stage would still need its own setting.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "124",
+        "answer": "B",
+        "explanation": "API mappings connect API stages to a custom domain name by path, so /orders and /users reach the right API. Routing rules on the same custom domain name can also route requests by path.\n- A: One base path can map to only one API stage. Mapping the empty path twice is not possible, and it would not separate requests by path.\n- C: Separate host names work technically, but clients must use api.example.com with the /orders and /users paths. This would change the URLs that the mobile clients call.\n- D: DNS resolves only the host name and never sees the URL path, so one record cannot send /orders and /users to different APIs. Alias records for API Gateway also target custom domain names, not default endpoints.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "125",
+        "answer": "D",
+        "explanation": "A private API can be reached only from a VPC through an interface VPC endpoint. The resource policy limits access to that endpoint, and REST API features stay available.\n- A: A Regional API has a public endpoint, so it stays reachable from the internet. Tasks with no internet route also could not reach it, and traffic from a NAT would not carry the VPC CIDR as its source.\n- B: An edge-optimized API is served through public CloudFront edge locations. The tasks cannot reach it without internet access, and aws:SourceVpc applies only to requests through a VPC endpoint.\n- C: A VPC link connects an API to private backends, not private callers to the API. HTTP APIs do not offer a private endpoint type, so the API would still be public.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "126",
+        "answer": "B",
+        "explanation": "Fine-grained assertions synthesize the stack in memory and check that a resource has the expected properties. The test runs in the build with no deployment and fails when the setting disappears.\n- A: The diff compares the app with a deployed stack, so the build must call AWS, and it flags every change instead of testing one property. It is a review tool, not a unit test.\n- C: This checks the real function, but it deploys resources during the build. The developer wants a test that runs without deploying anything.\n- D: The linter checks that the template is valid CloudFormation. A function without reserved concurrency is still a valid template, so no warning appears.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "127",
+        "answer": "A",
+        "explanation": "The command runs the functions in local Docker containers behind a local HTTP server, so the browser can call the routes. Code changes are picked up without restarting, and nothing is deployed.\n- B: Remote invoke calls functions that are already deployed in the AWS Cloud. The team must not deploy anything for this testing.\n- C: This runs one function once with one event and then exits. It does not give the browser an HTTP endpoint to call.\n- D: SAM sync deploys changes to a stack in AWS. That breaks the requirement to keep the testing local.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "128",
+        "answer": "D",
+        "explanation": "A mock integration returns a response from API Gateway itself, without any backend. The team only configures the method, and later swaps in the real integration.\n- A: A running container adds compute cost and infrastructure to manage for a fixed response. API Gateway can return the response directly.\n- B: A function works, but it adds code, a deployment, and permissions to maintain for a temporary stub. A mock integration needs none of them.\n- C: This works, but it needs a bucket, an object, an IAM role, and a service integration. That is more to set up than a mock integration.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "129",
+        "answer": "A",
+        "explanation": "The mapping template can use request data to decide which mock response to return. With 200 and 500 integration responses mapped to method responses, testers choose the outcome per request.\n- B: Gateway responses customize errors that API Gateway itself raises. They cannot be selected by a query string value from the client.\n- C: The testers would switch stages to change the response, which the requirement rules out. A stage variable also cannot pick a status code per request.\n- D: A failed validation returns a 400 Bad Request error, not 500. Validators check whether requests are well formed; they do not choose mock responses.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "130",
+        "answer": "A",
+        "explanation": "Shareable test events are available to other users in the same account, who can use and edit them. Lambda stores them in an EventBridge schema registry, so users need those schema permissions.\n- B: The Lambda console does not load test events from Amazon S3. The developers would still copy payloads into the console by hand.\n- C: An archive replays events to an event bus and its rules, not to the console's test feature. It also does not let developers edit saved test events.\n- D: Private test events are visible only to the developer who created them. Each developer would still keep a separate copy.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "131",
+        "answer": "D",
+        "explanation": "The command generates a sample payload in the same structure that S3 sends, with the bucket and key the developer chooses. The file can be edited and passed to a local invocation.\n- A: Lambda does not write the incoming event to its logs unless the code logs it, and the function has not been deployed. There may be no event to copy.\n- B: Amazon S3 sends notifications only to AWS destinations such as Lambda, SQS, SNS, and EventBridge. It cannot deliver an event to an endpoint on a laptop.\n- C: This command checks that the template is valid. It does not generate events.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "132",
+        "answer": "A",
+        "explanation": "A version is an immutable snapshot of the tested code, and an alias is a pointer to a version that can be updated. Promotion and rollback are a single alias update, with no rebuild. API Gateway stage variables can pass nonsensitive settings that differ between stages.\n- B: This pins production to a tested version, but each release needs an integration change, a stage deployment, and a new invoke permission. An alias avoids those steps.\n- C: Every code change to $LATEST reaches production immediately, so untested code goes live. Nothing separates the tested release from the production release.\n- D: Copying packages between two functions keeps the duplicate function and its hand-edited settings. Rolling back means another copy job.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "133",
+        "answer": "C",
+        "explanation": "Pattern-based branch deployments connect and deploy every branch that matches the pattern, each with its own URL. Nothing is set up by hand for new branches.\n- A: A script per branch is a manual step for every developer and creates many separate apps to manage. Amplify can connect matching branches automatically.\n- B: A pipeline per branch must be created for every new branch and maintained. Amplify already deploys connected branches on each push.\n- D: Web previews deploy pull requests to unique URLs. Each branch needs a deployment as soon as it is pushed, before a pull request exists.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "134",
+        "answer": "D",
+        "explanation": "ECR can add a tag to an existing image by putting the same manifest with a new tag. No image is pulled, pushed, or rebuilt, so the tested image gets its release tag.\n- A: Pulling the image downloads all of its layers to the build host. The step must not download the layers.\n- B: Replication copies images to other Regions or accounts with their existing tags. It cannot add a new tag, and production would use a different repository.\n- C: Rebuilding creates a new image that may differ from the tested one and uses the bandwidth the step must save. The tested image must be promoted as is.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "135",
+        "answer": "C",
+        "explanation": "Hook files in .kiro/hooks/ are committed with the project. The PostFileCreate trigger fires when the agent creates a matching file, and the agent action injects the prompt to write the tests.\n- A: Files in ~/.kiro/steering/ are global to one developer's machine, so the guidance is not shared through the repository. Steering also guides the agent; it does not fire on a file event.\n- B: Git hooks in .git/hooks are not versioned with the repository, and the script runs only at commit time with its own credentials. A Kiro hook reacts to the agent's file creation directly.\n- D: Exit code 2 blocks the tool call, so the agent would be stopped from creating the handler instead of getting a test. The hook enforces a rule but writes nothing.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "136",
+        "answer": "D",
+        "explanation": "Kiro turns EARS requirements into properties and generates many random inputs to try to break them, shrinking any failure to a small example. Each property links back to its requirement and task.\n- A: Line coverage shows which lines ran, not whether the behavior holds for unusual inputs. High coverage can still miss boundary values.\n- B: Rerunning the same tests more often adds no new coverage. The edge cases that the current tests miss would still pass unnoticed.\n- C: Each new test still checks one example that someone thought of. Edge cases that nobody listed stay untested, and the tests are not derived from the requirements.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "137",
+        "answer": "A",
+        "explanation": "A container image can be up to 10 GB uncompressed, including all layers, so 1.8 GB of dependencies fits. The image is built with a Dockerfile and pushed to Amazon ECR.\n- B: The 250 MB unzipped quota includes the function code and all of its layers. Splitting the dependencies across layers does not raise it.\n- C: A direct upload is limited to a 50 MB .zip file, and the unzipped contents cannot exceed 250 MB. Both limits are too small.\n- D: Uploading through Amazon S3 lifts the 50 MB upload limit, but a .zip deployment still cannot exceed 250 MB unzipped. The dependencies are far larger.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "138",
+        "answer": "C",
+        "explanation": "A layer holds the dependencies once and is shared by all 12 functions, so routine deployments upload only small code packages. Updating the dependencies means publishing one new layer version.\n- A: AWS SAM already uploads packages through Amazon S3. The packages keep the same size, so deployments are no faster.\n- B: Installing packages during init adds network calls and seconds to every cold start, and a registry outage would break the functions. It moves the problem from deployment time to run time.\n- D: EFS can share files, but every function would need VPC configuration and the team would manage a file system and its access points. A layer gives the same sharing with less to run.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "139",
+        "answer": "B, E",
+        "explanation": "- A: A notification tells people about the failure, but someone still has to act. The requirement is an automatic return to the last working revision.\n- B (correct): With a minimum of 100 percent, ECS keeps all 6 tasks running, and a maximum of 200 percent lets it start the new tasks first. Old tasks stop only after replacements are healthy.\n- C: A minimum of 50 percent lets the scheduler stop 3 of the 6 tasks before new ones start, which is what happened in the last release.\n- D: A longer grace period gives slow tasks more time before health checks count. It does not stop a bad revision or roll it back.\n- E (correct): The circuit breaker detects tasks that fail to reach a steady state and marks the deployment as failed. With rollback selected, ECS returns the service to the last deployment in the COMPLETED state.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "140",
+        "answer": "B",
+        "explanation": "Fargate tasks always use the awsvpc network mode, so each task gets its own network interface. Fargate also requires task-level CPU and memory from the supported combinations.\n- A: Fargate does not support the bridge network mode. Changing the host ports does not make the task definition valid for Fargate.\n- C: Fargate does not support the host network mode, and there are no instances, so an instance profile does not apply. Image pulls use the task execution role.\n- D: Declaring Fargate compatibility is needed, but it is not enough. Without task-level CPU and memory and the awsvpc mode, the task definition is rejected for Fargate.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "141",
+        "answer": "A",
+        "explanation": "With no unavailable pods and a surge of 2, Kubernetes adds up to 2 new pods before removing old ones. The readiness probe keeps a new pod out of the Service until its cache is loaded.\n- B: The Recreate strategy stops all old pods before it starts new ones, so the application has no serving pods during the update.\n- C: The surge settings are right, but a liveness probe only restarts unhealthy containers. Without a readiness probe, new pods receive traffic before the cache is loaded.\n- D: Allowing 2 unavailable pods with no surge removes 2 old pods before replacements exist, which drops below 6 serving pods.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "142",
+        "answer": "C",
+        "explanation": "Exported outputs can be imported by any stack in the same account and Region. While a stack imports an export, CloudFormation does not allow the exporting stack to change or delete it.\n- A: Nested stacks are created, updated, and deleted with their parent, so the application stacks would lose their own lifecycle.\n- B: Dynamic references read the values, but nothing links the stacks. The platform team could still delete or replace the subnets.\n- D: Copied values can go stale, and CloudFormation does not know that the application stacks depend on the subnets. Nothing blocks a deletion.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "143",
+        "answer": "A",
+        "explanation": "A change set previews the update before it runs. For each resource it shows the action and whether the change needs replacement, and nothing changes until the set is executed.\n- B: A stack policy can block a replacement, but it does not show in advance whether one will happen. The update would simply fail if a replacement were needed.\n- C: The linter checks the template for errors and best practices. It does not compare the template with the running stack to predict replacements.\n- D: Drift detection compares the live resources with the current template. It says nothing about what a new template will do.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "144",
+        "answer": "B",
+        "explanation": "With Retain, CloudFormation deletes the stack but leaves the table and its data in place. The next cycle can import the existing table into its stack or refer to it by name.\n- A: Termination protection stops the stack from being deleted at all. The team needs to delete the stack and keep only the table.\n- C: A stack policy protects resources during stack updates. It has no effect when the whole stack is deleted.\n- D: The Snapshot policy is supported only for resources such as EBS volumes and RDS databases. DynamoDB tables are not on the list.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "145",
+        "answer": "A",
+        "explanation": "AfterInstall runs after the files are copied and before ApplicationStart. It is meant for tasks such as configuring the application and changing file permissions.\n- B: ValidateService runs last, after the application has started. It is for checking that the deployment worked.\n- C: ApplicationStop runs at the start of the deployment to stop the old version, before any new files arrive.\n- D: BeforeInstall runs before the new files are copied, so the files the script must change are not there yet.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "146",
+        "answer": "A, E",
+        "explanation": "- A (correct): CodeDeploy calls the BeforeAllowTraffic function before any traffic moves to the new version. If the function reports Failed, the deployment stops and rolls back.\n- B: Lambda deployments support only the BeforeAllowTraffic and AfterAllowTraffic hooks. AfterInstall is a hook for EC2 and ECS deployments.\n- C: AfterAllowTraffic runs after traffic has already shifted. The tests must run before any users reach the new version.\n- D: A linear configuration shifts 10 percent every 10 minutes, so the full shift takes about 90 minutes instead of one step after 10 minutes.\n- E (correct): This configuration shifts 10 percent of traffic in the first increment and the remaining 90 percent 10 minutes later. It matches the release pattern exactly.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "147",
+        "answer": "A",
+        "explanation": "A custom configuration with a minimum of 8 healthy hosts (HOST_COUNT) lets CodeDeploy update 2 instances at a time. That is the fastest pace that keeps 8 in service.\n- B: All at once tries to deploy to every instance at the same time, so all 10 can be out of service together.\n- C: Half at a time can take 5 instances out of service at once, which leaves fewer than 8 in service.\n- D: One instance at a time keeps 9 instances in service, but it deploys to the 10 instances in 10 separate steps. It is slower than the limit allows.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "148",
+        "answer": "D",
+        "explanation": "The approval action stops the execution until someone with permission approves or rejects it. It can publish a notification to an SNS topic, which emails the release manager.\n- A: Starting a separate pipeline loses the link to the artifact that passed staging, and it sends no notification. The release manager could deploy a different revision by mistake.\n- B: A disabled transition does hold releases, but nothing tells the release manager that a release is waiting. The approval action adds the notification and a record of the decision.\n- C: The developer would write and maintain the email, reply handling, and status reporting, and a Lambda invoke action fails after 24 hours. An approval action is built for this.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "149",
+        "answer": "A",
+        "explanation": "Trigger filters on V2 pipelines can combine branches and file paths with glob patterns. A pipeline starts only when a push to main changes a file in its own folder.\n- B: A tag filter starts a pipeline when a matching tag is pushed, not when files in a folder change. Pushes to main would no longer start the pipelines.\n- C: Changes merged to main would no longer start any pipeline, and the team would have to keep extra branches in sync. The pipelines must react to changes on main.\n- D: Every push would still start all three pipelines, which then stop themselves. The requirement is that a pipeline does not start at all when its folder is unchanged.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "150",
+        "answer": "D",
+        "explanation": "This policy adds one batch of new instances first, so capacity never drops, and terminates the extra batch at the end. Mixed versions for a short time are acceptable here.\n- A: Immutable keeps full capacity, but it doubles the instance count for the deployment. That costs more than adding one batch.\n- B: A full second environment doubles the running instances and adds steps for the swap. It keeps capacity but at a higher cost.\n- C: All instances are out of service for a short time during the deployment, so the environment loses capacity entirely.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "151",
+        "answer": "B",
+        "explanation": "AWS SAM publishes a version, updates the alias, and creates a CodeDeploy deployment that shifts traffic in the canary pattern. CodeDeploy rolls back automatically if the listed alarm fires.\n- A: A script can shift traffic, but the developer must write, run, and maintain it, including the rollback logic. SAM and CodeDeploy provide this without custom code.\n- C: An API Gateway canary splits traffic between API deployments, not Lambda versions, and it does not roll back when an alarm fires.\n- D: The custom rollback function and the manual weight changes add code and steps to maintain. A deployment preference handles both.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "152",
+        "answer": "D",
+        "explanation": "A canary release sends a set share of traffic on the same stage to the new deployment, with its own logs and metrics. Promoting the canary makes the change the production release.\n- A: The mapping templates live in API Gateway, not in the function, so a Lambda alias cannot test them. Every request would still use the new templates.\n- B: A stage variable holds one value for all requests in a stage. It cannot send a percentage of requests to different settings.\n- C: This creates a new stage, which the developer wants to avoid, and DNS weights cannot split traffic between stages of one API. Clients would also see different base URLs.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "153",
+        "answer": "B",
+        "explanation": "With alarms on the deployment group and both rollback options turned on, CodeDeploy stops the deployment and redeploys the last known good revision automatically.\n- A: In a blue/green deployment, ValidateService runs on the replacement instances before they receive traffic, so the alarm does not reflect the new version yet. It also checks only once.\n- C: This covers failed deployments, but an alarm only notifies people. The requirement is an automatic rollback when the alarm fires.\n- D: Custom code that stops a deployment adds work to maintain, and stopping alone does not restore the last working version unless rollback is configured.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "154",
+        "answer": "A",
+        "explanation": "A rollback trigger makes CloudFormation watch the alarm during the operation and for the monitoring time afterward. If the alarm enters ALARM, CloudFormation rolls back the whole update.\n- B: Rolling back on failure applies when a resource fails to update. Here the resources update successfully, so nothing triggers a rollback.\n- C: A creation policy waits for success signals during resource creation, mainly for instances and Auto Scaling groups. It does not watch alarms after an update.\n- D: Termination protection only blocks stack deletion, and stack event notifications only report progress. Neither rolls back the update.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "155",
+        "answer": "C",
+        "explanation": "V2 pipelines support push triggers filtered on Git tags with glob patterns. Only a pushed tag that matches v* starts the pipeline, and branch pushes are ignored.\n- A: The source action's branch setting names a branch to watch for commits. Starting on pushed tags is done with a trigger filter on a V2 pipeline.\n- B: Pull request triggers react to pull request events on branches. Release tags are pushed directly, so this would not start the pipeline.\n- D: A branches filter matches branch names, not tags. Pushing a tag would not match, and a branch named like v1 would start the pipeline.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "156",
+        "answer": "A",
+        "explanation": "CodeBuild reads the secret at build time and exposes it to the build as KIRO_API_KEY, which headless mode uses to authenticate. --trust-tools with a comma-separated list approves only the listed read tools, so other tool calls are denied.\n- B: The key is protected, but --trust-all-tools approves every tool for the session, including tools that write files and run commands. The agent must only read files.\n- C: A build has no person to answer prompts, and an interactive login needs a browser. Headless mode is meant to run with --no-interactive and an API key.\n- D: A plain CodeBuild environment variable is shown in the project configuration and in the console. The key must not be visible there.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "157",
+        "answer": "D",
+        "explanation": "With a Lambda proxy integration, API Gateway expects statusCode, optional headers, and a body that is a string. A nested dictionary breaks that format, so API Gateway returns 502 Bad Gateway. Serializing the body with json.dumps fixes it.\n- A: A proxy integration passes the function output straight to the client, so method response settings do not control which status codes are allowed. A missing method response does not cause a 502 here.\n- B: The isBase64Encoded field is optional and only matters for binary payloads. Leaving it out does not make the output invalid.\n- C: Proxy integrations do not use integration responses or mapping templates. The function itself must return the documented output format.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "158",
+        "answer": "B",
+        "explanation": "An interface endpoint (AWS PrivateLink) lets the function reach Secrets Manager privately without an internet gateway or NAT device. With private DNS, the SDK keeps using the default endpoint name, and the database access is unchanged.\n- A: Gateway endpoints exist only for Amazon S3 and Amazon DynamoDB. Secrets Manager needs an interface endpoint, so this cannot be created.\n- C: A NAT gateway restores access to the public Secrets Manager endpoint, but it also gives the function a path to the internet that it does not need. A private interface endpoint meets the requirement without that path.\n- D: Lambda does not give a VPC-connected function a public IP address, so a public subnet does not give it internet access. The calls would still time out.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "159",
+        "answer": "B",
+        "explanation": "The default visibility timeout is 30 seconds, so a message becomes visible again while the first worker is still processing it. A timeout longer than the processing time keeps it hidden until the worker deletes it. Workers can also extend it with ChangeMessageVisibility.\n- A: Long polling reduces empty responses and API calls. It does not change how long a received message stays hidden, so the jobs still reappear after 30 seconds.\n- C: A delivery delay hides a message only before its first delivery. After a worker receives it, the 30-second visibility timeout still applies.\n- D: Deduplication only drops duplicate sends within a 5-minute window. A received message in a FIFO queue also becomes visible again when its visibility timeout ends, and an existing standard queue cannot be converted to FIFO.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "160",
+        "answer": "D",
+        "explanation": "To download an object encrypted with an AWS KMS key, the caller needs kms:Decrypt on that key. Older SSE-S3 objects need no KMS permission, which is why they still work.\n- A: That header is used on uploads to request encryption. GetObject for an SSE-KMS object needs no encryption headers, only permission to use the key.\n- B: Amazon S3 needs kms:GenerateDataKey from the caller to encrypt an object during an upload. Downloads need decrypt permission instead.\n- C: Nothing in the scenario points to a bucket policy, and older objects in the same bucket still download, so S3 permissions are working. The new objects differ only in their AWS KMS encryption.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "161",
+        "answer": "C",
+        "explanation": "A proxy integration has no integration response, so the backend must return the CORS headers itself. When the function adds Access-Control-Allow-Origin to its headers, the browser accepts the GET response.\n- A: Proxy integrations pass the function output through without an integration response, so there is nowhere for this mapping to apply. It works only for non-proxy integrations.\n- B: Access-Control-Allow-Headers lists request headers that the client may send. It does not add Access-Control-Allow-Origin to the GET response.\n- D: Gateway responses add headers only to errors that API Gateway generates itself, such as authorizer failures. Successful responses from the function would still lack the header.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "162",
+        "answer": "B, C",
+        "explanation": "- A: LATEST starts reading only new records. Lambda would skip the backlog, which the requirements do not allow.\n- B (correct): A higher parallelization factor lets Lambda process up to 10 batches from each shard at the same time. Lambda still keeps records with the same partition key in order, so throughput rises and iterator age falls.\n- C (correct): Lambda processes each shard with its own batches, so more shards mean more batches in flight at once. Records with the same partition key still land on one shard in order.\n- D: Bisecting splits a batch only after the function returns an error. The function has no errors, so this changes nothing.\n- E: A batching window makes Lambda wait to fill a batch before it invokes the function. It adds delay and does not add processing capacity.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "163",
+        "answer": "D",
+        "explanation": "Latency covers the whole time API Gateway handles a request, including integration latency and other API Gateway overhead. IntegrationLatency covers only the backend call, so time spent in the authorizer shows up only in the gap between the two. Authorizer caching would shrink that gap.\n- A: Throttling of the backend function would show up as errors or longer integration times. It would not create a gap outside the integration call.\n- B: The Latency metric starts when API Gateway receives the request and ends when it returns the response. Time on the client network is not part of it.\n- C: Cold starts happen inside the backend call, so they would raise IntegrationLatency and Duration. Both metrics stay low here.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "164",
+        "answer": "D",
+        "explanation": "Reserved concurrency is both a lower and an upper bound for the function. A flat line at exactly 50 with rising Throttles while the account has spare capacity points to a reserved concurrency of 50.\n- A: When provisioned concurrency is in use, Lambda serves extra traffic with on-demand environments. Provisioned concurrency does not cap the function.\n- B: Account-wide concurrency peaks at 220 of the 1,000 quota, so the account still has plenty of unreserved concurrency.\n- C: The scaling rate limits only how fast a function adds environments. It would not hold the function at 50 for 2 hours.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "165",
+        "answer": "B",
+        "explanation": "Every write for a day uses the same date key, so the traffic concentrates on very few partitions and reaches the per-partition limit. DynamoDB can split a hot partition over time, but it does not guarantee that writes to one key value are never throttled. A calculated suffix spreads the writes across many key values, and readers query each suffix and merge the results.\n- A: DAX writes through to the table, so every write still reaches the same partition key. DAX speeds up reads, not hot-key writes.\n- C: Each partition supports at most 1,000 write units per second. All writes for one day still go to one partition key value, so more table capacity does not remove the hot key.\n- D: Applications cannot write to a global secondary index directly. Writes always go to the base table, which keeps the hot date key.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "166",
+        "answer": "C",
+        "explanation": "Each invocation ends with a REPORT line that holds @requestId and @duration. Sorting by duration in descending order and keeping 20 rows returns the slowest invocations with their request IDs.\n- A: START lines mark the beginning of an invocation and carry no duration. Lambda writes the duration in the REPORT line.\n- B: This returns the 20 most recent events, not the slowest invocations.\n- D: This returns the longest duration in each hour, not individual invocations, and it drops the request IDs.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "167",
+        "answer": "C",
+        "explanation": "One Logs Insights query can read several log groups at once, and JSON fields such as correlationId are discovered automatically. Sorting by @timestamp gives the order history in minutes with nothing new to run.\n- A: Metric filters produce numbers, not the log events themselves. A dimension per order ID would also create a huge number of metrics.\n- B: Hourly exports add delay and extra jobs to maintain. Engineers might wait up to an hour for the latest events.\n- D: This works, but the team must run and pay for an OpenSearch domain and four subscriptions. That is more to operate than a query on the existing log groups.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "168",
+        "answer": "C",
+        "explanation": "Athena queries the logs where they already are, and the company pays only for the data each query scans. Partition projection by date limits the scan to the day in question, and the query then filters by time for the hour.\n- A: This pays for CloudWatch Logs ingestion and storage of a full year of logs that already sit in S3, plus the copy function.\n- B: An OpenSearch domain runs and costs money all month for a few searches. The nightly load is also another job to maintain.\n- D: A database instance runs and costs money all the time, and the daily load needs its own code. That costs more than querying S3 in place.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "169",
+        "answer": "D",
+        "explanation": "The script output is written to the deployment logs file under /opt/codedeploy-agent/deployment-root on each instance. AWS recommends the CloudWatch agent to collect these logs centrally, so they survive instance replacement and need no sign-in.\n- A: CloudTrail records API calls. It does not capture what the deployment scripts print on each instance.\n- B: State-change events say that a deployment or instance failed, but they do not carry the output of the lifecycle scripts.\n- C: The copies stay on the instance, so they disappear when the instance is replaced and still need a sign-in. ValidateService also does not run after AfterInstall fails.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "170",
+        "answer": "C",
+        "explanation": "Stack events are grouped by operation, and the failures-only filter hides the hundreds of successful and rollback events. The earliest failed event holds the status reason from CloudFormation or the service, which names the root cause.\n- A: The most recent event is the end of the rollback. Its message says the rollback finished, not which resource failed first.\n- B: A change set previews planned changes before an update. It contains no information about errors from an earlier update.\n- D: Drift detection compares resources with the template to find changes made outside CloudFormation. It does not report why an update failed.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "171",
+        "answer": "B",
+        "explanation": "The service role that CodeBuild creates allows ssm:GetParameters only for names that start with /CodeBuild/, so the build reports that the parameter does not exist. Granting ssm:GetParameters on the /myapp/prod/ path lets the build read it.\n- A: CodeBuild can read SecureString parameters through the parameter-store section. Making the value plain text weakens security and does not add the missing permission.\n- C: The CLI call runs with the same service role, so it fails for the same missing permission. It also moves the secret handling into build commands.\n- D: DescribeParameters lists parameter metadata. CodeBuild calls GetParameters to read the value, so this permission does not help.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "172",
+        "answer": "B",
+        "explanation": "CloudWatch investigations uses generative AI to scan telemetry and surface metrics, logs, deployment events, and root-cause hypotheses. An alarm action can start an investigation automatically, so the analysis is waiting when the developer responds. AWS now recommends AWS Ops Agent for new setups, but it is not one of the choices here.\n- A: This could produce a summary, but the team would build and maintain the rule, function, prompts, and notification flow. That is the custom tooling the team wants to avoid.\n- C: Contributor Insights shows the top contributors to a log pattern, such as busy clients. It does not correlate deployments or suggest root causes.\n- D: Anomaly detection improves when the alarm fires. It does not gather related telemetry or suggest a root cause.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "173",
+        "answer": "A",
+        "explanation": "A Bugfix Spec records the defect, the expected behavior, and the behavior that must not change. Kiro then writes a design with the root cause and generates tasks with property-based tests for all three, which guards against the regressions seen before.\n- B: Steering files hold lasting project guidance, not a one-off defect. Chat edits without a recorded unchanged behavior give no protection against new regressions.\n- C: A Quick Spec generates requirements, design, and tasks in one pass without approval gates between phases. It does not capture the unchanged behavior that the developer needs to protect.\n- D: The hook only reruns existing tests, which already missed the defect. It does not produce a root cause analysis or tests for the bug.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "174",
+        "answer": "B",
+        "explanation": "Lambda advanced logging controls filter application logs by level when the function uses the JSON log format. The code sets no level of its own, so the WARN setting applies with no code changes.\n- A: The standard logging module does not read a LOG_LEVEL variable on its own. The code would have to read it, which the developer cannot change.\n- C: The system log level controls the START and REPORT lines that Lambda writes. The DEBUG and INFO messages from the code are application logs and would still be sent.\n- D: Every event is still ingested into the original log group first, so the ingestion cost does not drop. It also adds a second log group per function.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "175",
+        "answer": "B",
+        "explanation": "Logs Insights discovers fields in JSON log events automatically, and nested fields use dot notation. Analysts can then filter and run stats on orderId, status, or durationMs directly.\n- A: Spreading one event across several lines breaks the link between the values, so queries cannot group an order with its status and duration. Each line would still need parsing.\n- C: Log stream names do not become query fields, and splitting one event across streams loses the link between its values.\n- D: Metric filters turn log data into CloudWatch metrics. Logs Insights queries log events, and metrics cannot act as query fields.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "176",
+        "answer": "A",
+        "explanation": "Lambda writes logs with the function's execution role. When the log group is changed through the AWS CLI, Lambda does not add the permission to the role, so the policy must allow writes to the new log group.\n- B: Functions can share a custom log group with either text or JSON format. The format does not grant the missing write permission.\n- C: Custom log group names must not begin with aws/, so Lambda could not use that name. The role policies also name exact function log groups, not a shared prefix.\n- D: Lambda does not use a log group resource policy to deliver function logs. The execution role still lacks permission to write to the shared group.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "177",
+        "answer": "C",
+        "explanation": "Embedded metric format lets the function write metrics as structured log events, and CloudWatch extracts them asynchronously. The function makes no metric API calls, and the same events stay queryable in Logs Insights.\n- A: Lambda Insights collects system metrics such as CPU and memory through its own extension. It does not accept custom business values.\n- B: The function still makes PutMetricData calls, and values in /tmp are lost when the execution environment is recycled.\n- D: The function now makes an SQS API call for each request instead, and the team maintains a second function.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "178",
+        "answer": "B",
+        "explanation": "A StorageResolution of 1 makes it a high-resolution metric stored at 1-second granularity. A high-resolution alarm can then use a 10-second or 30-second period and alert well within 30 seconds.\n- A: By default, embedded metric format publishes standard-resolution metrics. A 10-second alarm period needs a high-resolution metric.\n- C: Standard-resolution metrics are stored at 1-minute granularity. An alarm with a 10-second period would find no data for most periods and might often go into the INSUFFICIENT_DATA state.\n- D: Detailed monitoring changes the EC2 metrics that AWS publishes to 1-minute periods. It does not affect a custom metric, and a 1-minute alarm is still too slow.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "179",
+        "answer": "C",
+        "explanation": "A metric filter turns matching log events into a CloudWatch metric as the logs arrive, with no code. An alarm on the metric alerts when the count goes above 50.\n- A: This works, but the team must build and run a function just to count lines. A built-in feature does the same with no code.\n- B: A scheduled query, a schedule, and a function are three pieces to maintain for a simple count. It also adds query costs every minute.\n- D: Embedded metric format needs changes to the application code, which the team cannot make.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "180",
+        "answer": "C",
+        "explanation": "CodeDeploy sends deployment state changes to EventBridge. One rule without a deployment group filter matches success and failure for every group, including groups created later, and SNS delivers the email.\n- A: Triggers work, but they are set on each deployment group. Every new group needs its own trigger, which fails the one-configuration requirement.\n- B: CodeDeploy reports deployment results through events and triggers, not through a FailedDeployments metric. An alarm for each application would also need updates whenever a new application is added.\n- D: CreateDeployment calls show that a deployment started, not whether it succeeded or failed.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "181",
+        "answer": "D",
+        "explanation": "ClaimedAccountConcurrency counts concurrency that is in use plus concurrency that is allocated to reserved and provisioned settings. Dividing it by SERVICE_QUOTA(ConcurrentExecutions) gives a utilization percentage that follows the quota automatically.\n- A: A custom function works, but the team must write, schedule, and maintain it. A metric math alarm gives the same result with no code.\n- B: A static threshold must be edited after every quota increase. ConcurrentExecutions also leaves out reserved and provisioned concurrency that is allocated but not in use.\n- C: UnreservedConcurrentExecutions covers only functions without reserved concurrency, so the alarm would miss the reserved and provisioned allocations.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "182",
+        "answer": "A",
+        "explanation": "NumberOfMessagesSent counts only messages sent with SendMessage or SendMessageBatch. Messages moved by a redrive policy are not included, so AWS recommends ApproximateNumberOfMessagesVisible for watching a DLQ.\n- B: A DLQ is a normal SQS queue and publishes the same metrics. The source queue alarm would not show which messages failed.\n- C: Changing the statistic does not help, because the metric never counts the redriven messages in the first place.\n- D: SQS publishes queue metrics at 1-minute intervals for DLQs too. A longer period would only delay the alarm.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "183",
+        "answer": "A, E",
+        "explanation": "- A (correct): X-Ray tracing on the stage makes API Gateway record a segment for each sampled request and pass the trace header to the function. No code change is needed.\n- B: PassThrough only forwards the tracing header to downstream services. Lambda does not record segments for the function in this mode.\n- C: Execution logs record request processing details in CloudWatch Logs. They do not produce traces or a service map.\n- D: Lambda runs the trace collection for active tracing itself, so no daemon layer is needed. The X-Ray daemon is also in maintenance mode.\n- E (correct): With active tracing, Lambda creates trace segments for each sampled invocation and sends them to X-Ray. Combined with stage tracing, this shows time in API Gateway and in the function.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "184",
+        "answer": "A",
+        "explanation": "OpenTelemetry is a vendor-neutral standard, and ECS integrates with an ADOT collector sidecar that routes trace data to X-Ray. The collector uses the task role, which needs X-Ray write permissions.\n- B: The X-Ray SDK and daemon send data only to X-Ray, so the instrumentation is not vendor neutral. Both are also in maintenance mode, and AWS recommends OpenTelemetry instead.\n- C: The collector sends traces with the credentials of the task role. The task execution role is used by ECS to pull images and write logs, so the traces would be rejected.\n- D: Container Insights collects resource metrics and performance logs for tasks and services. It does not record request traces across services.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "185",
+        "answer": "B",
+        "explanation": "Sampling rules defined in X-Ray change API Gateway sampling on the fly without code or redeployment. The /health rule has the lowest priority number, so it is checked first, and the /payments rule sets the reservoir and rate the team wants.\n- A: Rules are evaluated in ascending order of priority. The catch-all rule with priority 100 matches /health before the /health rule at 9000, so health checks are still traced.\n- C: This changes and redeploys function code, and the X-Ray SDK is in maintenance mode. Turning off stage tracing also loses the API Gateway segments.\n- D: Lambda does not let developers configure the sampling rate for a function, which follows the upstream decision. The default rule set to 0 would also stop all other traces.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "186",
+        "answer": "A",
+        "explanation": "Application Signals instruments the services automatically and shows call volume, availability, latency, faults, and errors with a service map. It also creates and tracks SLOs, all without custom code or dashboards.\n- B: X-Ray groups give some error and latency metrics, but the team would still build the SLO tracking, alarms, and views per service.\n- C: Container Insights reports infrastructure metrics such as CPU and memory. It does not give per-operation latency, faults, or SLOs.\n- D: This needs custom metric code in every service and hand-built dashboards and alarms, which the developers want to avoid.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "187",
+        "answer": "A",
+        "explanation": "ECS does not monitor Docker health checks that are only in the image. A healthCheck in the essential container's definition lets the agent mark the container UNHEALTHY, and the service replaces the task.\n- B: Only essential containers with a health check determine task health. A failing non-essential sidecar would not make ECS replace the task.\n- C: The circuit breaker watches deployments that fail to reach a steady state. It does not replace tasks that hang later, and the health status still stays UNKNOWN.\n- D: The grace period only delays when the service starts acting on health checks. ECS still ignores the Dockerfile HEALTHCHECK, so the status stays UNKNOWN.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "188",
+        "answer": "A, E",
+        "explanation": "- A (correct): Until the startup probe succeeds, Kubernetes disables the liveness and readiness probes. A window of 2 minutes covers the slowest cache load, and the liveness probe can still restart deadlocked pods afterward.\n- B: A failed readiness probe only stops traffic to a pod. Without a liveness probe, a deadlocked pod would never be restarted.\n- C: The termination grace period controls how long a pod gets to shut down. It does not affect startup or probes.\n- D: A liveness probe that depends on the database can fail on every pod at once when the database has a problem, which restarts all of them. It also does not fix the slow startup.\n- E (correct): A pod receives traffic from the Service only after its readiness probe succeeds. An endpoint that reports ready only after the cache loads keeps traffic away from cold pods.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "189",
+        "answer": "D",
+        "explanation": "The default health check requests / and expects a 200 response, so the redirect fails every check. Pointing the check at /healthz, which returns 200, makes the targets healthy.\n- A: The load balancer already gets a response code from the targets, so the network path is open. A security group change would not change the 302.\n- B: The targets answer quickly with a 302, so they are not timing out. Waiting longer still gets the same redirect.\n- C: A longer grace period only delays when ECS acts on failed checks. The targets would still fail with 302.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "190",
+        "answer": "A",
+        "explanation": "Provisioned concurrency keeps environments initialized and ready, which removes cold starts. For a predictable daily pattern, scheduled scaling pays for it only around the sales window.\n- B: SnapStart supports Java, Python, and .NET runtimes. It does not support nodejs24.x, so it cannot be turned on for this function.\n- C: Reserved concurrency sets aside and caps capacity, but it does not initialize environments in advance. Cold starts would continue.\n- D: This removes cold starts, but the company pays for peak provisioned concurrency during the many hours of low traffic.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "191",
+        "answer": "C",
+        "explanation": "RDS Proxy keeps a pool of shared database connections, so many concurrent invocations reuse a small number of connections. The function scales without exhausting the database connection limit.\n- A: Capping concurrency avoids the error, but extra invocations would be throttled, which the requirements do not allow.\n- B: A cache can cut some reads, but writes and cache misses still open direct connections, so the errors continue at peak.\n- D: Opening and closing a connection on every invocation adds latency and connection churn. At high concurrency there are still too many connections at once.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "192",
+        "answer": "A",
+        "explanation": "Code outside the handler runs once per execution environment, and later invocations reuse the client and the cached file. Each request then spends only the 30 ms of real work.\n- B: Provisioned concurrency only speeds up initialization. The 120 ms of setup inside the handler would still run on every invocation.\n- C: More memory gives more CPU, but the function still repeats the client setup and the S3 download on every request.\n- D: Reading from EFS still happens on every invocation, and the client is still created each time.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "193",
+        "answer": "D",
+        "explanation": "Lambda allocates CPU power in proportion to memory, so a CPU-bound function runs faster with a higher memory setting even if it does not need the memory itself.\n- A: Provisioned concurrency removes cold starts, but each warm invocation still takes 9 seconds of CPU work.\n- B: Ephemeral storage is disk space in /tmp. It does not add CPU power.\n- C: A longer timeout lets the function run longer. It does not make it run faster.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "194",
+        "answer": "B",
+        "explanation": "Functions on arm64 (AWS Graviton) get better price performance than x86_64. Pure-Python code runs on arm64 without changes, so the company only rebuilds the package.\n- A: The memory is already tuned to the best cost point, so doubling it would raise the cost of each invocation instead of lowering it.\n- C: Layers change how code is packaged and shared. They do not change the compute price.\n- D: The packaging format does not change the price of compute time.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "195",
+        "answer": "C, D",
+        "explanation": "- A: A delivery delay holds new messages before consumers can see them. The loop would still make the same number of empty calls.\n- B: The visibility timeout controls how long a received message stays hidden. It does not reduce empty responses.\n- C (correct): With a wait time above 0, SQS uses long polling and holds the request until a message arrives or 20 seconds pass. That removes most empty responses.\n- D (correct): Receiving up to 10 messages per call and deleting them in batches cuts both receive and delete requests by up to ten times.\n- E: FIFO queues add ordering and deduplication. They do not reduce empty responses on their own.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "196",
+        "answer": "C",
+        "explanation": "A filter policy on a subscription makes SNS deliver only messages whose attributes match. Each queue receives only its event types, and the publisher keeps sending to the same topic.\n- A: Raw delivery changes the message format, not which messages are delivered. Every queue still receives every event.\n- B: Separate topics would work only if the publisher sent each event to a different topic, which needs a code change.\n- D: Event source mapping filters reduce function invocations, but SNS still delivers every message to every queue.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "197",
+        "answer": "B",
+        "explanation": "DAX is an in-memory cache that is API-compatible with DynamoDB, so the service only switches clients. It cuts eventually consistent reads from single-digit milliseconds to microseconds.\n- A: Strongly consistent reads are not faster, and more capacity does not lower per-request latency below DynamoDB's normal milliseconds.\n- C: ElastiCache can serve fast reads, but the service would need new cache-aside code for every read path, which breaks the minimal-change requirement.\n- D: A replica in another Region helps users who are far away. Reads from it still take milliseconds.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "198",
+        "answer": "C",
+        "explanation": "When every query string is in the cache key, each new tracking value makes a separate cache entry for the same content. A cache policy that includes only page and lang restores the hit ratio.\n- A: An origin request policy controls what CloudFront sends to the origin. Values in it are not part of the cache key, so it does not split the cache.\n- B: The TTL settings did not change, so they cannot explain why the hit ratio dropped last week.\n- D: Origin Shield can reduce origin load, but its absence does not explain a sudden drop that started with the new link parameters.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "199",
+        "answer": "B",
+        "explanation": "Lambda Insights uses a Lambda extension that collects system-level metrics such as CPU time, memory, disk, and network for every invocation. Turning it on is a configuration change.\n- A: REPORT lines contain duration and maximum memory used, but not CPU time or network bytes.\n- C: Container Insights monitors container workloads on Amazon ECS and Amazon EKS. It does not collect Lambda metrics.\n- D: Traces show where time is spent across calls. They do not report CPU time, memory use, or network use.",
+        "source": "zghanw/aws-developer-associate"
+    },
+    {
+        "id": "200",
+        "answer": "B",
+        "explanation": "Workspace steering in .kiro/steering/ is committed with the project, so the team shares it. With fileMatch inclusion, Kiro loads the rules only when it works with files that match the handler pattern.\n- A: Global steering applies to all workspaces on one computer and is not shared through the repository, so each developer would keep a separate copy.\n- C: An always-included steering file loads into every interaction, not only when Kiro works on handlers. Naming a folder in the text does not change when it loads.\n- D: Manual inclusion loads the file only when someone references it. Kiro would not apply the rules on its own when it works on handlers.",
+        "source": "zghanw/aws-developer-associate"
+    }
+]
