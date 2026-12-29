@@ -1,4 +1,4 @@
-# AWS Certified AI Practitioner (AIF-C01) Question Bank
+# AWS Certified AI Practitioner (AIF-C01)
 
 > **Service availability (checked December 2026):** some questions cover services that are closed to new customers. Existing customers can still use them, and the answers remain the best option listed, but check the [current exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html) for what is in scope.
 >

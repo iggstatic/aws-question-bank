@@ -1,128 +1,57 @@
-# Third-party licenses
+# Third-Party Licenses
 
-This repository includes questions adapted from the MIT-licensed projects below.
+Questions in this repository are selected and adapted from the following projects, with changes to formatting, wording and some answers.
 
-## Alex Santonastaso — cloudcertprep
+The full MIT License text is at the end of this file. The `source` field in each `answers.json` shows which project a question came from.
 
-Used in: AIF-C01 · https://github.com/nastaso/cloudcertprep
+## CLF-C02
 
-```text
-MIT License
-
-Copyright (c) 2026 Alex Santonastaso
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-## Berkay Cakibey — aws-saa-tips
-
-Used in: SAA-C03 · https://github.com/BerkayCakibey/aws-saa-tips
-
-```text
-MIT License
-
-Copyright (c) 2026 Berkay Cakibey
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-## Dasun Chathuranga — AWS-Certified-AI-Practitioner-AIF-C01
-
-Used in: AIF-C01 · https://github.com/ChathurangaVKD/AWS-Certified-AI-Practitioner-AIF-C01
-
-```text
-MIT License
-
-Copyright (c) 2026 Dasun Chathuranga
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-## kananinirav — AWS-Certified-Cloud-Practitioner-Notes
-
-Used in: CLF-C02 · https://github.com/kananinirav/AWS-Certified-Cloud-Practitioner-Notes
-
-```text
-MIT License
+### [kananinirav/AWS-Certified-Cloud-Practitioner-Notes](https://github.com/kananinirav/AWS-Certified-Cloud-Practitioner-Notes)
 
 Copyright (c) 2022 kananinirav
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+- **License:** MIT
+- **Questions used:** 945
+- **Commit:** [`29b92fa`](https://github.com/kananinirav/AWS-Certified-Cloud-Practitioner-Notes/tree/29b92fa5e53b160745a2d7bb04675cd9efaaa6fe)
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+## AIF-C01
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+### [nastaso/cloudcertprep](https://github.com/nastaso/cloudcertprep)
 
-## zghanw — aws-solutions-architect-associate
+Copyright (c) 2026 Alex Santonastaso
 
-Used in: SAA-C03 · https://github.com/zghanw/aws-solutions-architect-associate
+- **License:** MIT
+- **Questions used:** 399
+- **Commit:** [`29d2a0d`](https://github.com/nastaso/cloudcertprep/tree/29d2a0d34547d999b408326cc8ddfabab1853bef)
 
-```text
-MIT License
+### [ChathurangaVKD/AWS-Certified-AI-Practitioner-AIF-C01](https://github.com/ChathurangaVKD/AWS-Certified-AI-Practitioner-AIF-C01)
+
+Copyright (c) 2026 Dasun Chathuranga
+
+- **License:** MIT
+- **Questions used:** 292
+- **Commit:** [`bfa31cc`](https://github.com/ChathurangaVKD/AWS-Certified-AI-Practitioner-AIF-C01/tree/bfa31ccd968bc49d63d3f03c7321007c569255fd)
+
+## SAA-C03
+
+### [BerkayCakibey/aws-saa-tips](https://github.com/BerkayCakibey/aws-saa-tips)
+
+Copyright (c) 2026 Berkay Cakibey
+
+- **License:** MIT
+- **Questions used:** 263
+- **Commit:** [`a49ece4`](https://github.com/BerkayCakibey/aws-saa-tips/tree/a49ece4e9ac11bbe9dda5e05c9baa1e950aea936)
+
+### [zghanw/aws-solutions-architect-associate](https://github.com/zghanw/aws-solutions-architect-associate)
 
 Copyright (c) 2026 zghanw
 
+- **License:** MIT
+- **Questions used:** 200
+- **Commit:** [`49ece49`](https://github.com/zghanw/aws-solutions-architect-associate/tree/49ece49e57d4cc0846037a91a173245887fabc5e)
+
+## MIT License
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
@@ -140,4 +69,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-```

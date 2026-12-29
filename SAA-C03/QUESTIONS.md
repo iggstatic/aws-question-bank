@@ -1,4 +1,4 @@
-# AWS Certified Solutions Architect - Associate (SAA-C03) Question Bank
+# AWS Certified Solutions Architect - Associate (SAA-C03)
 
 > **Service availability (checked December 2026):** some questions cover services that are closed to new customers. Existing customers can still use them, and the answers remain the best option listed, but check the [current exam guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-in-scope-services.html) for what is in scope.
 >
