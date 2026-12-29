@@ -44,7 +44,7 @@
     {
         "id": "8",
         "answer": "A, E",
-        "explanation": "AWS Snowball is a petabyte-scale data transport solution that uses secure appliances to transfer large amounts of data into and out of the AWS Cloud. It addresses common challenges with large-scale data transfers including high network costs, long transfer times, and security concerns. Some Snowball devices also offer edge computing capabilities.",
+        "explanation": "AWS Snowball is a petabyte-scale data transport solution that uses secure appliances to transfer large amounts of data into and out of the AWS Cloud. It addresses common challenges with large-scale data transfers including high network costs, long transfer times, and security concerns. Snowball Edge devices can also process data locally.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -98,7 +98,7 @@
     {
         "id": "17",
         "answer": "C",
-        "explanation": "Consolidated billing allows you to combine usage from all accounts in the organization. This combined usage may trigger volume discounts for services like S3 or data transfer, where pricing tiers are based on total usage. Each account doesn't get its *own* volume discount, but the *aggregated* usage qualifies for the discount.",
+        "explanation": "Consolidated billing combines the usage of all accounts in the organization, which can reach volume pricing tiers sooner. AWS then allocates each member account a portion of the overall volume discount based on its usage. The Free Tier applies once to the organization's total usage, not to each account.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -188,7 +188,7 @@
     {
         "id": "32",
         "answer": "B, C",
-        "explanation": "Amazon DynamoDB (managed NoSQL database) and Amazon EMR (managed big data platform) are examples of AWS managed services. In these services, AWS manages the underlying operating system, patching, and infrastructure availability, reducing the operational burden on the customer.",
+        "explanation": "Amazon DynamoDB is fully managed, so AWS runs the servers, operating system and patching. Amazon EMR provisions clusters and installs big data frameworks for you, which removes most of the work of running them yourself. With Amazon EC2, the customer manages the guest operating system.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -212,13 +212,13 @@
     {
         "id": "36",
         "answer": "A",
-        "explanation": "To interact with AWS services via the AWS CLI (Command Line Interface), an IAM user requires Access Keys (an Access Key ID and a Secret Access Key). Usernames and passwords are used for the AWS Management Console.",
+        "explanation": "Access keys (an access key ID and a secret access key) are the long-term credentials that sign AWS CLI and API requests. AWS now recommends short-term credentials instead, for example by signing in to the CLI with console credentials or IAM Identity Center.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "37",
         "answer": "B",
-        "explanation": "The AWS Abuse team handles reports of abusive use of AWS resources, such as spam, port scanning, or DoS attacks. If you suspect your resources are compromised and being used maliciously, or if you are being attacked by an AWS resource, contacting the Abuse team is appropriate.",
+        "explanation": "The AWS Trust & Safety team handles reports of abusive activity coming from AWS resources, such as port scanning, spam or DDoS attacks. Reporting abuse does not require a paid Support plan.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -290,7 +290,7 @@
     {
         "id": "49",
         "answer": "C",
-        "explanation": "AWS Quick Start reference deployments help you deploy popular technologies on AWS based on AWS best practices. They reduce the time and effort required to deploy complex solutions like IBM MQ by providing automated CloudFormation templates.",
+        "explanation": "The AWS Solutions Library offers vetted solutions and guidance that reduce the effort of building common use cases, and is where AWS now points users of the former AWS Quick Starts. Amazon Aurora is a database, and Amazon CloudWatch is a monitoring service.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -320,7 +320,7 @@
     {
         "id": "54",
         "answer": "A",
-        "explanation": "Amazon S3 Intelligent-Tiering is the ideal storage class for data with unknown or changing access patterns. It automatically moves data between two access tiers (frequent and infrequent access) when access patterns change, without performance impact or operational overhead.",
+        "explanation": "Amazon S3 Intelligent-Tiering is the ideal storage class for data with unknown or changing access patterns. It automatically moves data between access tiers (Frequent Access, Infrequent Access and Archive Instant Access) when access patterns change, without performance impact or operational overhead.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -338,7 +338,7 @@
     {
         "id": "57",
         "answer": "A, B",
-        "explanation": "AWS Trusted Advisor inspects your AWS environment and makes recommendations for saving money, improving system availability and performance, and closing security gaps. Amazon Inspector is an automated security assessment service that helps improve the security and compliance of applications deployed on AWS.",
+        "explanation": "AWS Trusted Advisor inspects your AWS environment and makes recommendations for saving money, improving system availability and performance, and closing security gaps. Amazon Inspector continually scans EC2 instances, container images and Lambda functions for software vulnerabilities and unintended network exposure.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -350,7 +350,7 @@
     {
         "id": "59",
         "answer": "C",
-        "explanation": "Infrastructure Event Management (IEM) is a structured program (available with Enterprise Support) that helps you plan for large-scale events such as product launches, marketing events, and infrastructure migrations. It provides architectural and scaling guidance.",
+        "explanation": "AWS Countdown, formerly Infrastructure Event Management, is included with Enterprise Support and provides specialized support, such as architectural and scaling guidance, for planned events like product launches. The Health Dashboard reports service events, and the concierge service handles billing and account questions.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -368,7 +368,7 @@
     {
         "id": "62",
         "answer": "C",
-        "explanation": "AWS customers are allowed to perform security assessments or penetration tests on their AWS infrastructure without prior approval for 8 core services (inc. EC2). However, there are some prohibited activities (like DDoS attacks).",
+        "explanation": "AWS customers may run penetration tests against their own resources on permitted services, including Amazon EC2, without prior approval. Some activities, such as denial of service attacks, are prohibited. AWS does not run penetration tests on customer instances automatically.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -440,7 +440,7 @@
     {
         "id": "74",
         "answer": "D, E",
-        "explanation": "Key design principles for cloud architecture include 'Automate wherever possible' (to increase speed and consistency) and 'Remove single points of failure' (to specific high availability and fault tolerance).",
+        "explanation": "Key design principles for cloud architecture include 'Automate wherever possible' (to increase speed and consistency) and 'Remove single points of failure' (to achieve high availability and fault tolerance).",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -494,7 +494,7 @@
     {
         "id": "83",
         "answer": "B, C",
-        "explanation": "Cloud computing eliminates Single Points of Failure (SPOFs) through features like Availability Zones and distributed services. It also provides 'Variable Expense' (mistakenly listed as Reserved Compute capacity in some contexts, but 'Eliminating SPOFs' and 'Distributed infrastructure' are valid advantages if interpreted broadly, though usually 'Trade capital expense for variable expense' is the key phrase. Here, distributed infrastructure leads to high availability).",
+        "explanation": "AWS runs workloads across multiple Availability Zones and Regions. This distributed infrastructure lets customers remove single points of failure without building several data centers. Virtualization, dedicated hosting and reserved capacity are also available in traditional data centers.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -572,7 +572,7 @@
     {
         "id": "96",
         "answer": "A, C",
-        "explanation": "For Amazon RDS (a managed service), AWS manages the OS, patching the database software, and hardware. The customer is responsible for managing the database settings (parameter groups) and, depending on configuration, defining the backup window (though AWS performs the backup). Wait, strictly speaking, customer responsibility is 'Managing database settings' and 'Building the relational database schema'. Backups are automated by AWS (though customer configures retention).",
+        "explanation": "For Amazon RDS, the customer designs the database schema and manages database settings such as parameter groups. AWS installs and patches the database software and performs automated backups, although the customer chooses the backup retention period.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -584,7 +584,7 @@
     {
         "id": "98",
         "answer": "A",
-        "explanation": "APN Consulting Partners are professional services firms that help customers design, architect, build, migrate, and manage their workloads and applications on AWS.",
+        "explanation": "APN Consulting Partners, now called AWS Services Partners, are professional services firms that help customers design, build, migrate and manage workloads on AWS. Technology Partners provide software or hardware products, while AWS Professional Services is AWS's own consulting team.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -638,13 +638,13 @@
     {
         "id": "107",
         "answer": "C, E",
-        "explanation": "Amazon S3 and Amazon DynamoDB are designed with native Multi-AZ fault tolerance. Data stored in S3 is automatically replicated across at least 3 AZs. DynamoDB also replicates data across 3 AZs automatically.",
+        "explanation": "Amazon S3 and Amazon DynamoDB are designed with native Multi-AZ fault tolerance. Amazon S3 stores data across at least three Availability Zones, except in its One Zone storage classes. DynamoDB also replicates data across three Availability Zones automatically.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "108",
         "answer": "B, D",
-        "explanation": "To improve availability (disaster recovery/failover), you generally use Multi-AZ Deployment (synchronous replication to a standby). Read Replicas are primarily for scaling read performance, though they can be promoted. The core 'availability' feature is Multi-AZ.",
+        "explanation": "Multi-AZ deployments keep a standby in another Availability Zone and fail over automatically. Read replicas mainly scale reads, but they also help availability because they can serve reads while the source is unavailable and can be promoted if it fails. Patching, Regions and edge locations are not RDS availability features.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -674,19 +674,19 @@
     {
         "id": "114",
         "answer": "A, C",
-        "explanation": "Amazon S3 Glacier is optimized for 'Active archives' (data that is accessed rarely but needs to be kept for long periods) and 'Long-term analytic data'. It is not for active databases or dynamic assets.",
+        "explanation": "The S3 Glacier storage classes are optimized for 'Active archives' (data that is accessed rarely but needs to be kept for long periods) and 'Long-term analytic data'. They are not for active databases or dynamic assets.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "115",
         "answer": "A",
-        "explanation": "Amazon Elastic Beanstalk is a Platform as a Service (PaaS) solution that automates application deployment. You simply upload your code, and Elastic Beanstalk automatically handles the deployment, from capacity provisioning to load balancing and auto-scaling.",
+        "explanation": "AWS Elastic Beanstalk is a Platform as a Service (PaaS) solution that automates application deployment. You simply upload your code, and Elastic Beanstalk automatically handles the deployment, from capacity provisioning to load balancing and auto-scaling.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "116",
         "answer": "C",
-        "explanation": "Amazon Inspector is an automated security assessment service that helps improve the security and compliance of applications deployed on AWS. It assesses applications for vulnerabilities or deviations from best practices.",
+        "explanation": "Amazon Inspector continually scans EC2 instances for software vulnerabilities and unintended network exposure. Security groups and network ACLs filter traffic but do not assess it, and Amazon Kinesis processes streaming data.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -698,7 +698,7 @@
     {
         "id": "118",
         "answer": "B",
-        "explanation": "For a long-term, steady-state workload (hosting for at least three years), Reserved Instances offer the significant discount. The 'Partial Upfront' option typically offers a better discount than 'No Upfront' (though 'All Upfront' is best). Between A and B, B is usually cheaper overall. (Checking standard pricing models: All Upfront > Partial Upfront > No Upfront).",
+        "explanation": "Reserved DB instances cost less than On-Demand Instances for steady, long-term use. The No Upfront option is only available for a one-year term, so Partial Upfront with a three-year term gives the larger discount here. Spot Instances are an EC2 option and do not apply to Amazon RDS.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -716,7 +716,7 @@
     {
         "id": "121",
         "answer": "D",
-        "explanation": "To protect against a regional disaster (like a natural disaster affecting a whole region), you should deploy AWS resources to another AWS Region (Multi-Region) and implement a disaster recovery strategy (like Active-Active or Pilot Light). Multi-AZ only protects against data center failures within one region.",
+        "explanation": "To protect against a regional disaster (like a natural disaster affecting a whole region), you should deploy AWS resources to another AWS Region (Multi-Region) and run the workload in both Regions at once (Active-Active), so that traffic can continue if one Region fails. Multi-AZ only protects against data center failures within one region.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -752,7 +752,7 @@
     {
         "id": "127",
         "answer": "B, E",
-        "explanation": "AWS Shield (Standard acts automatically) helps protect against DDoS. Security Groups and Network ACLs act as firewalls to reduce surface area, but the specific 'protection from DDoS' service is Shield + WAF. However, among options provided: Security Groups and Network ACLs filter traffic, reducing attack vector. But CloudFront/WAF/Shield are better answers. Looking at text: 'can help protect'. SGs and NACLs *do* help by blocking unwanted traffic.",
+        "explanation": "Security groups filter traffic at the instance level and network ACLs filter it at the subnet level, so both reduce the attack surface and can block unwanted traffic during an attack. AWS CloudHSM manages encryption keys, AWS Batch runs batch jobs, and IAM controls access to AWS resources.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -770,13 +770,13 @@
     {
         "id": "130",
         "answer": "A",
-        "explanation": "Linux-based Amazon EC2 instances are billed in one-second increments, with a minimum of 60 seconds (one minute).",
+        "explanation": "Linux-based Amazon EC2 instances are billed in one-second increments, with a minimum of 60 seconds (one minute). An exception is SUSE Linux Enterprise Server, which is billed by the full hour.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "131",
         "answer": "A, B",
-        "explanation": "The price of an EC2 instance is primarily determined by the 'Instance type' (hardware capacity) and the 'Region/Availability Zone' (pricing varies by region). Note: Usually Region is the factor, not AZ (though some niche differences existed). But 'Instance type' is definitely #1.",
+        "explanation": "The price of an EC2 instance depends on its instance type and on the AWS Region where it runs. Load balancers are billed as a separate service, and the number of S3 buckets or private IP addresses does not change the instance price.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -812,7 +812,7 @@
     {
         "id": "137",
         "answer": "D",
-        "explanation": "The 'Business' Support plan is the minimum level that provides 24x7 phone, email, and chat access to Cloud Support Engineers. (Developer plan is business hours email only).",
+        "explanation": "Business Support+ is the lowest plan with 24x7 phone, web and chat access to Cloud Support Engineers. Basic Support covers only account and billing questions, and Developer Support offered email access during business hours.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -824,13 +824,13 @@
     {
         "id": "139",
         "answer": "B",
-        "explanation": "AWS Database Migration Service (AWS DMS) helps you migrate databases to AWS easily and securely.",
+        "explanation": "Spot Instances use spare EC2 capacity at a large discount compared with On-Demand prices, but AWS can interrupt them. A transcoding application that recovers quickly from failures can tolerate interruptions, so Spot is the most cost-effective choice.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "140",
         "answer": "A",
-        "explanation": "The AWS Service Health Dashboard (status.aws.amazon.com) provides the current status of all AWS Services across all AWS Regions, allowing you to check for widespread service disruptions.",
+        "explanation": "The Service health view of the AWS Health Dashboard (health.aws.amazon.com/health/status) shows the status of all AWS services across Regions. The account health view shows only events that affect your own account and resources.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -866,7 +866,7 @@
     {
         "id": "146",
         "answer": "B, D",
-        "explanation": "Reserved Instances provide a significant discount (up to 75%) compared to On-Demand pricing (Benefit). However, they require a commitment of a one-year or three-year term (Drawback/Constraint), reducing flexibility if your needs change.",
+        "explanation": "Reserved Instances provide a significant discount (up to 72%) compared to On-Demand pricing (Benefit). However, they require a commitment of a one-year or three-year term (Drawback/Constraint), reducing flexibility if your needs change.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -890,13 +890,13 @@
     {
         "id": "150",
         "answer": "B",
-        "explanation": "AWS uses industry-standard practices to destroy old storage devices. They are degaussed and physically destroyed (shredded) to ensure that data cannot be recovered.",
+        "explanation": "AWS decommissions storage devices that have reached the end of their useful life using techniques described in NIST 800-88, so that customer data is not exposed. Devices that held customer data are not sold, sent for remanufacturing or kept in storage.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "151",
-        "answer": "A, B",
-        "explanation": "AWS Certificate Manager (ACM) handles the complexity of creating, storing, and renewing public and private SSL/TLS certificates. You can also use IAM to manage server certificates, but ACM is the recommended service.",
+        "answer": "B, D",
+        "explanation": "AWS Certificate Manager (ACM) provisions, deploys and renews SSL/TLS certificates and is the recommended service. IAM can also store and deploy server certificates obtained from an external provider, mainly for Regions that ACM does not support. Route 53 is a DNS service and does not deploy certificates.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -926,13 +926,13 @@
     {
         "id": "156",
         "answer": "C",
-        "explanation": "AWS Snowmobile is an Exabyte-scale data transfer service used to move extremely large amounts of data to AWS (up to 100PB per snowmobile). For 60 Petabytes, Snowmobile is a simpler and faster choice than multiple Snowball devices.",
+        "explanation": "AWS Snowmobile was a truck-mounted data center that moved up to 100 PB per vehicle, so it suited 60 PB better than many Snowball devices. It has been discontinued. For new transfers, AWS recommends AWS DataSync online or AWS Data Transfer Terminal for physical transfer.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "157",
         "answer": "A",
-        "explanation": "Amazon S3 Glacier is the most cost-effective storage class for data archiving where retrieval times of several hours (Standard retrieval is 3-5 hours) are acceptable.",
+        "explanation": "Amazon S3 Glacier Flexible Retrieval is the most cost-effective storage class for data archiving where retrieval times of several hours (Standard retrieval is 3-5 hours) are acceptable.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -944,7 +944,7 @@
     {
         "id": "159",
         "answer": "C",
-        "explanation": "The AWS Support Concierge Service is included only with the Enterprise Support plan due to the high-touch nature of the assistance provided for billing and account management.",
+        "explanation": "Enterprise Support includes a billing concierge for account and billing questions. Business Support+ includes 24/7 billing support without a concierge, and Premium and Standard are not AWS Support plans.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -998,7 +998,7 @@
     {
         "id": "168",
         "answer": "A",
-        "explanation": "Amazon Aurora is a fully managed relational database engine that combines the speed and availability of high-end commercial databases with the simplicity and cost-effectiveness of open source databases, delivering performance up to 5x faster than standard MySQL.",
+        "explanation": "Amazon Aurora is a fully managed relational database engine that combines the speed and availability of high-end commercial databases with the simplicity and cost-effectiveness of open source databases, with up to 6x the throughput of stock MySQL on similar hardware.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1016,7 +1016,7 @@
     {
         "id": "171",
         "answer": "B",
-        "explanation": "AWS Application Discovery Service helps you plan migration projects by gathering information about your on-premises data centers (server utilization, dependency mapping).",
+        "explanation": "AWS Application Discovery Service collects server utilization, configuration and dependency data from on-premises data centers to help plan a migration. Migration Hub tracks migrations in one place, and AWS DMS migrates databases. The service is closed to new customers, and AWS recommends AWS Transform instead.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1034,7 +1034,7 @@
     {
         "id": "174",
         "answer": "D",
-        "explanation": "AWS CloudTrail logs every API call made in your AWS account, including who made the call, when, and from where. This is the tool to use to identify who deleted an S3 bucket.",
+        "explanation": "AWS CloudTrail records API activity in your AWS account, including who made the call, when, and from where. This is the tool to use to identify who deleted an S3 bucket.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1051,8 +1051,8 @@
     },
     {
         "id": "177",
-        "answer": "D",
-        "explanation": "Shared Controls are controls which apply to both the infrastructure layer and customer layers, but in completely separate contexts or perspectives. For example, AWS provides the requirements for the infrastructure, and the customer must provide their own control implementation within their use of AWS services. Examples include Patch Management, Configuration Management, and Awareness & Training.",
+        "answer": "C",
+        "explanation": "Shared Controls are controls which apply to both the infrastructure layer and customer layers, but in completely separate contexts or perspectives. For example, AWS provides the requirements for the infrastructure, and the customer must provide their own control implementation within their use of AWS services. Examples include Patch Management, Configuration Management, and Awareness & Training. They are not controls that both parties carry out jointly, because each side implements its own part.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1064,7 +1064,7 @@
     {
         "id": "179",
         "answer": "A, E",
-        "explanation": "When using EC2 (IaaS), the customer is responsible for 'Installing and configuring third-party software' and 'Patching of the underlying infrastructure' (Wait, patching the *underlying* infrastructure (hypervisor) is AWS. Patching the *Guest OS* is customer. The option says 'Patching of the underlying infrastructure', which is AWS. Let's re-read carefully). Option B is usually incorrect for customer. Option E is definitely customer. Option A 'Protecting sensitive data' is customer. Option C 'Using managed databases' is weird in an EC2 context but setting up DBs on EC2 is customer. B is definitely AWS. So A and E.",
+        "explanation": "With Amazon EC2, the customer manages the guest operating system, installed software and data, so protecting sensitive data and installing third-party software are customer tasks. AWS maintains the hardware and patches the underlying infrastructure.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1106,7 +1106,7 @@
     {
         "id": "186",
         "answer": "B",
-        "explanation": "The AWS Pricing Calculator (formerly TCO Calculator was separate, now merged/deprecated in favor of Pricing Calculator for estimates, but for *moving* to cloud comparison, usually 'Migration Evaluator' or 'TCO analysis'. The question lists TCO Calculator as B. If it exists in the context of the exam era, that's the answer for 'cost-benefit analysis of moving'. If only Pricing Calculator exists, it usually estimates AWS costs, not on-prem comparison. Old TCO calculator explicitly did comparison). Given B is 'AWS TCO Calculator', that is the classic answer for this question type.",
+        "explanation": "Migration Evaluator builds a business case by comparing the current on-premises footprint with projected AWS costs. AWS Pricing Calculator only estimates the cost of the AWS services you enter, and Cost Explorer and AWS Budgets track existing AWS spending.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1130,7 +1130,7 @@
     {
         "id": "190",
         "answer": "A, C",
-        "explanation": "To protect data at rest on S3, you can use 'Permissions' (Bucket Policies, ACLs to control access) and 'Encryption' (Server-Side or Client-Side Encryption, often referred to as Decryption in the answer key context i.e., handling the keys/encryption process, but 'Decryption' is a weird way to say it. Actually, the question asks 'protect data'. 'Encryption' is the standard answer. Let's assume Option D meant Encryption or key management. Option A 'Versioning' protects against accidental deletion/overwrite, which is a form of protection. So A and C (Permissions) are good. But Encryption is stronger. The options are tricky: 'Decryption' is not a protection method, it's an access method. 'Conversion' no. 'Deduplication' no. So Permissions and Versioning are the most logical 'protection' features listed besides Encryption if it was listed correctly.",
+        "explanation": "Permissions, such as bucket policies and IAM policies, prevent unauthorized access to stored objects, and versioning lets you recover objects that were overwritten or deleted. Decryption makes data readable rather than protecting it, and deduplication and conversion are not protection features.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1172,7 +1172,7 @@
     {
         "id": "197",
         "answer": "C",
-        "explanation": "Amazon EC2 offers 'Per-second instance billing' (for Linux instances), which reduces costs by ensuring you only pay for the precise duration you use the instance.",
+        "explanation": "Amazon EC2 bills most instances per second, with a one-minute minimum, so you do not pay for the unused part of an hour. Instance maintenance, tagging and start-up do not have fees of their own that would lower the cost.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1214,7 +1214,7 @@
     {
         "id": "204",
         "answer": "C",
-        "explanation": "Billing for Linux instances is per-second (minimum 60s). 2h 5m 9s is billed as exactly that (or decimal equivalent). Billing for other OSs (like Windows, and formerly some Linux distros) can be per-hour or per-second depending on specific terms, but standard AWS billing for Linux is per-second. However, legacy exam questions often assumed per-hour or per-second. 2h 5m 9s -> 2h 5m 9s. CentOS (Marketplace) might have different rules, but if treated as standard Linux EC2, it's per second. BUT, looking at the options: Option C says '2h 5m 9s for Linux and 5 hours for CentOS'. IF CentOS is billed hourly (rounding up partial hours), then 4h 23m -> 5 hours. If Linux is per-second, it matches. Given the options, C is the only one that acknowledges the specific granular time for Linux while rounding up strictly for the other (which implies hourly billing for that type). Note: Standard Linux is per-second. Some marketplace AMIs are hourly.",
+        "explanation": "Amazon Linux instances are billed per second with a 60-second minimum, so the customer pays for exactly 2 hours, 5 minutes and 9 seconds. SUSE Linux Enterprise Server instances are billed by the full hour, so 4 hours, 23 minutes and 7 seconds rounds up to 5 hours.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1232,7 +1232,7 @@
     {
         "id": "207",
         "answer": "C, D",
-        "explanation": "The primary IAM identities are 'IAM Users' (individuals) and 'IAM Roles' (identities assumable by users or services). Groups are collections of users, not identities themselves in the same way (you don't 'authenticate' as a group). Policies are permission documents.",
+        "explanation": "IAM identities are users, groups and roles, so IAM users and IAM roles are both correct. Policies are documents that define permissions, Resource Groups organize resources, and AWS Organizations manages accounts.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1244,7 +1244,7 @@
     {
         "id": "209",
         "answer": "B",
-        "explanation": "AWS provides 'Security Bulletins' (and the Personal Health Dashboard/Health Dashboard) to notify customers about significant security and privacy events.",
+        "explanation": "AWS provides 'Security Bulletins' (and the AWS Health Dashboard) to notify customers about significant security and privacy events.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1286,7 +1286,7 @@
     {
         "id": "216",
         "answer": "C",
-        "explanation": "Amazon ElastiCache allows you to retrieve information from fast, managed, in-memory caches (Redis or Memcached), significantly improving read performance for database-driven applications.",
+        "explanation": "Amazon ElastiCache allows you to retrieve information from fast, managed, in-memory caches (Valkey, Redis OSS or Memcached), significantly improving read performance for database-driven applications.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1310,7 +1310,7 @@
     {
         "id": "220",
         "answer": "B",
-        "explanation": "A 'U2F Security Key' (Universal 2nd Factor) is a physical hardware device that can be used as an MFA device for AWS.",
+        "explanation": "IAM supports passkeys and FIDO security keys, virtual authenticator applications and hardware TOTP tokens as MFA devices. CloudHSM stores encryption keys, access keys sign API requests, and key pairs are used to connect to EC2 instances.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1346,19 +1346,19 @@
     {
         "id": "226",
         "answer": "A",
-        "explanation": "AWS CloudTrail logs all API calls (access) to AWS resources. This provides the audit trail required by the auditor.",
+        "explanation": "AWS CloudTrail records API activity in the account, including who made each call, when and from where. Management events are logged by default, while data events, such as access to S3 objects, must be enabled. This provides the audit trail required by the auditor.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "227",
         "answer": "A",
-        "explanation": "Amazon Cloud Directory (deprecated/legacy service name often, or specific directory service) allows the organization of hierarchies of data across multiple dimensions (e.g., org chart vs. location).",
+        "explanation": "Amazon Cloud Directory organizes objects into multiple hierarchies, for example by reporting structure, location and project. Analyzing video streams, signing in with Active Directory credentials and registering domain names are done with other AWS services. Cloud Directory is closed to new customers and reaches end of support on July 24, 2027.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "228",
         "answer": "D",
-        "explanation": "For a 'Production System Down' case, the expected response time is 'One hour' (for Business Support) or '15 minutes' (for Enterprise Support). The question usually implies Business Support unless specified, or asks for the *Business* SLA. 1 hour is the standard 'Production system down' SLA for Business Support.",
+        "explanation": "The target response time for a production system down case is one hour with Business Support+, Enterprise Support and Unified Operations. Enterprise Support has a 15-minute target only for the higher severity of business-critical system down.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1376,13 +1376,13 @@
     {
         "id": "231",
         "answer": "D",
-        "explanation": "A response time of less than 15 minutes for business-critical system down (often called 'Business Critical System Down' severity) is a feature of the 'AWS Enterprise Support' plan.",
+        "explanation": "Enterprise Support has a 15-minute target response time for a business-critical system down case. Business Support+ targets 30 minutes for the same severity, and Basic Support does not include technical support cases.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "232",
         "answer": "B, C",
-        "explanation": "AWS Lambda (FaaS) and Amazon DynamoDB (NoSQL) are serverless services (no instances to manage). EMR, EC2, RDS (generally) involve managing instances.",
+        "explanation": "AWS Lambda and Amazon DynamoDB are serverless, so there are no servers or instances to provision or manage. Amazon EC2 provides virtual servers, and Amazon EMR and Amazon RDS run on instances by default.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1394,7 +1394,7 @@
     {
         "id": "234",
         "answer": "B",
-        "explanation": "AWS OpsWorks involves Chef (and Puppet). It's a configuration management service that provides managed instances of Chef and Puppet.",
+        "explanation": "AWS Systems Manager State Manager can run Chef recipes on managed EC2 instances to keep them in a defined state. AWS Config records and evaluates configurations, Auto Scaling changes the number of instances, and CloudFormation provisions infrastructure from templates.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1405,8 +1405,8 @@
     },
     {
         "id": "236",
-        "answer": "B",
-        "explanation": "Amazon CloudWatch can be used to monitor the metrics of requests to CloudFront (like request counts, error rates).",
+        "answer": "A",
+        "explanation": "AWS WAF is a web application firewall that monitors the HTTP and HTTPS requests forwarded to protected resources such as CloudFront distributions, and can allow, block or count them. CloudWatch shows aggregate CloudFront metrics, such as request counts and error rates, rather than the individual requests.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1418,7 +1418,7 @@
     {
         "id": "238",
         "answer": "C",
-        "explanation": "Best practice: Created an IAM user (since it is a person/employee). Grant only the necessary permissions (DynamoDB access, not Admin access). So 'Create an IAM user and attach a policy with Amazon DynamoDB access permissions'.",
+        "explanation": "An IAM user provides long-term credentials for one person, and least privilege means attaching only DynamoDB permissions rather than administrator access. IAM roles provide temporary credentials, which AWS recommends for people whenever federation is available.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1484,7 +1484,7 @@
     {
         "id": "249",
         "answer": "B, E",
-        "explanation": "AWS Lambda natively supports languages like Node.js, Python, Java, Go, Ruby, .NET. (Option B). It does NOT support 'any' language via API in the sense of the language being the API, but you can use Custom Runtimes for others. But B is the standard correct answer for native support description.",
+        "explanation": "Lambda provides managed runtimes for languages such as Node.js, Python and Java, and any other language can be supported by building a custom runtime that uses the Lambda runtime API. Lambda is a compute service, not a programming language, and no third-party code converter is needed.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1502,13 +1502,13 @@
     {
         "id": "252",
         "answer": "A, C",
-        "explanation": "Business Support includes '24x7 access to customer service' (Support Center) and 'Access to Cloud Support Engineers via email, chat, and phone 24x7' (Wait, B says email only business hours - that's Developer. D says TAM - that's Enterprise. Correct Business features: 24x7 Customer Service (A), Full Trusted Advisor (not E, partial is Basic/Dev). Wait, let's re-read. Business Support: 24/7 phone/chat/email access to Cloud Support Engineers. IEM is available for additional fee (C). So C is true. A is true (Customer Service is 24x7 for everyone, but here it implies the Support Engineers too? No, usually distinct. But Business definitely has IEM for fee). Let's check options. A: 24x7 customer service (billing/account) is Basic. But usually 'Customer Service' usually implies the non-technical. Technical support is 24x7 in Business. Option C: IEM for fee - YES. Option E: Partial TA - No, Business gets Full TA. B: Developer. D: Enterprise. So A and C? Or is there a trick? Actually Business Support accounts get 24x7 generic customer service (like everyone) but also 24x7 *Technical* support. A is technically true for everyone. C is a specific add-on for Business. Maybe the Q implies 'What distinguishes it?' A + C seem the only valid ones remaining. Let's assume A refers to the tech support availability context.",
+        "explanation": "Every plan includes 24x7 customer service for account and billing questions, and Business Support+ customers can add AWS Countdown Premium for an additional fee. Business Support+ also provides 24x7 phone, web and chat access to engineers and the full set of Trusted Advisor checks, but a TAM requires Enterprise Support or higher.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "253",
         "answer": "C",
-        "explanation": "Amazon Cognito (Identity Pools) allows users to sign in through social identity providers such as Google, Facebook, Amazon, and Apple (Social Federation).",
+        "explanation": "Amazon Cognito user pools let application users sign in through social identity providers such as Google, Facebook, Amazon and Apple. AWS IAM controls access to AWS resources, GuardDuty detects threats, and Amazon Personalize provides recommendations.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1562,7 +1562,7 @@
     {
         "id": "262",
         "answer": "B",
-        "explanation": "AWS Server Migration Service (SMS) - (now MGN, Application Migration Service) - automates the migration of on-premises VMware vSphere or Microsoft Hyper-V/SCVMM virtual machines to AWS. DMS is for databases. Discovery Service is for planning. SMS is for the actual migration of workloads (VMs).",
+        "explanation": "AWS Application Migration Service, now called AWS Transform MGN, replicates physical, virtual and cloud servers to AWS and replaced AWS Server Migration Service. AWS DMS migrates databases, and Application Discovery Service only gathers planning data.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1580,7 +1580,7 @@
     {
         "id": "265",
         "answer": "A",
-        "explanation": "CloudEndure Disaster Recovery (now AWS Elastic Disaster Recovery - DRS) minimizes downtime and data loss by providing fast, reliable recovery of physical, virtual, and cloud-based servers into AWS.",
+        "explanation": "AWS Elastic Disaster Recovery, the successor to CloudEndure Disaster Recovery, continuously replicates servers to a staging area in another Region and can launch recovery instances within minutes. AWS Backup restores from backups instead, Application Migration Service is for migrations, and AWS Glue is for data integration.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1604,7 +1604,7 @@
     {
         "id": "269",
         "answer": "D",
-        "explanation": "AWS Cost Explorer provides 'Highly accurate cost forecasts for up to 12 months ahead' based on your historical usage.",
+        "explanation": "AWS Cost Explorer shows up to 13 months of past costs and forecasts spending for the next 18 months based on past usage. Estimates based on expected usage come from AWS Pricing Calculator, and consolidated billing is a feature of AWS Organizations.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1676,19 +1676,19 @@
     {
         "id": "281",
         "answer": "D",
-        "explanation": "The 'AWS TCO Calculator' (or Migration Evaluator/Pricing Calculator in newer contexts) is used to compare the cost of running applications in an on-premises environment versus AWS.",
+        "explanation": "Migration Evaluator compares an on-premises environment with projected AWS costs, using collected or uploaded inventory data. AWS Pricing Calculator estimates AWS costs only, and Cost Explorer and AWS Budgets need existing AWS usage.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "282",
         "answer": "A, D",
-        "explanation": "AWS Config provides configuration history and compliance auditing. AWS Trusted Advisor offers real-time guidance. However, for 'real-time auditing for compliance', AWS Config is the primary tool. Trusted Advisor also provides security checks. The key often pairs them for 'auditing and vulnerabilities'.",
+        "explanation": "AWS Config records configuration changes and evaluates resources against compliance rules. AWS Trusted Advisor checks the account against AWS best practices and flags security gaps such as open security groups. The other options are a data warehouse, a message broker and a user sign-in service.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "283",
         "answer": "A",
-        "explanation": "AWS OpsWorks uses Chef and Puppet to automate how servers are configured, deployed, and managed.",
+        "explanation": "AWS OpsWorks used Chef and Puppet to automate how servers were configured, deployed and managed. It reached end of support in May 2024 and is no longer available. CloudFormation provisions infrastructure from templates, and CloudTrail records account activity.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1718,7 +1718,7 @@
     {
         "id": "288",
         "answer": "C",
-        "explanation": "The Chat feature for technical support is available in the 'Business' and 'Enterprise' support plans. Basic and Developer do not have chat access to Cloud Support Engineers.",
+        "explanation": "Chat with Cloud Support Engineers is available with Business Support+, Enterprise Support and Unified Operations, so Business Support+ is the minimum upgrade. Basic Support covers only account and billing questions, not technical guidance.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1760,7 +1760,7 @@
     {
         "id": "295",
         "answer": "B",
-        "explanation": "Amazon S3 Standard-Infrequent Access (S3 Standard-IA) is cost-effective for data accessed less frequently but requires rapid access (millisecond latency) when needed. Glacier takes hours.",
+        "explanation": "Amazon S3 Standard-Infrequent Access (S3 Standard-IA) is cost-effective for data accessed less frequently but requires rapid access (millisecond latency) when needed. S3 Glacier Flexible Retrieval and Deep Archive take minutes to hours, and an instance store is temporary.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1784,19 +1784,19 @@
     {
         "id": "299",
         "answer": "D",
-        "explanation": "For 200TB, 'AWS Snowball' is a cost-effective physical data transport solution. (Snowmobile is for PB scale, 200TB fits in a few Snowballs).",
+        "explanation": "AWS Snowball moves data on physical devices, so 200 TB can be transferred without the time and network cost of sending it online. Snowmobile was meant for far larger, multi-petabyte transfers and has been discontinued, and AWS DMS migrates databases.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "300",
         "answer": "D",
-        "explanation": "Amazon ElastiCache for Redis provides sub-millisecond latency for real-time applications by storing data in memory.",
+        "explanation": "Amazon ElastiCache keeps data in memory, which gives real-time applications very low latency. Amazon Redshift is a data warehouse, Amazon Athena queries data in Amazon S3, and AWS Cloud9 is a development environment, so none of them is designed for sub-millisecond responses.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "301",
         "answer": "C, D",
-        "explanation": "To secure data in S3: 'Enable S3 Encryption' (At Rest) and 'Encrypt the data prior to uploading it' (Client-side encryption).",
+        "explanation": "Amazon S3 encrypts new objects at rest by default, and customers can choose AWS KMS keys for more control. Encrypting data before uploading it protects the data before it leaves your environment. Deleting the encryption keys would make the data unreadable.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -1898,7 +1898,7 @@
     {
         "id": "318",
         "answer": "D",
-        "explanation": "'Teradata' is NOT a supported engine on Amazon RDS. Supported engines include MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, and Aurora.",
+        "explanation": "'Teradata' is NOT a supported engine on Amazon RDS. Supported engines include MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, IBM Db2, and Aurora.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2000,19 +2000,19 @@
     {
         "id": "335",
         "answer": "B",
-        "explanation": "'Basic & Developer Support' plans provide access to only the 7 core Trusted Advisor checks. Business and Enterprise get the full set.",
+        "explanation": "Basic Support includes all checks in the Service Limits category and selected Security and Fault Tolerance checks. Business Support+, Enterprise Support and Unified Operations include the full set of Trusted Advisor checks.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "336",
-        "answer": "D",
-        "explanation": "It is NOT a benefit that it can be 'called directly from any mobile app'. While possible via SDK, it's not a core *benefit* or architectural feature in the same way as 'no servers' or 'scaling'. The question is slightly ambiguous but usually points to the fact that you often put API Gateway in front, or simply that the other options are DEFINITELY benefits.",
+        "answer": "B",
+        "explanation": "Resizable compute capacity in the cloud describes Amazon EC2, where you choose and resize virtual servers. With Lambda you do not provision or manage servers, you are not charged when your code is not running, and your code can be called directly from any web or mobile app.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "337",
         "answer": "C",
-        "explanation": "AWS helps with compliance by having 'many common assurance certifications' (ISO, PCI, HIPAA, etc.) that customers inherit.",
+        "explanation": "AWS holds many certifications and attestations, such as ISO, SOC and PCI DSS, for its infrastructure, and customers can build on those controls. Customers remain responsible for complying with the laws and regulations that apply to them. The regular assessments cover AWS services against recognized standards, not every local law.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2024,7 +2024,7 @@
     {
         "id": "339",
         "answer": "A",
-        "explanation": "Amazon Elastic Transcoder is a media transcoding in the cloud. It converts media files into versions that will play on smartphones, tablets, and PCs.",
+        "explanation": "AWS Elemental MediaConvert is a file-based video processing service that converts media into formats that play on different devices. It is the current alternative to Amazon Elastic Transcoder, which has been shut down. Amazon S3 only stores files, and Amazon Rekognition analyzes images and video.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2072,7 +2072,7 @@
     {
         "id": "347",
         "answer": "C",
-        "explanation": "status.aws.amazon.com is the 'AWS Service Health Dashboard'.",
+        "explanation": "This URL opens the Service health view of the AWS Health Dashboard, formerly the AWS Service Health Dashboard. It shows reported events for AWS services across Regions and does not require signing in.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2090,7 +2090,7 @@
     {
         "id": "350",
         "answer": "C",
-        "explanation": "Use 'Cost allocation tags' to categorize and track AWS spending by project or department.",
+        "explanation": "Cost allocation tags label resources by project or department, so AWS cost reports can break down spending by those labels. AWS Pricing Calculator only estimates planned costs, Amazon Aurora is a database, and the AWS Price List API provides service prices rather than department bills.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2120,7 +2120,7 @@
     {
         "id": "355",
         "answer": "A, D",
-        "explanation": "The AWS Business Support plan provides access to the 'Full set of Trusted Advisor checks'. (Note: Concierge is Enterprise. < 15 min is Enterprise. API is Business/Enterprise. TAM is Enterprise. So A and D are correct for Business. Some sources say API is Enterprise only, but AWS docs say Business has access to Support API. Let's assume A and D).",
+        "explanation": "Business Support+ includes the full set of Trusted Advisor checks and the AWS Support API. A designated Technical Account Manager, a billing concierge and a 15-minute response for business-critical outages start with Enterprise Support.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2210,7 +2210,7 @@
     {
         "id": "370",
         "answer": "C",
-        "explanation": "Amazon S3 Glacier is designed for archiving; it 'does not provide immediate retrieval of data' (retrieval takes minutes to hours).",
+        "explanation": "S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive are designed for archives, and objects must be restored before they can be read, which takes minutes to hours. When archived data needs immediate access, S3 Glacier Instant Retrieval provides it.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2228,7 +2228,7 @@
     {
         "id": "373",
         "answer": "C, E",
-        "explanation": "24/7 access to Cloud Support Engineers via phone and email is available in 'Business' and 'Enterprise' support plans.",
+        "explanation": "Business Support+ and Enterprise Support both include 24/7 access to Cloud Support Engineers, as does the higher Unified Operations plan. Developer Support only offered email access during business hours, and Premium and Standard are not AWS Support plans.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2257,8 +2257,8 @@
     },
     {
         "id": "378",
-        "answer": "D, E",
-        "explanation": "AWS Marketplace 'Provides flexible pricing options' (hourly, monthly, BYOL) and 'Provides software solutions that run on AWS' (AMIs, SaaS).",
+        "answer": "A, D",
+        "explanation": "AWS Marketplace continuously scans listed products to check that they still meet its security policies, and sellers can offer flexible pricing such as hourly, monthly, annual and bring your own license. It does not discount EC2 On-Demand Instances or include AWS Support plans.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2270,7 +2270,7 @@
     {
         "id": "380",
         "answer": "D",
-        "explanation": "For a short-term requirement (weekend campaign) with no interruptions, 'On-Demand Instances' are the most appropriate. Reserved are for >1 year. Spot can be interrupted. Savings Plans are >1 year commitment.",
+        "explanation": "For a short-term requirement (weekend campaign) with no interruptions, 'On-Demand Instances' are the most appropriate. Reserved Instances and Savings Plans require a one-year or three-year commitment, and Spot Instances can be interrupted.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2312,7 +2312,7 @@
     {
         "id": "387",
         "answer": "D",
-        "explanation": "An Availability Zone is 'a distinct location within a region that is insulated from failures in other Availability Zones'.",
+        "explanation": "An Availability Zone is one or more data centers in a distinct location within a Region, isolated so that a failure in one zone does not affect the others. A logically isolated network is a VPC, and a zone never spans countries.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2348,7 +2348,7 @@
     {
         "id": "393",
         "answer": "D",
-        "explanation": "Historically, you had to request approval. Modern rules allow testing without approval for 8 services. However, if the exam expects a 'process' answer, it's usually 'Request and wait for approval' (Legacy) or 'Conduct testing' (Modern). Given the options, usually D (Request) is the legacy 'correct' answer, or C (Notify). But current policy is NO notification needed for core services. *If* D is the key, it's outdated. *If* the key is C, it's also outdated but less restrictive. (Wait, looking at 393 key is D?? I need to check. Usually these old questions want D, but it's wrong now. I will explain this nuance).",
+        "explanation": "AWS allows customers to run penetration tests against their own resources on permitted services without prior approval or notification. Testing that includes command and control (C2) needs prior approval, and denial of service attacks are prohibited.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2390,13 +2390,13 @@
     {
         "id": "401",
         "answer": "D",
-        "explanation": "AWS 'Quick Start' reference deployments help you deploy popular solutions rapidly.",
+        "explanation": "The AWS Solutions Library offers vetted solutions and guidance for common use cases, and is where AWS now points users of the former AWS Quick Starts. The Well-Architected Framework gives design principles, CloudFront delivers content, and CodeCommit hosts source code.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "402",
         "answer": "A",
-        "explanation": "RDS 'simplifies relational database administration tasks' (patching, backups).",
+        "explanation": "Amazon RDS simplifies administration tasks such as provisioning, patching and backups. Customers still choose a database engine, RDS does not automatically scale the database compute for every load, and AWS does not advertise the reliability figure shown.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2420,7 +2420,7 @@
     {
         "id": "406",
         "answer": "A, D",
-        "explanation": "Connect VPC to on-prem: 'AWS VPN' (IPsec) and 'AWS Direct Connect' (Dedicated).",
+        "explanation": "AWS VPN creates encrypted tunnels over the internet between an on-premises data center and a VPC, and AWS Direct Connect provides a dedicated private connection. Amazon Redshift is a data warehouse, and API Gateway publishes and manages APIs.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2492,7 +2492,7 @@
     {
         "id": "420",
         "answer": "A, D",
-        "explanation": "Trusted Advisor categories: 'Fault Tolerance', 'Performance', 'Security', 'Cost Optimization', 'Service Limits'. So A and D.",
+        "explanation": "AWS Trusted Advisor groups its checks into cost optimization, performance, security, fault tolerance, service limits and operational excellence. Instance usage, infrastructure and storage capacity are not Trusted Advisor categories.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2504,7 +2504,7 @@
     {
         "id": "422",
         "answer": "B, D",
-        "explanation": "Customer responsibility: 'Configuring Network Access Control Lists (ACL)' is definitely customer. 'Encrypting data on the client-side' is customer. 'Patching OS for RDS' is AWS. 'Patches for EC2 OS' is customer. Answer key analysis indicated A is 'Patching OS for RDS' which is wrong. If key says A, I will correct it in my head or assume it meant EC2. But let's verify key. *Assuming* B and D are solid customer responsibilities.",
+        "explanation": "Encrypting data on the client side and configuring network ACLs are controlled by the customer. Amazon RDS is a managed service, so AWS patches its operating system, and AWS also trains data center staff and maintains the environmental controls.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2576,7 +2576,7 @@
     {
         "id": "435",
         "answer": "A, C",
-        "explanation": "Financial benefits include 'Reduced Total Cost of Ownership (TCO)' (due to economies of scale/efficiencies) and 'Reduced operational expenditure (opex)' (pay-as-you-go). Note: TCO reduction is often cited, and shifting CapEx to OpEx is the model. But 435 asks for *benefits*. C is 'Reduced opex' - usually it's 'Trade CapEx for OpEx'. Some versions say 'Lower variable costs'. Let's stick to A and C if they are the standard pairs.",
+        "explanation": "Moving to AWS lowers total cost of ownership because there is no data center hardware to buy and maintain, and lowers operating costs because you pay only for what you use and benefit from AWS economies of scale. AWS reduces capital expenditure rather than increasing it.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2738,7 +2738,7 @@
     {
         "id": "466",
         "answer": "A, C",
-        "explanation": "Business Support: '24/7 assistance... chat/phone' (A) and 'Unlimited number of cases and contacts' (C).",
+        "explanation": "Business Support+ includes 24/7 phone, web and chat access to Cloud Support Engineers and an unlimited number of support cases. A designated Technical Account Manager and a 15-minute critical response time start with Enterprise Support.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2774,13 +2774,13 @@
     {
         "id": "474",
         "answer": "A",
-        "explanation": "'Enterprise' Support includes Infrastructure Event Management (IEM) without additional costs.",
+        "explanation": "Enterprise Support includes access to AWS Countdown, which provides specialized TAM-led support for critical events such as launches and migrations. Basic Support has no event support, and Business Support+ customers can only add AWS Countdown Premium for an additional fee.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "475",
         "answer": "B",
-        "explanation": "Access keys are used to 'Make programmatic calls to AWS from AWS APIs' (CLI/SDK).",
+        "explanation": "An access key consists of an access key ID and a secret access key that sign requests sent through the AWS CLI, SDKs or APIs. Signing in to the console uses a password or federated sign-in, logging in to EC2 instances typically uses a key pair, and encryption uses separate encryption keys.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2810,7 +2810,7 @@
     {
         "id": "480",
         "answer": "C",
-        "explanation": "Migrating savings guidance: 'AWS Total Cost of Ownership (TCO) Calculator'.",
+        "explanation": "Migration Evaluator analyzes current on-premises usage and builds a business case with projected AWS costs. AWS Budgets and Cost Explorer only cover existing AWS spending, and the AWS Well-Architected Tool reviews architectures.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2864,7 +2864,7 @@
     {
         "id": "490",
         "answer": "B",
-        "explanation": "Developers access CLI: 'Access keys'.",
+        "explanation": "An access key ID and secret access key sign the requests that developers make through the AWS CLI. SSH keys are used to connect to servers. AWS now recommends temporary credentials, such as those from IAM Identity Center, where possible.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2876,7 +2876,7 @@
     {
         "id": "492",
         "answer": "B",
-        "explanation": "Dedicated Technical Account Manager (TAM): 'Enterprise'.",
+        "explanation": "Enterprise Support includes a designated Technical Account Manager who gives proactive guidance, and so does the higher Unified Operations plan. Business Support+ provides Cloud Support Engineers but no TAM, and Basic Support has no technical support.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2888,7 +2888,7 @@
     {
         "id": "497",
         "answer": "C",
-        "explanation": "No expertise: 'AWS Partner Network Consulting Partners'.",
+        "explanation": "AWS Services Partners are professional services firms that design, build and manage workloads for customers without in-house expertise. Software Partners provide products, AWS Marketplace sells third-party software, and Service Catalog manages approved products within an organization.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -2954,13 +2954,13 @@
     {
         "id": "510",
         "answer": "B",
-        "explanation": "One-hour response time: 'Business' (B). (for critical system down).",
+        "explanation": "Business Support+ targets a response within one hour when a production system is down. Basic Support has no technical support cases, Developer Support had slower targets, and Enterprise Support also meets the target but is a higher plan.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "513",
         "answer": "C",
-        "explanation": "For < 1 hour response time on production system down, 'Business' is the correct plan. (Note: Duplicate question ID or similar to 512, logic holds).",
+        "explanation": "Business Support+ is the lowest-cost plan with 24/7 phone, web, chat and email access, and it targets a response in under 1 hour when a production system is down. Basic Support has no technical support cases, and Enterprise Support also qualifies but costs more.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3014,7 +3014,7 @@
     {
         "id": "524",
         "answer": "C",
-        "explanation": "Serverless platform includes 'AWS Step Functions', 'Amazon DynamoDB', and 'Amazon SNS'. (EC2/EMR/Cognito combinations in other options had non-serverless elements like EC2).",
+        "explanation": "AWS Step Functions, Amazon DynamoDB and Amazon SNS are all serverless, with no servers to provision or manage. Two of the other options include Amazon EC2, and the third includes Amazon EMR, which traditionally runs on clusters that you manage.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3050,7 +3050,7 @@
     {
         "id": "531",
         "answer": "C",
-        "explanation": "Enterprise Support includes a 'Concierge team' for billing and account inquiries.",
+        "explanation": "Enterprise Support includes a billing concierge that handles billing and account questions. Every plan can open account and billing cases and has at least some Trusted Advisor checks, and Amazon Connect is a separate contact center service.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3068,13 +3068,13 @@
     {
         "id": "534",
         "answer": "B",
-        "explanation": "Long-term, low-cost backup storage: 'Amazon Glacier'.",
+        "explanation": "The Amazon S3 Glacier storage classes are designed for rarely accessed, long-term data at a low cost. Amazon RDS is a database service, Snowball devices transfer data, and Amazon EBS provides block storage volumes for EC2 instances.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "535",
         "answer": "B",
-        "explanation": "Minimum plan for phone support: 'Business'. (Developer allows email).",
+        "explanation": "Business Support+ is the lowest plan with 24/7 phone, web and chat access to Cloud Support Engineers. Basic Support covers only account and billing questions, and Developer Support offered technical support by email only.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3092,7 +3092,7 @@
     {
         "id": "540",
         "answer": "C",
-        "explanation": "Customized view of health: 'AWS Personal Health Dashboard'.",
+        "explanation": "The account health view shows events that affect the services and resources in your own account. The Service health view shows public events for all AWS services, X-Ray traces application requests, and CloudWatch collects metrics and logs.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3104,7 +3104,7 @@
     {
         "id": "542",
         "answer": "D",
-        "explanation": "Basic Support technical assistance: Limited to 'AWS Discussion Forums' (or docs). No direct support access.",
+        "explanation": "Basic Support does not include technical support cases, so technical help comes from the AWS re:Post community, documentation and best practice guides. Support engineers and Technical Account Managers come with paid plans, and Trusted Advisor gives automated checks rather than assistance.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3134,7 +3134,7 @@
     {
         "id": "547",
         "answer": "A",
-        "explanation": "Alerts on events impacting resources: 'AWS Personal Health Dashboard'.",
+        "explanation": "The account health view, formerly the Personal Health Dashboard, shows events that affect your own account and resources and can send alerts through Amazon EventBridge. The Service health view covers public events for all AWS services, and Trusted Advisor gives best-practice recommendations.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3266,7 +3266,7 @@
     {
         "id": "570",
         "answer": "B, C",
-        "explanation": "Security-related services: 'AWS Trusted Advisor security checks' (B) and 'Data encryption' (C) (Features/Concepts).",
+        "explanation": "AWS offers security checks in Trusted Advisor and data encryption, for example with AWS KMS. Physical MFA tokens are made by third parties, customers remain responsible for the compliance of their own applications, and Amazon S3 does not detect copyrighted content.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3308,7 +3308,7 @@
     {
         "id": "580",
         "answer": "C",
-        "explanation": "Forecast future costs (new app): 'AWS Simple Monthly Calculator' (or Pricing Calculator).",
+        "explanation": "AWS Pricing Calculator estimates the cost of AWS services before they are used, so it suits a new application. The Cost and Usage Report covers usage that has already happened, billing alarms alert on current charges, and Aurora Backtrack rewinds a database.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3344,7 +3344,7 @@
     {
         "id": "588",
         "answer": "B, C",
-        "explanation": "Deploy to on-prem: 'AWS OpsWorks' (Chef/Puppet) and 'AWS CodeDeploy' (Automated deployment).",
+        "explanation": "AWS CodeDeploy deploys application revisions to registered on-premises servers, and AWS Systems Manager can run commands and scripts on on-premises servers that are registered as managed nodes. Elastic Beanstalk deploys to AWS resources, AWS Batch runs batch jobs, and AWS X-Ray traces requests.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3373,8 +3373,8 @@
     },
     {
         "id": "608",
-        "answer": "B, C, D",
-        "explanation": "Estimate costs: 'AWS Simple Monthly Calculator' (Legacy), 'AWS TCO Calculator' (Legacy), 'Cost allocation tags' (Tracking, but sometimes listed in legacy questions).",
+        "answer": "C, D",
+        "explanation": "AWS Pricing Calculator estimates the cost of planned AWS usage, and Migration Evaluator builds a cost projection for moving on-premises workloads to AWS. Billing reports and cost allocation tags show and organize costs that have already been incurred.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3386,7 +3386,7 @@
     {
         "id": "630",
         "answer": "A",
-        "explanation": "Low-cost durable storage for immediate retrieval: 'Amazon S3'. (Glacier is not immediate).",
+        "explanation": "Amazon S3 offers low-cost, highly durable storage with immediate access. S3 Glacier Deep Archive is cheaper but takes hours to retrieve data, Amazon EBS costs more, and an EC2 instance store is not durable.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3434,7 +3434,7 @@
     {
         "id": "730",
         "answer": "B",
-        "explanation": "Enable SSO: 'AWS Directory Service' (or IAM Identity Center which uses it).",
+        "explanation": "AWS IAM Identity Center gives workforce users single sign-on to AWS accounts and applications, using its own directory, Active Directory or an external identity provider. Amazon Connect is a contact center service, and Amazon Rekognition analyzes images and video.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3445,8 +3445,8 @@
     },
     {
         "id": "732",
-        "answer": "A, B",
-        "explanation": "Compliance program benefits: 'Verifies that hosted workloads are automatically compliant...' (A) and 'AWS is responsible for maintenance of common compliance framework documentation' (B).",
+        "answer": "B, C",
+        "explanation": "AWS maintains its own certifications, audit reports and mappings to common compliance frameworks, and independent auditors verify the physical security and data protection controls that AWS operates. Running on AWS does not make a workload compliant automatically, because customers remain responsible for what they build. AWS chooses which programs it joins and does not promise to adopt every framework a customer's workload needs.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3457,8 +3457,8 @@
     },
     {
         "id": "734",
-        "answer": "D",
-        "explanation": "Inherit from AWS: 'Security management of data center' (Physical).",
+        "answer": "A",
+        "explanation": "Physical and environmental controls, such as data center security, are inherited in full from AWS. Patch management and configuration management are shared controls, and user and access management is the customer's responsibility.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3476,7 +3476,7 @@
     {
         "id": "737",
         "answer": "A, B",
-        "explanation": "Elasticity scenarios: 'Scaling number of EC2 instances...' (Horizontal) and 'Resizing Amazon RDS...' (Vertical/Scalability, but often grouped in questions).",
+        "explanation": "Elasticity means matching resources to demand. Adding or removing EC2 instances does this horizontally, and resizing an RDS instance does it vertically. Directing traffic to less-utilized instances is load balancing, and governing environments with code is infrastructure as code.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3506,7 +3506,7 @@
     {
         "id": "743",
         "answer": "B",
-        "explanation": "Cost benefit analysis of migration: 'AWS Total Cost of Ownership (TCO) Calculator'.",
+        "explanation": "Migration Evaluator analyzes an on-premises environment and builds a business case with projected AWS costs. Cost Explorer covers existing AWS spending, the Simple Monthly Calculator only estimated AWS service costs before it was retired, and Trusted Advisor gives best-practice recommendations.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3535,8 +3535,8 @@
     },
     {
         "id": "748",
-        "answer": "B",
-        "explanation": "Asset management easier: 'Users can gather asset metadata reliably with a few API calls'.",
+        "answer": "D",
+        "explanation": "AWS resources can be listed and described through API calls, so an inventory can be gathered without a physical audit. AWS does not run discovery scans on your behalf, and Amazon EC2 does not automatically generate asset reports in an S3 bucket.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3578,7 +3578,7 @@
     {
         "id": "755",
         "answer": "C, E",
-        "explanation": "Customer security responsibility: 'Encryption management' and 'Firewall management'.",
+        "explanation": "Customers configure their own firewalls, such as security groups, and decide how their data is encrypted. AWS manages the virtualization layer, the hardware and the facilities.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3632,7 +3632,7 @@
     {
         "id": "767",
         "answer": "A",
-        "explanation": "Use of TAM: 'Enterprise' (Designated TAM).",
+        "explanation": "Enterprise Support is the lowest plan with a designated Technical Account Manager. Business Support+ provides 24/7 access to Cloud Support Engineers but no TAM, and Basic Support has no technical support cases.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3662,13 +3662,13 @@
     {
         "id": "774",
         "answer": "A",
-        "explanation": "Uninterruptible, 24h once a year: 'On-Demand Instances' (No commitment, guaranteed capacity).",
+        "explanation": "On-Demand Instances need no commitment, and AWS does not reclaim them the way it can reclaim Spot Instances. A Reserved Instance would be paid for all year but used for only one day, and Dedicated Instances cost more without adding a benefit here.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "775",
         "answer": "D",
-        "explanation": "MySQL compatible auto-grow: 'Amazon Aurora'.",
+        "explanation": "Amazon Aurora is MySQL-compatible, and its cluster volumes grow automatically as data increases. Amazon RDS for MySQL can also grow its storage, but only when storage autoscaling is enabled for the DB instance.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3680,19 +3680,19 @@
     {
         "id": "778",
         "answer": "B",
-        "explanation": "Compare cost on-prem vs AWS: 'AWS Total Cost of Ownership (TCO) Calculator'.",
+        "explanation": "Migration Evaluator analyzes on-premises usage and builds a business case that compares it with projected AWS costs. The Simple Monthly Calculator only estimated AWS costs and has been retired, while Cost Explorer and the billing console show costs for existing AWS usage.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "779",
         "answer": "D",
-        "explanation": "Exabyte-scale migration: 'AWS Snowmobile'.",
+        "explanation": "AWS Snowmobile was a truck-mounted data center for exabyte-scale transfers, while Snowball devices handled terabytes to petabytes. Snowmobile has been discontinued. AWS Batch runs batch jobs, and AWS Migration Hub tracks migrations.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "781",
         "answer": "C, E",
-        "explanation": "ELB types: 'Classic Load Balancers' and 'Application Load Balancers'.",
+        "explanation": "Elastic Load Balancing offers Application, Network and Gateway Load Balancers, and Classic Load Balancers remain as the previous generation. F5 and Citrix products are third-party load balancers, and cross-zone load balancing is a feature rather than a load balancer type.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3722,7 +3722,7 @@
     {
         "id": "786",
         "answer": "B",
-        "explanation": "Enterprise benefit: 'Access to a Technical Account Manager'.",
+        "explanation": "Enterprise Support includes a designated Technical Account Manager who gives proactive guidance, and so does the higher Unified Operations plan. Business Support+ already includes access to Cloud Support Engineers but has no Technical Account Manager.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3740,7 +3740,7 @@
     {
         "id": "790",
         "answer": "D",
-        "explanation": "Full Trusted Advisor checks: 'Enterprise and Business Support'.",
+        "explanation": "Business Support+ and Enterprise Support, along with Unified Operations, include all Trusted Advisor checks. Basic Support includes only the Service Limits checks and selected Security and Fault Tolerance checks.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3769,8 +3769,8 @@
     },
     {
         "id": "796",
-        "answer": "C",
-        "explanation": "Estimate costs running new project: 'AWS Simple Monthly Calculator' (or Pricing Calculator).",
+        "answer": "B",
+        "explanation": "AWS Pricing Calculator estimates the cost of planned AWS usage before anything is deployed. Cost Explorer analyzes the costs of existing usage, and AWS Budgets tracks spending against a threshold.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3848,7 +3848,7 @@
     {
         "id": "811",
         "answer": "A, E",
-        "explanation": "RI Advantages: 'They provide a discount over on-demand pricing' and 'Customers can reserve capacity in an Availability Zone' (Zonal RIs).",
+        "explanation": "Reserved Instances cost less than On-Demand Instances in return for a one-year or three-year commitment, and zonal Reserved Instances also reserve capacity in an Availability Zone. They do not add instance types or networking features, and only Convertible Reserved Instances can be exchanged for other types.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3889,14 +3889,14 @@
     },
     {
         "id": "820",
-        "answer": "A",
-        "explanation": "Hybrid connectivity: 'AWS Direct Connect' (Implied 'connected' private/dedicated).",
+        "answer": "B",
+        "explanation": "AWS Direct Connect provides a dedicated network connection between an on-premises environment and AWS. A VPC is only the network inside AWS and needs Direct Connect or a VPN to reach on-premises systems.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "821",
         "answer": "D",
-        "explanation": "Compare costs: 'AWS Total Cost of Ownership (TCO) Calculator'.",
+        "explanation": "Migration Evaluator analyzes the current on-premises environment and projects its cost on AWS. Cost Explorer, AWS Budgets and the Cost and Usage Report only cover AWS spending.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -3938,7 +3938,7 @@
     {
         "id": "830",
         "answer": "D",
-        "explanation": "DDoS from AWS IP: 'AWS Abuse team' (Reporting abuse).",
+        "explanation": "Abuse that comes from AWS-owned IP addresses, including DDoS traffic, should be reported to the AWS Trust & Safety team through the abuse form. Support staff, account managers and solutions architects do not investigate abuse reports.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4034,7 +4034,7 @@
     {
         "id": "848",
         "answer": "B",
-        "explanation": "Estimate cost new app: 'Direct the user to the AWS Simple Monthly Calculator...'.",
+        "explanation": "AWS Pricing Calculator is a free web tool that estimates the cost of planned AWS services before they are used. Knowing that On-Demand pricing exists does not give an estimate, and QuickSight and AppStream 2.0 (now WorkSpaces Applications) are analytics and application streaming services.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4094,13 +4094,13 @@
     {
         "id": "861",
         "answer": "D",
-        "explanation": "Store 7 years low cost: 'Amazon S3 Glacier'.",
+        "explanation": "S3 Glacier Deep Archive is the lowest-cost S3 storage class, meant for data that is kept for years and rarely read. S3 Standard is priced for frequent access, Snowball devices transfer data, and Amazon Redshift is a data warehouse.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "862",
-        "answer": "C, D",
-        "explanation": "Immediate benefits: 'User control of infrastructure' and 'Increased agility' (Matches Key C, D).",
+        "answer": "B, D",
+        "explanation": "In the cloud you replace upfront capital expense with variable expense, paying only for what you use, and gain agility because resources are available in minutes. AWS, not the user, controls the underlying infrastructure, and security in the cloud is the customer's responsibility.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4136,7 +4136,7 @@
     {
         "id": "869",
         "answer": "B",
-        "explanation": "CLI access: 'an access/secret key'.",
+        "explanation": "An access key ID and secret access key sign the AWS CLI requests made as an IAM user. Password and managed policies control sign-in rules and permissions but are not credentials. AWS now recommends short-term credentials instead of long-term access keys where possible.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4220,13 +4220,13 @@
     {
         "id": "888",
         "answer": "A",
-        "explanation": "Report malicious use: 'AWS Abuse team'.",
+        "explanation": "Suspected malicious use of AWS resources is reported to the AWS Trust & Safety team through the abuse form or by email. AWS Shield is a DDoS protection service, AWS Support handles account and technical cases, and AWS re:Post is a community forum.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "889",
         "answer": "A",
-        "explanation": "Track user account changes: 'AWS CloudTrail'.",
+        "explanation": "AWS CloudTrail records console and API activity, including who made each account change and when. Amazon SNS sends notifications, VPC Flow Logs record network traffic rather than user actions, and CloudHSM stores encryption keys.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4328,7 +4328,7 @@
     {
         "id": "906",
         "answer": "C",
-        "explanation": "Concierge team: 'Answering billing and account inquires' (Enterprise Support).",
+        "explanation": "The concierge helps Enterprise Support customers with billing and account questions. Technical cases go to Cloud Support Engineers, and architecture guidance comes from the Technical Account Manager.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4346,19 +4346,19 @@
     {
         "id": "909",
         "answer": "C",
-        "explanation": "Compare cost on-prem to cloud: 'AWS Pricing Calculator' (or TCO Calculator historically, but Pricing Calculator is the modern answer for estimates).",
+        "explanation": "AWS Pricing Calculator estimates the cost of planned AWS usage, which can then be compared with known on-premises costs. It replaced the Simple Monthly Calculator. Cost Explorer analyzes existing AWS usage, and Trusted Advisor gives best-practice recommendations.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "910",
-        "answer": "A",
-        "explanation": "RI single account: 'Purchase the Reserved Instances in individual linked accounts and turn off Reserved Instance sharing from the payer level'.",
+        "answer": "C",
+        "explanation": "When Reserved Instance sharing is turned off, the discount applies only to the account that purchased the Reserved Instances, so they must be bought in the account that should benefit. Buying them in the management account would limit the discount to that account.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "911",
         "answer": "B",
-        "explanation": "Report to Abuse: 'An intrusion attempt is made from an AWS IP address'.",
+        "explanation": "An intrusion attempt from an AWS IP address is abusive use of AWS resources, which the AWS Trust & Safety team investigates. Service disruptions appear on the AWS Health Dashboard, and access problems and payment changes are account or support matters.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4370,7 +4370,7 @@
     {
         "id": "913",
         "answer": "A",
-        "explanation": "Serverless: 'AWS Lambda'.",
+        "explanation": "AWS Lambda runs code without servers to provision or manage. Amazon EC2 and Amazon Lightsail provide virtual servers, and Amazon EBS provides storage volumes that attach to EC2 instances.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4381,8 +4381,8 @@
     },
     {
         "id": "915",
-        "answer": "C",
-        "explanation": "AWS Budgets: 'set resource limits in AWS accounts to prevent overspending' (Soft limits/Alerts).",
+        "answer": "B",
+        "explanation": "AWS Budgets can track Reserved Instance utilization and send an alert when it falls below the threshold you set. It does not set resource limits or split a bill across payment methods, and a budget by itself does not stop a user from creating resources.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4435,8 +4435,8 @@
     },
     {
         "id": "926",
-        "answer": "A",
-        "explanation": "Scale without capacity decisions: 'Amazon AutoScaling' (according to key, usually Lambda is 'serverless/no capacity', but AutoScaling automates it).",
+        "answer": "D",
+        "explanation": "AWS Lambda runs code without servers and scales automatically with demand, so there is no capacity to plan. With Amazon EC2 Auto Scaling you still choose instance types and set the minimum and maximum size of the group.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4460,7 +4460,7 @@
     {
         "id": "932",
         "answer": "A",
-        "explanation": "Report cost savings after migration: 'AWS Total Cost of Ownership (TCO) Calculator'.",
+        "explanation": "Migration Evaluator analyzes on-premises usage and builds a business case with projected AWS costs and savings. Cost Explorer and AWS Budgets work with existing AWS spending, and Migration Hub tracks the progress of migrations.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4490,7 +4490,7 @@
     {
         "id": "939",
         "answer": "D",
-        "explanation": "User responsible for: 'Managing application software updates'.",
+        "explanation": "Customers manage the software they run in the cloud, including application updates. AWS manages the physical hardware, the hypervisor and physical access to its data centers.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4550,7 +4550,7 @@
     {
         "id": "949",
         "answer": "A, D",
-        "explanation": "IAM best practices: 'Configure a strong password policy' and 'Rotate access keys on a regular basis'.",
+        "explanation": "A strong password policy and regular rotation of access keys limit the damage from leaked credentials. Sharing credentials or avoiding roles goes against best practice, and access keys cannot be used to sign in to the console. AWS recommends temporary credentials over long-term access keys where possible.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4574,19 +4574,19 @@
     {
         "id": "953",
         "answer": "A",
-        "explanation": "Monitor root sign-in: 'Amazon CloudWatch' (Events/Alarm).",
+        "explanation": "Root user console sign-ins recorded by AWS CloudTrail can be sent to Amazon CloudWatch Logs, where a metric filter and alarm notify you. AWS Config tracks resource configurations, and Trusted Advisor gives best-practice recommendations.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "954",
         "answer": "C",
-        "explanation": "Design principle: 'Design loosely coupled components'.",
+        "explanation": "Loosely coupled components keep a failure or change in one component from cascading to others. Servers should be treated as disposable resources, asynchronous integration is preferred over synchronous, and security groups should allow only the traffic that is needed.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "955",
         "answer": "A, D",
-        "explanation": "Move data on-prem to AWS: 'AWS Snowball' and 'AWS Database Migration Service (AWS DMS)'.",
+        "explanation": "AWS Snowball moves large amounts of data on physical devices, and AWS DMS migrates databases with minimal downtime. AWS Lambda runs code, Amazon ElastiCache is an in-memory cache, and Amazon API Gateway publishes APIs.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4640,7 +4640,7 @@
     {
         "id": "965",
         "answer": "B",
-        "explanation": "Benefit ELB: 'They are capable of handling constant changes in network traffic patterns'.",
+        "explanation": "Elastic Load Balancing distributes incoming traffic across healthy targets and scales itself to handle changing traffic patterns. Changing the number of instances is the job of Amazon EC2 Auto Scaling, and load balancers are not free of charge.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4658,7 +4658,7 @@
     {
         "id": "969",
         "answer": "B",
-        "explanation": "Shared file system: 'Amazon EFS'.",
+        "explanation": "Amazon EFS is a managed NFS file system that many EC2 instances can mount at the same time. An EBS volume is block storage that is normally attached to one instance, ElastiCache is an in-memory cache, and AWS Artifact provides compliance reports.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4694,13 +4694,13 @@
     {
         "id": "975",
         "answer": "B",
-        "explanation": "Simple Monthly Calculator: 'Estimates monthly billing based on projected usage'.",
+        "explanation": "AWS Pricing Calculator estimates the cost of AWS services from the configuration and usage you enter, before anything is deployed. It does not assess data center power consumption, colocation costs or CPU utilization.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "976",
-        "answer": "B",
-        "explanation": "Patching guest OS RDS: 'The AWS Product team' (Managed service).",
+        "answer": "A",
+        "explanation": "Amazon RDS is a managed service, so AWS patches the operating system and the database software. The customer remains responsible for data, access control and database settings. With a database on Amazon EC2, the customer would patch the operating system.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4820,7 +4820,7 @@
     {
         "id": "996",
         "answer": "B",
-        "explanation": "Chef/Puppet: 'AWS OpsWorks'.",
+        "explanation": "AWS Systems Manager State Manager keeps managed nodes in a defined state and can run Chef recipes and Ansible playbooks. AWS Config records and evaluates configurations, CloudFormation provisions infrastructure from templates, and Service Catalog manages approved products.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4832,7 +4832,7 @@
     {
         "id": "998",
         "answer": "B",
-        "explanation": "TCO Calculator: 'estimate savings when comparing the AWS Cloud to an on-premises environment'.",
+        "explanation": "Migration Evaluator builds a business case for migration by comparing on-premises usage with projected AWS costs. AWS Pricing Calculator estimates the monthly bill for planned resources, Cost Explorer breaks down existing costs, and AWS Budgets sends cost alerts.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4850,7 +4850,7 @@
     {
         "id": "1001",
         "answer": "C",
-        "explanation": "Access Support API: 'Business'.",
+        "explanation": "The AWS Support API, which automates support cases and Trusted Advisor operations, is available from Business Support+ upwards. Basic Support and Developer Support do not include it, and Enterprise Support is a higher plan than necessary.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4861,8 +4861,8 @@
     },
     {
         "id": "1003",
-        "answer": "C",
-        "explanation": "Highest redundancy: 'across multiple Availability Zones in two AWS Regions'.",
+        "answer": "D",
+        "explanation": "Multiple Availability Zones protect against the failure of a data center or Availability Zone, and a second Region also protects against a Region-wide failure while bringing a global application closer to its users. Multiple Availability Zones in one Region still depend on that single Region.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4880,7 +4880,7 @@
     {
         "id": "1006",
         "answer": "B",
-        "explanation": "Manage events in progress: 'AWS Personal Health Dashboard'.",
+        "explanation": "The account health view shows events and scheduled changes that affect your own AWS resources and can send notifications. The Service health view shows public events for all AWS services, Trusted Advisor gives best-practice recommendations, and CloudWatch shows metrics.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4898,13 +4898,13 @@
     {
         "id": "1009",
         "answer": "D",
-        "explanation": "Connect on-prem to multiple VPCs different regions: 'Use an AWS Transit Gateway'.",
+        "explanation": "AWS Transit Gateway is a network hub to which VPCs, VPN connections and Direct Connect gateways attach, and transit gateways in different Regions can be peered. Direct Connect and VPN provide the link from on-premises to AWS but are not the hub, and Client VPN connects individual users.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "1010",
         "answer": "D",
-        "explanation": "Architectural reviews/24x7 Senior: 'Enterprise'.",
+        "explanation": "Enterprise Support adds a designated Technical Account Manager and reviews with AWS experts to the 24/7 technical support that Business Support+ also provides. Basic Support covers only account and billing questions.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4934,7 +4934,7 @@
     {
         "id": "1015",
         "answer": "A, D",
-        "explanation": "Infra automation: 'AWS CloudFormation' and 'AWS OpsWorks'.",
+        "explanation": "AWS CloudFormation provisions infrastructure from templates, and AWS Systems Manager automates operational tasks such as patching and configuration across resources. CloudFront delivers content, AWS Batch runs batch jobs, and QuickSight provides business intelligence.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -4958,7 +4958,7 @@
     {
         "id": "1021",
         "answer": "C",
-        "explanation": "Separate costs by department: 'Create a separate AWS account for each department'.",
+        "explanation": "An AWS account is the default boundary for cost allocation, so all charges in a department's account, including network traffic, belong to that department. Tags only attribute costs for resources that are tagged. A separate VPC does not separate costs, and AWS Organizations alone does not divide costs by department.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5036,7 +5036,7 @@
     {
         "id": "1034",
         "answer": "C",
-        "explanation": "Container cluster management: 'Amazon Elastic Container Service (Amazon ECS)'.",
+        "explanation": "Amazon ECS is a fully managed container orchestration service, so there is no cluster management software to install or operate. Amazon ECR stores container images, Elastic Beanstalk deploys applications, and Amazon EBS provides block storage.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5048,7 +5048,7 @@
     {
         "id": "1036",
         "answer": "A",
-        "explanation": "Developer support: 'AWS Support using a support case' (Cloud Support Associate).",
+        "explanation": "Business Support+ lets customers open an unlimited number of technical support cases with Cloud Support Engineers. A designated technical account manager comes only with Enterprise Support or higher, and Professional Services and partners are separate paid consulting engagements.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5078,7 +5078,7 @@
     {
         "id": "1041",
         "answer": "A, C",
-        "explanation": "Root user only actions: 'Closing an AWS account' and 'Changing AWS Support plans'.",
+        "explanation": "Closing a standalone AWS account and registering as a seller in the Reserved Instance Marketplace require root user credentials. Creating IAM policies, attaching roles to EC2 instances and generating access keys for IAM users can be done by any IAM identity with the right permissions.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5132,7 +5132,7 @@
     {
         "id": "1051",
         "answer": "B",
-        "explanation": "S3 backup to another Region: 'Set up Amazon S3 cross-region replication...'.",
+        "explanation": "S3 Cross-Region Replication automatically copies objects to a bucket in another AWS Region. Versioning is required for replication but keeps the copies in the same bucket, CloudFront only caches content temporarily, and Amazon S3 has no bucket snapshot feature.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5144,7 +5144,7 @@
     {
         "id": "1053",
         "answer": "B",
-        "explanation": "Request penetration testing: 'Fill out the Penetration Testing Request Form' (Note: For many services this is no longer required, but is the legacy answer).",
+        "explanation": "AWS allows customers to run penetration tests against their own resources on permitted services, such as Amazon EC2, without prior approval. To test services that are not on the permitted list, customers must work with AWS Support or their account representative.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5156,7 +5156,7 @@
     {
         "id": "1055",
         "answer": "C, E",
-        "explanation": "Site-to-site VPN components: 'Customer gateway' and 'Virtual private gateway'.",
+        "explanation": "The customer gateway represents the on-premises device, and the virtual private gateway is the VPN endpoint attached to the VPC on the AWS side. A transit gateway can take the place of the virtual private gateway when many VPCs share the connection. NAT gateways and VPC peering are not part of a Site-to-Site VPN.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5180,7 +5180,7 @@
     {
         "id": "1059",
         "answer": "C",
-        "explanation": "Persistent storage file system: 'Amazon Elastic Block Store (Amazon EBS)' (Provides block storage for filesystems. EFS is also valid but not an option or key points to EBS).",
+        "explanation": "Amazon EBS volumes are persistent block storage that you attach to an EC2 instance and format with a file system. Instance store is block storage but is temporary, Amazon S3 is object storage, and ElastiCache is an in-memory cache.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5198,7 +5198,7 @@
     {
         "id": "1062",
         "answer": "A, D",
-        "explanation": "Serverless: 'AWS Lambda' and 'Amazon DynamoDB'.",
+        "explanation": "AWS Lambda and Amazon DynamoDB have no servers to provision or manage. Provisioned OpenSearch Service domains and Redshift clusters require choosing nodes, and Elastic Beanstalk runs EC2 instances in your account.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5210,13 +5210,13 @@
     {
         "id": "1064",
         "answer": "C",
-        "explanation": "Unlink member account: 'The member account must meet the requirements of a standalone account'.",
+        "explanation": "An account that leaves an organization to operate on its own must meet the requirements of a standalone account, such as having its own contact information and a valid payment method. No AWS Support case or SOC compliance is needed to leave.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "1065",
-        "answer": "D",
-        "explanation": "Scale up/down variable demand: 'Scalability' (or Elasticity, context dependent).",
+        "answer": "A",
+        "explanation": "Elasticity is the ability to add resources when demand rises and release them when it falls, so capacity follows demand. Scalability is the ability to handle growth by adding resources, and agility is about how quickly you can obtain resources and experiment.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5228,13 +5228,13 @@
     {
         "id": "1067",
         "answer": "B, D",
-        "explanation": "Disaster recovery plan: 'Run on two Availability Zones in one AWS Region, using another AWS Region for the disaster recovery site'.",
+        "explanation": "Recovering from a regional interruption requires a disaster recovery site in a different Region. Two Availability Zones with a second Region for recovery, and two Regions with a third Region for recovery, both provide this along with high availability. Keeping the recovery site in the same Region would not survive a regional interruption.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
         "id": "1068",
         "answer": "A",
-        "explanation": "500 TB transport: 'AWS Snowball'.",
+        "explanation": "Shipping 500 TB on AWS Snowball devices avoids the long transfer time and network cost of sending it online. Direct Connect and VPN are network connections rather than import services, and Amazon S3 is the destination for the data, not the way to transport it.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5276,7 +5276,7 @@
     {
         "id": "1075",
         "answer": "D",
-        "explanation": "AWS Responsibility: 'Applying updates to the hypervisor'.",
+        "explanation": "AWS operates the virtualization layer, including the hypervisor. Choosing encryption keys, applying IAM policies and patching the operating system of an EC2 instance are the customer's responsibility.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5306,7 +5306,7 @@
     {
         "id": "1081",
         "answer": "C",
-        "explanation": "Monthly cost estimation: 'AWS Simple Monthly Calculator' (or Pricing Calculator).",
+        "explanation": "AWS Pricing Calculator models an architecture before it is built and returns a monthly estimate. Adding up published prices by hand is slow and error-prone, AWS Support does not prepare estimates, and the TCO Calculator compared on-premises and AWS costs before it was retired.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5366,7 +5366,7 @@
     {
         "id": "1091",
         "answer": "D",
-        "explanation": "Petabytes transfer: 'AWS Snowball'.",
+        "explanation": "AWS Snowball uses physical devices to move terabytes to petabytes of data in and out of AWS without relying on network bandwidth. Storage Gateway connects on-premises applications to cloud storage, Glacier Deep Archive is an archive storage class, and Lightsail provides virtual servers.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5384,7 +5384,7 @@
     {
         "id": "1094",
         "answer": "A, C",
-        "explanation": "Deploy applications: 'AWS Elastic Beanstalk' and 'AWS OpsWorks'.",
+        "explanation": "AWS Elastic Beanstalk deploys and runs applications from uploaded code, and AWS CloudFormation deploys an application stack from a template. AWS Config records resource configurations, Application Discovery Service gathers migration data, and Kinesis processes streaming data.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5504,7 +5504,7 @@
     {
         "id": "1114",
         "answer": "A",
-        "explanation": "Scheduled changes: 'AWS Personal Health Dashboard'.",
+        "explanation": "The AWS Health Dashboard shows events that affect your account, including scheduled changes and planned maintenance. Trusted Advisor gives best-practice recommendations, the Billing Dashboard shows costs, and AWS Config records changes to your own resources.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {
@@ -5564,7 +5564,7 @@
     {
         "id": "1124",
         "answer": "B",
-        "explanation": "Environmental disruption: 'Availability Zones'.",
+        "explanation": "Availability Zones are physically separated groups of data centers within a Region, designed so that a fire, flood or power failure in one does not affect the others. Replicating across Regions addresses Region-wide events, and edge locations only deliver content.",
         "source": "kananinirav/AWS-Certified-Cloud-Practitioner-Notes"
     },
     {

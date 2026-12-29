@@ -54,7 +54,7 @@
         "id": "6",
         "text": "You have set up consolidated billing for several AWS accounts. One of the accounts has purchased a number of reserved instances for 3 years. Which of the following is true regarding this scenario?",
         "options": [
-            "A. The Reserved Instance discounts can only be shared with the master account.",
+            "A. The Reserved Instance discounts can only be shared with the management account.",
             "B. All accounts can receive the hourly cost benefit of the Reserved Instances.",
             "C. The purchased instances will have better performance than On-demand instances.",
             "D. There are no cost benefits from using consolidated billing; It is for informational purposes only."
@@ -164,7 +164,7 @@
     },
     {
         "id": "17",
-        "text": "What do you gain from setting up consolidated billing for five different AWS accounts under another master account?",
+        "text": "What do you gain from setting up consolidated billing for five different AWS accounts under another management account?",
         "options": [
             "A. AWS services\u2019 costs will be reduced to half the original price.",
             "B. The consolidated billing feature is just for organizational purpose.",
@@ -358,7 +358,7 @@
     },
     {
         "id": "36",
-        "text": "Which of the following must an IAM user provide to interact with AWS services using the AWS Command Line Interface (AWS CLI)?",
+        "text": "Which long-term credentials can an IAM user configure in the AWS Command Line Interface (AWS CLI) to interact with AWS services?",
         "options": [
             "A. Access keys.",
             "B. Secret token.",
@@ -368,10 +368,10 @@
     },
     {
         "id": "37",
-        "text": "You have AWS Basic support, and you have discovered that some AWS resources are being used maliciously, and those resources could potentially compromise your data. What should you do?",
+        "text": "You have AWS Basic support, and you have discovered that AWS resources you do not own are being used maliciously against your workloads and could compromise your data. What should you do?",
         "options": [
             "A. Contact the AWS Customer Service team.",
-            "B. Contact the AWS Abuse team.",
+            "B. Contact the AWS Trust & Safety team (formerly the AWS Abuse team).",
             "C. Contact the AWS Concierge team.",
             "D. Contact the AWS Security team."
         ]
@@ -393,7 +393,7 @@
         "options": [
             "A. ELB.",
             "B. Auto Scaling.",
-            "C. Amazon Athen.",
+            "C. Amazon Athena.",
             "D. ECR.",
             "E. Amazon EC2."
         ]
@@ -493,11 +493,11 @@
     },
     {
         "id": "49",
-        "text": "What does AWS provide to deploy popular technologies such as IBM MQ on AWS with the least amount of effort and time?",
+        "text": "What does AWS provide to help deploy common solutions on AWS with the least amount of effort and time?",
         "options": [
             "A. Amazon Aurora.",
             "B. Amazon CloudWatch.",
-            "C. AWS Quick Start reference deployments.",
+            "C. AWS Solutions Library.",
             "D. AWS OpsWorks."
         ]
     },
@@ -598,7 +598,7 @@
         "options": [
             "A. AWS Knowledge Center.",
             "B. AWS Health Dashboard.",
-            "C. Infrastructure Event Management.",
+            "C. AWS Countdown (formerly Infrastructure Event Management).",
             "D. AWS Support Concierge Service."
         ]
     },
@@ -618,7 +618,7 @@
         "options": [
             "A. Invest heavily in architecting your environment, as it is not easy to change your design later.",
             "B. Use AWS reservations to reduce costs when testing your production environment.",
-            "C. Automate wherever possible to make architectural (\u00a9 ) experimentation easier.",
+            "C. Automate wherever possible to make architectural experimentation easier.",
             "D. Provision a large compute capacity to handle any spikes in load"
         ]
     },
@@ -717,12 +717,12 @@
     },
     {
         "id": "71",
-        "text": "What is the AWS service that enables you to manage all of your AWS accounts from a single master account?",
+        "text": "What is the AWS service that enables you to manage all of your AWS accounts from a single management account?",
         "options": [
             "A. AWS WAF.",
             "B. AWS Trusted Advisor.",
             "C. AWS Organizations.",
-            "D. Amazon Config."
+            "D. AWS Config."
         ]
     },
     {
@@ -995,7 +995,7 @@
     },
     {
         "id": "98",
-        "text": "A company has created a solution that helps AWS customers improve their architectures on AWS. Which AWS program may support this company?",
+        "text": "A company offers professional services that help AWS customers design and improve their architectures on AWS. Which AWS program may support this company?",
         "options": [
             "A. APN Consulting Partners.",
             "B. AWS TAM.",
@@ -1148,7 +1148,7 @@
     },
     {
         "id": "114",
-        "text": "Amazon Glacier is an Amazon S3 storage class that is suitable for storing [...] & [...]. (Choose TWO)",
+        "text": "The Amazon S3 Glacier storage classes are suitable for storing [...] & [...]. (Choose TWO)",
         "options": [
             "A. Active archives.",
             "B. Dynamic websites\u2019 assets.",
@@ -1159,7 +1159,7 @@
     },
     {
         "id": "115",
-        "text": "What does Amazon Elastic Beanstalk provide?",
+        "text": "What does AWS Elastic Beanstalk provide?",
         "options": [
             "A. A PaaS solution to automate application deployment.",
             "B. A compute engine for Amazon ECS.",
@@ -1327,7 +1327,7 @@
         "text": "Which of the following will impact the price paid for an EC2 instance? (Choose TWO)",
         "options": [
             "A. Instance type.",
-            "B. The Availability Zone where the instance is provisioned.",
+            "B. The AWS Region where the instance is provisioned.",
             "C. Load balancing.",
             "D. Number of buckets.",
             "E. Number of private IPs."
@@ -1391,7 +1391,7 @@
             "A. Enterprise Support.",
             "B. Developer Support.",
             "C. Basic Support.",
-            "D. Business Support."
+            "D. Business Support+."
         ]
     },
     {
@@ -1419,10 +1419,10 @@
         "id": "140",
         "text": "Which AWS Service provides the current status of all AWS Services in all AWS Regions?",
         "options": [
-            "A. AWS Service Health Dashboard.",
+            "A. AWS Health Dashboard - Service health.",
             "B. AWS Management Console.",
             "C. Amazon CloudWatch.",
-            "D. AWS Personal Health Dashboard."
+            "D. AWS Health Dashboard - Your account health."
         ]
     },
     {
@@ -1582,7 +1582,7 @@
     },
     {
         "id": "156",
-        "text": "A customer is planning to move billions of images and videos to be stored on Amazon S3. The customer has approximately 60 Petabytes of data to move. Which of the following AWS Services is the best choice to transfer the data to AWS?",
+        "text": "A customer is planning to move billions of images and videos to be stored on Amazon S3. The customer has approximately 60 Petabytes of data to move. Which of the following AWS services, before it was discontinued in 2024, was designed for a transfer of this size?",
         "options": [
             "A. Snowball.",
             "B. S3 Transfer Acceleration.",
@@ -1594,7 +1594,7 @@
         "id": "157",
         "text": "A company plans to migrate a large amount of archived data to AWS. The archived data must be maintained for a period of 5 years and must be retrievable within 5 hours of a request. What is the most cost-effective AWS storage service to use?",
         "options": [
-            "A. Amazon S3 Glacier.",
+            "A. Amazon S3 Glacier Flexible Retrieval.",
             "B. Amazon EFS.",
             "C. Amazon S3 Standard.",
             "D. Amazon EBS."
@@ -1612,10 +1612,10 @@
     },
     {
         "id": "159",
-        "text": "Which support plan includes AWS Support Concierge Service?",
+        "text": "Which AWS Support plan includes a billing concierge service?",
         "options": [
             "A. Premium Support.",
-            "B. Business Support.",
+            "B. Business Support+.",
             "C. Enterprise Support.",
             "D. Standard Support."
         ]
@@ -1704,7 +1704,7 @@
     },
     {
         "id": "168",
-        "text": "What is the AWS service that provides five times the performance of a standard MySQL database?",
+        "text": "Which AWS database service is MySQL-compatible and provides several times the throughput of a standard MySQL database?",
         "options": [
             "A. Amazon Aurora.",
             "B. Amazon Redshift.",
@@ -1735,7 +1735,7 @@
     },
     {
         "id": "171",
-        "text": "Which of the following AWS Services helps with planning application migration to the AWS Cloud?",
+        "text": "Which of the following AWS services helps plan a migration to the AWS Cloud by collecting usage and configuration data about on-premises servers?",
         "options": [
             "A. AWS Snowball Migration Service.",
             "B. AWS Application Discovery Service.",
@@ -1894,7 +1894,7 @@
         "text": "TYMO Cloud Corp is looking forward to migrating their entire on-premises data center to AWS. What tool can they use to perform a cost-benefit analysis of moving to the AWS Cloud?",
         "options": [
             "A. AWS Cost Explorer.",
-            "B. AWS TCO Calculator.",
+            "B. Migration Evaluator.",
             "C. AWS Budgets.",
             "D. AWS Pricing Calculator."
         ]
@@ -2078,12 +2078,12 @@
     },
     {
         "id": "204",
-        "text": "An AWS customer has used one Amazon Linux instance for 2 hours, 5 minutes and 9 seconds, and one CentOS instance for 4 hours, 23 minutes and 7 seconds. How much time will the customer be billed for?",
+        "text": "An AWS customer has used one Amazon Linux instance for 2 hours, 5 minutes and 9 seconds, and one SUSE Linux Enterprise Server (SLES) instance for 4 hours, 23 minutes and 7 seconds. How much time will the customer be billed for?",
         "options": [
-            "A. 3 hours for the Linux instance and 5 hours for the CentOS instance.",
-            "B. 2 hours, 5 minutes and 9 seconds for the Linux instance and 4 hours, 23 minutes and 7 seconds for the CentOS instance.",
-            "C. 2 hours, 5 minutes and 9 seconds for the Linux instance and 5 hours for the CentOS instance.",
-            "D. 3 hours for the Linux instance and 4 hours, 23 minutes and 7 seconds for the CentOS instance."
+            "A. 3 hours for the Linux instance and 5 hours for the SLES instance.",
+            "B. 2 hours, 5 minutes and 9 seconds for the Linux instance and 4 hours, 23 minutes and 7 seconds for the SLES instance.",
+            "C. 2 hours, 5 minutes and 9 seconds for the Linux instance and 5 hours for the SLES instance.",
+            "D. 3 hours for the Linux instance and 4 hours, 23 minutes and 7 seconds for the SLES instance."
         ]
     },
     {
@@ -2245,7 +2245,7 @@
         "text": "Which of the following is a type of MFA device that customers can use to protect their AWS resources?",
         "options": [
             "A. AWS CloudHSM.",
-            "B. U2F Security Key.",
+            "B. FIDO security key.",
             "C. AWS Access Keys.",
             "D. AWS Key Pair."
         ]
@@ -2358,7 +2358,7 @@
         "options": [
             "A. AWS Basic Support.",
             "B. AWS Developer Support.",
-            "C. AWS Business Support.",
+            "C. AWS Business Support+.",
             "D. AWS Enterprise Support."
         ]
     },
@@ -2385,11 +2385,11 @@
     },
     {
         "id": "234",
-        "text": "Which AWS Service provides integration with Chef to automate the configuration of EC2 instances?",
+        "text": "Which AWS service can run Chef recipes to automate the configuration of EC2 instances?",
         "options": [
             "A. AWS Config.",
-            "B. AWS OpsWorks.",
-            "C. AutoScaling.",
+            "B. AWS Systems Manager.",
+            "C. Auto Scaling.",
             "D. AWS CloudFormation."
         ]
     },
@@ -2425,7 +2425,7 @@
     },
     {
         "id": "238",
-        "text": "A company wants to grant a new employee long-term access to manage Amazon DynamoDB databases. Which of the following is a recommended best-practice when granting these permissions?",
+        "text": "A company that does not use identity federation needs to give a new employee long-term credentials to manage Amazon DynamoDB databases. Which of the following is a recommended best-practice when granting these permissions?",
         "options": [
             "A. Create an IAM role and attach a policy with Amazon DynamoDB access permissions.",
             "B. Create an IAM role and attach a policy with Administrator access permissions.",
@@ -2520,7 +2520,7 @@
         "text": "Which AWS Service offers an NFS file system that can be mounted concurrently from multiple EC2 instances?",
         "options": [
             "A. Amazon Elastic File System.",
-            "B. Amazon Simple Storage Service.",
+            "B. Amazon DynamoDB.",
             "C. Amazon Elastic Block Store.",
             "D. AWS Storage Gateway."
         ]
@@ -2569,11 +2569,11 @@
     },
     {
         "id": "252",
-        "text": "Which features are included in the AWS Business Support Plan? (Choose TWO)",
+        "text": "Which features are available to customers with the AWS Business Support+ plan? (Choose TWO)",
         "options": [
             "A. 24x7 access to customer service.",
             "B. Access to Cloud Support Engineers via email only during business hours.",
-            "C. Access to the Infrastructure Event Management (IEM) feature for additional fee.",
+            "C. Access to AWS Countdown Premium for an additional fee.",
             "D. 24x7 access to the TAM feature.",
             "E. Partial access to the core Trusted Advisor checks."
         ]
@@ -2676,7 +2676,7 @@
         "text": "You need to migrate a large number of on-premises workloads to AWS. Which AWS service is the most appropriate?",
         "options": [
             "A. AWS File Transfer Acceleration.",
-            "B. AWS Server Migration Service.",
+            "B. AWS Application Migration Service.",
             "C. AWS Database Migration Service.",
             "D. AWS Application Discovery Service."
         ]
@@ -2706,8 +2706,8 @@
         "id": "265",
         "text": "A company is hosting business critical workloads in an AWS Region. To protect against data loss and ensure business continuity, a mirror image of the current AWS environment should be created in another AWS Region. Company policy requires that the standby environment must be available in minutes in case of an outage in the primary AWS Region. Which AWS service can be used to meet these requirements?",
         "options": [
-            "A. CloudEndure Disaster Recovery.",
-            "B. CloudEndure Migration.",
+            "A. AWS Elastic Disaster Recovery.",
+            "B. AWS Application Migration Service.",
             "C. AWS Backup.",
             "D. AWS Glue."
         ]
@@ -2749,7 +2749,7 @@
             "A. Cost comparisons between AWS Cloud environments and on-premises environments.",
             "B. Accurate estimates of AWS service costs based on your expected usage.",
             "C. Consolidated billing.",
-            "D. Highly accurate cost forecasts for up to 12 months ahead."
+            "D. Cost forecasts for up to 18 months ahead."
         ]
     },
     {
@@ -2871,12 +2871,12 @@
             "A. AWS Cost Explorer.",
             "B. AWS Pricing Calculator.",
             "C. AWS Budgets.",
-            "D. AWS TCO Calculator."
+            "D. Migration Evaluator."
         ]
     },
     {
         "id": "282",
-        "text": "Which of the following services provide real-time auditing for compliance and vulnerabilities? (Choose TWO)",
+        "text": "Which of the following services provide auditing for compliance and vulnerabilities? (Choose TWO)",
         "options": [
             "A. AWS Config.",
             "B. Amazon Redshift.",
@@ -2887,7 +2887,7 @@
     },
     {
         "id": "283",
-        "text": "Which of the following AWS services uses Puppet to automate how EC2 instances are configured?",
+        "text": "Which of the following AWS services, now discontinued, used Puppet to automate how EC2 instances were configured?",
         "options": [
             "A. AWS OpsWorks.",
             "B. AWS CloudFormation.",
@@ -2943,7 +2943,7 @@
         "options": [
             "A. There is no chat feature in AWS support.",
             "B. The chat feature is available for all plans for an additional fee, but you have to request it first.",
-            "C. At a minimum, upgrade to Business support plan.",
+            "C. At a minimum, upgrade to the Business Support+ plan.",
             "D. Upgrade from the Basic Support plan to Developer Support."
         ]
     },
@@ -3014,7 +3014,7 @@
         "options": [
             "A. Amazon S3 Glacier Deep Archive.",
             "B. Amazon S3 Standard-Infrequent Access.",
-            "C. Amazon S3 Glacier.",
+            "C. Amazon S3 Glacier Flexible Retrieval.",
             "D. Instance Store."
         ]
     },
@@ -3066,7 +3066,7 @@
             "A. Amazon Redshift.",
             "B. Amazon Athena.",
             "C. AWS Cloud9.",
-            "D. Amazon ElastiCache for Redis."
+            "D. Amazon ElastiCache."
         ]
     },
     {
@@ -3075,7 +3075,7 @@
         "options": [
             "A. Delete the encryption keys once your data is encrypted.",
             "B. With AWS you do not need to worry about encryption.",
-            "C. Enable S3 Encryption.",
+            "C. Use S3 server-side encryption.",
             "D. Encrypt the data prior to uploading it.",
             "E. Delete all IAM users that have access to S3."
         ]
@@ -3421,12 +3421,12 @@
     },
     {
         "id": "335",
-        "text": "Which of the following AWS support plans provides access to only the seven core AWS Trusted Advisor checks?",
+        "text": "Which of the following AWS Support plans provides access to only a limited set of AWS Trusted Advisor checks?",
         "options": [
-            "A. Business & Enterprise Support.",
-            "B. Basic & Developer Support.",
-            "C. Developer & Enterprise Support.",
-            "D. Developer & Business Support."
+            "A. Business Support+.",
+            "B. Basic Support.",
+            "C. Enterprise Support.",
+            "D. Unified Operations."
         ]
     },
     {
@@ -3445,7 +3445,7 @@
         "options": [
             "A. It's not possible to meet regulatory compliance requirements in the Cloud.",
             "B. AWS applies the most common Cloud security standards, and is responsible for complying with customers\u2019 applicable laws and regulations.",
-            "C. AWS has many common assurance certifications such as ISO 9001 and HIPAA.",
+            "C. AWS has many common assurance certifications such as ISO 9001 and ISO 27001.",
             "D. Many AWS services are assessed regularly to comply with local laws and regulations."
         ]
     },
@@ -3463,9 +3463,9 @@
         "id": "339",
         "text": "You are working as a web app developer. You are currently facing issues in media playback for mobile devices because your media format is not supported. Which of the following AWS services can help you convert your media into another format?",
         "options": [
-            "A. Amazon Elastic Transcoder.",
+            "A. AWS Elemental MediaConvert.",
             "B. Amazon Pinpoint.",
-            "C. AmazonS3.",
+            "C. Amazon S3.",
             "D. Amazon Rekognition."
         ]
     },
@@ -3543,11 +3543,11 @@
     },
     {
         "id": "347",
-        "text": "What can you access by visiting the URL: <http://status.aws.amazon.com>?",
+        "text": "What can you access by visiting the URL: <https://health.aws.amazon.com/health/status>?",
         "options": [
             "A. AWS Billing Dashboard.",
             "B. AWS Cost Dashboard.",
-            "C. AWS Service Health Dashboard.",
+            "C. AWS Health Dashboard - Service health.",
             "D. AWS Security Dashboard."
         ]
     },
@@ -3579,7 +3579,7 @@
         "options": [
             "A. Use the AWS Pricing Calculator service to monitor the costs incurred by each department.",
             "B. Use Amazon Aurora to forecast AWS spending based on usage.",
-            "C. Apply cost allocation tags to segment AWS costs by different e projects and departments.",
+            "C. Apply cost allocation tags to segment AWS costs by different projects and departments.",
             "D. Configure AWS Price List API to receive billing updates for each department automatically."
         ]
     },
@@ -3625,7 +3625,7 @@
     },
     {
         "id": "355",
-        "text": "What does the AWS \"Business\" support plan provide? (Choose TWO)",
+        "text": "What does the AWS Business Support+ plan provide? (Choose TWO)",
         "options": [
             "A. Access to the full set of Trusted Advisor checks.",
             "B. Support Concierge Service.",
@@ -3781,12 +3781,12 @@
     },
     {
         "id": "370",
-        "text": "What should you consider when storing data in Amazon Glacier?",
+        "text": "What should you consider when storing data in the S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive storage classes?",
         "options": [
-            "A. Amazon Glacier only accepts data in a compressed format.",
-            "B. Glacier can only be used to store frequently accessed data and data archives.",
-            "C. Amazon Glacier does not provide immediate retrieval of data.",
-            "D. Attach Glacier to an EC2 Instance to be able to store data."
+            "A. They only accept data in a compressed format.",
+            "B. They can only be used to store frequently accessed data and data archives.",
+            "C. They do not provide immediate retrieval of data.",
+            "D. They must be attached to an EC2 instance to be able to store data."
         ]
     },
     {
@@ -3817,7 +3817,7 @@
             "B. Premium.",
             "C. Enterprise.",
             "D. Standard.",
-            "E. Business."
+            "E. Business Support+."
         ]
     },
     {
@@ -3869,7 +3869,7 @@
             "B. Per-second billing.",
             "C. Provides cheaper options for purchasing Amazon EC2 on-demand instances.",
             "D. Provides flexible pricing options that suit most customer needs.",
-            "E. Provides software solutions that run on AWS or any other Cloud vendor."
+            "E. Provides free AWS Support plans for all listed products."
         ]
     },
     {
@@ -3963,7 +3963,7 @@
             "A. It is a data center designed to be completely isolated from other data centers in the same region.",
             "B. It is a collection of data centers distributed in multiple countries.",
             "C. It is a logically isolated network of the AWS Cloud.",
-            "D. It is a distinct location within a region that is insulated from \u00ab failures in other Availability Zones."
+            "D. It is a distinct location within a region that is insulated from failures in other Availability Zones."
         ]
     },
     {
@@ -4024,7 +4024,7 @@
             "A. Conduct penetration testing using Amazon Inspector, and then notify AWS support.",
             "B. Request and wait for approval from the customer\u2019s internal security team, and then conduct testing.",
             "C. Notify AWS support, and then conduct testing immediately.",
-            "D. Request and wait for approval from AWS support, and then conduct testing."
+            "D. Conduct testing without prior approval on the services that AWS lists as permitted, following the AWS penetration testing policy."
         ]
     },
     {
@@ -4095,7 +4095,7 @@
             "A. AWS Well-Architected Framework documentation.",
             "B. Amazon CloudFront.",
             "C. AWS CodeCommit.",
-            "D. AWS Quick Start reference deployments."
+            "D. AWS Solutions Library."
         ]
     },
     {
@@ -4105,7 +4105,7 @@
             "A. It simplifies relational database administration tasks.",
             "B. It provides 99.99999999999% reliability and durability.",
             "C. It automatically scales databases for loads.",
-            "D. It enables users to dynamically adjust CPU and RAM resources."
+            "D. It removes the need to choose a database engine."
         ]
     },
     {
@@ -4140,12 +4140,12 @@
     },
     {
         "id": "406",
-        "text": "Which AWS service allows companies to connect an Amazon VPC to an on-premises data center? (Select TWO)",
+        "text": "Which AWS services allow companies to connect an Amazon VPC to an on-premises data center? (Select TWO)",
         "options": [
             "A. AWS VPN.",
             "B. Amazon Redshift.",
             "C. API Gateway.",
-            "D. Amazon Direct Connect."
+            "D. AWS Direct Connect."
         ]
     },
     {
@@ -4684,7 +4684,7 @@
     },
     {
         "id": "466",
-        "text": "Which benefits are included with the AWS Business Support plan? (Select TWO)",
+        "text": "Which benefits are included with the AWS Business Support+ plan? (Select TWO)",
         "options": [
             "A. 24/7 assistance by way of live chat or a telephone call.",
             "B. Support from a dedicated AWS Technical Account Manager.",
@@ -4746,22 +4746,22 @@
     },
     {
         "id": "474",
-        "text": "Which is the minimum AWS Support plan that includes Infrastructure Event Management without additional costs?",
+        "text": "Which is the minimum AWS Support plan that includes AWS Countdown event management (formerly Infrastructure Event Management) without additional costs?",
         "options": [
             "A. Enterprise.",
-            "B. Business.",
+            "B. Business Support+.",
             "C. Developer.",
             "D. Basic."
         ]
     },
     {
         "id": "475",
-        "text": "Access keys in AWS Identity and Access Management (IM1) are used to:",
+        "text": "Access keys in AWS Identity and Access Management (IAM) are used to:",
         "options": [
             "A. Log in to the AWS Management Console.",
-            "B. Make programmatic calls to AWS from AWS APIs.",
+            "B. Make programmatic calls to AWS through the AWS CLI, SDKs or APIs.",
             "C. Log in to Amazon EC2 instances.",
-            "D. Authenticate to AWS CodeCommit repositories."
+            "D. Encrypt data stored in Amazon S3."
         ]
     },
     {
@@ -4812,7 +4812,7 @@
         "options": [
             "A. AWS Budgets.",
             "B. Cost Explorer.",
-            "C. AWS Total Cost of Ownership (TCO) Calculator.",
+            "C. Migration Evaluator.",
             "D. AWS Well-Architected Tool."
         ]
     },
@@ -4899,7 +4899,7 @@
     },
     {
         "id": "490",
-        "text": "Which AWS IAM feature allows developers to access AWS services through the AWS CLI?",
+        "text": "Which long-term IAM credentials allow developers to access AWS services through the AWS CLI?",
         "options": [
             "A. API keys.",
             "B. Access keys.",
@@ -4923,7 +4923,7 @@
         "options": [
             "A. Developer.",
             "B. Enterprise.",
-            "C. Business.",
+            "C. Business Support+.",
             "D. Basic."
         ]
     },
@@ -4941,9 +4941,9 @@
         "id": "497",
         "text": "A customer would like to design and build a new workload on AWS Cloud but does not have the AWS-related software technical expertise in-house. Which of the following AWS programs can a customer take advantage of to achieve that outcome?",
         "options": [
-            "A. AWS Partner Network Technology Partners.",
+            "A. AWS Software Partners (formerly APN Technology Partners).",
             "B. AWS Marketplace.",
-            "C. AWS Partner Network Consulting Partners.",
+            "C. AWS Services Partners (formerly APN Consulting Partners).",
             "D. AWS Service Catalog."
         ]
     },
@@ -5056,18 +5056,18 @@
         "text": "Which is the MINIMUM AWS Support plan that allows for one-hour target response time for support cases?",
         "options": [
             "A. Enterprise.",
-            "B. Business.",
+            "B. Business Support+.",
             "C. Developer",
             "D. Basic"
         ]
     },
     {
         "id": "513",
-        "text": "A company needs 24/7 phone email and chat access with a response time of less than 1 hour if a production system has a service interruption Which AWS Support plan meets these requirements at the LOWEST cost?",
+        "text": "A company needs 24/7 phone, email, and chat access with a response time of less than 1 hour if a production system has a service interruption. Which AWS Support plan meets these requirements at the LOWEST cost?",
         "options": [
             "A. Basic.",
             "B. Developer.",
-            "C. Business.",
+            "C. Business Support+.",
             "D. Enterprise."
         ]
     },
@@ -5216,11 +5216,11 @@
     },
     {
         "id": "531",
-        "text": "AWS Enterprise Support users have access to which service or feature that is not available to users with other AWS Support plans?",
+        "text": "AWS Enterprise Support users have access to which service or feature that is not available to users with Basic Support or Business Support+?",
         "options": [
             "A. AWS Trusted Advisor.",
             "B. AWS Support case.",
-            "C. Concierge team.",
+            "C. Billing concierge.",
             "D. Amazon Connect."
         ]
     },
@@ -5249,9 +5249,9 @@
         "text": "Which AWS service should be used for long-term, low-cost storage of data backups?",
         "options": [
             "A. Amazon RDS.",
-            "B. Amazon Glacier.",
+            "B. Amazon S3 Glacier storage classes.",
             "C. AWS Snowball.",
-            "D. AWS EBS."
+            "D. Amazon EBS."
         ]
     },
     {
@@ -5259,7 +5259,7 @@
         "text": "Which is the MINIMUM AWS Support plan that provides technical support through phone calls?",
         "options": [
             "A. Enterprise.",
-            "B. Business.",
+            "B. Business Support+.",
             "C. Developer.",
             "D. Basic."
         ]
@@ -5289,9 +5289,9 @@
         "id": "540",
         "text": "Which AWS service provides a customized view of the health of specific AWS services that power a customer\u2019s workloads running on AWS?",
         "options": [
-            "A. AWS Service Health Dashboard.",
+            "A. AWS Health Dashboard - Service health.",
             "B. AWS X-Ray.",
-            "C. AWS Personal Health Dashboard.",
+            "C. AWS Health Dashboard - Your account health.",
             "D. Amazon CloudWatch."
         ]
     },
@@ -5312,7 +5312,7 @@
             "A. AWS Senior Support Engineers.",
             "B. AWS Technical Account Managers.",
             "C. AWS Trusted Advisor.",
-            "D. AWS Discussion Forums."
+            "D. AWS re:Post."
         ]
     },
     {
@@ -5360,8 +5360,8 @@
         "id": "547",
         "text": "Which AWS service provides alerts when an AWS event may impact a company\u2019s AWS resources?",
         "options": [
-            "A. AWS Personal Health Dashboard.",
-            "B. AWS Service Health Dashboard.",
+            "A. AWS Health Dashboard - Your account health.",
+            "B. AWS Health Dashboard - Service health.",
             "C. AWS Trusted Advisor.",
             "D. AWS Infrastructure Event Management."
         ]
@@ -5575,7 +5575,7 @@
         "id": "569",
         "text": "A Cloud Practitioner must determine if any security groups in an AWS account have been provisioned to allow unrestricted access for specific ports. What is the SIMPLEST way to do this?",
         "options": [
-            "A. Review the inbound rules for each security group in the Amazon EC2 management console to check for port 0.0.0.0/0.",
+            "A. Review the inbound rules for each security group in the Amazon EC2 management console to check for source 0.0.0.0/0.",
             "B. Run AWS Trusted Advisor and review the findings.",
             "C. Open the AWS IAM console and check the inbound rule filters for open access.",
             "D. In AWS Config, create a custom rule that invokes an AWS Lambda function to review firewall rules for inbound access."
@@ -5588,7 +5588,7 @@
             "A. Multi-factor authentication physical tokens.",
             "B. AWS Trusted Advisor security checks.",
             "C. Data encryption.",
-            "D. Automated penetration testing.",
+            "D. Automatic certification of customer applications for regulatory compliance.",
             "E. Amazon S3 copyrighted content detection."
         ]
     },
@@ -5659,7 +5659,7 @@
         "options": [
             "A. Amazon Aurora Backtrack.",
             "B. Amazon CloudWatch Billing Alarms.",
-            "C. AWS Simple Monthly Calculator.",
+            "C. AWS Pricing Calculator.",
             "D. AWS Cost and Usage report."
         ]
     },
@@ -5719,7 +5719,7 @@
         "text": "Which of the following services could be used to deploy an application to servers running on-premises? (Select TWO)",
         "options": [
             "A. AWS Elastic Beanstalk.",
-            "B. AWS OpsWorks.",
+            "B. AWS Systems Manager.",
             "C. AWS CodeDeploy.",
             "D. AWS Batch.",
             "E. AWS X-Ray."
@@ -5767,12 +5767,12 @@
     },
     {
         "id": "608",
-        "text": "Which AWS tools assist with estimating costs? (Select three.)",
+        "text": "Which AWS tools assist with estimating costs? (Choose TWO)",
         "options": [
             "A. Detailed billing report",
             "B. Cost allocation tags",
-            "C. AWS Simple Monthly Calculator",
-            "D. AWS Total Cost of Ownership (TCO) Calculator",
+            "C. AWS Pricing Calculator",
+            "D. Migration Evaluator",
             "E. Cost Eliminator"
         ]
     },
@@ -5791,7 +5791,7 @@
         "text": "What is the lowest-cost, durable storage option for retaining database backups for immediate retrieval?",
         "options": [
             "A. Amazon S3",
-            "B. Amazon Glacier",
+            "B. Amazon S3 Glacier Deep Archive",
             "C. Amazon EBS",
             "D. Amazon EC2 Instance Store"
         ]
@@ -5873,7 +5873,7 @@
         "text": "Which of the following can a customer use to enable single sign-on (SSO) to the AWS Console?",
         "options": [
             "A. Amazon Connect",
-            "B. AWS Directory Service",
+            "B. AWS IAM Identity Center",
             "C. Amazon Pinpoint",
             "D. Amazon Rekognition"
         ]
@@ -5998,7 +5998,7 @@
         "text": "What will help a company perform a cost benefit analysis of migrating to the AWS Cloud?",
         "options": [
             "A. Cost Explorer",
-            "B. AWS Total Cost of Ownership (TCO) Calculator",
+            "B. Migration Evaluator",
             "C. AWS Simple Monthly Calculator",
             "D. AWS Trusted Advisor"
         ]
@@ -6118,7 +6118,7 @@
         "id": "755",
         "text": "Under the AWS shared responsibility model, customers are responsible for which aspects of security in the cloud? (Choose two.)",
         "options": [
-            "A. Visualization management",
+            "A. Virtualization management",
             "B. Hardware management",
             "C. Encryption management",
             "D. Facilities management",
@@ -6210,7 +6210,7 @@
         "text": "Which is the MINIMUM AWS Support plan that provides designated Technical Account Managers?",
         "options": [
             "A. Enterprise",
-            "B. Business",
+            "B. Business Support+",
             "C. Developer",
             "D. Basic"
         ]
@@ -6267,7 +6267,7 @@
     },
     {
         "id": "775",
-        "text": "Which of the following services is a MySQL-compatible database that automatically grows storage as needed?",
+        "text": "Which of the following services is a MySQL-compatible database whose storage grows automatically by default, without configuring storage autoscaling?",
         "options": [
             "A. Amazon Elastic Compute Cloud (Amazon EC2)",
             "B. Amazon Relational Database Service (Amazon RDS) for MySQL",
@@ -6290,14 +6290,14 @@
         "text": "A company is considering migrating its applications to AWS. The company wants to compare the cost of running the workload on-premises to running the equivalent workload on the AWS platform. Which tool can be used to perform this comparison?",
         "options": [
             "A. AWS Simple Monthly Calculator",
-            "B. AWS Total Cost of Ownership (TCO) Calculator",
+            "B. Migration Evaluator",
             "C. AWS Billing and Cost Management console",
             "D. Cost Explorer"
         ]
     },
     {
         "id": "779",
-        "text": "Which AWS service provides a secure, fast, and cost-effective way to migrate or transport exabyte-scale datasets into AWS?",
+        "text": "Which AWS service, before it was discontinued in 2024, was designed to transport exabyte-scale datasets into AWS?",
         "options": [
             "A. AWS Batch",
             "B. AWS Snowball",
@@ -6358,7 +6358,7 @@
     },
     {
         "id": "786",
-        "text": "What exclusive benefit is provided to users with Enterprise Support?",
+        "text": "Which benefit is included with Enterprise Support but not with Business Support+?",
         "options": [
             "A. Access to a Technical Project Manager",
             "B. Access to a Technical Account Manager",
@@ -6388,12 +6388,12 @@
     },
     {
         "id": "790",
-        "text": "Which AWS Support plan provides a full set of AWS Trusted Advisor checks?",
+        "text": "Which AWS Support plans provide a full set of AWS Trusted Advisor checks?",
         "options": [
-            "A. Business and Developer Support",
-            "B. Business and Basic Support",
-            "C. Enterprise and Developer Support",
-            "D. Enterprise and Business Support"
+            "A. Business Support+ and Basic Support",
+            "B. Enterprise Support and Basic Support",
+            "C. Unified Operations and Basic Support",
+            "D. Business Support+ and Enterprise Support"
         ]
     },
     {
@@ -6443,7 +6443,7 @@
         "text": "Which service should be used to estimate the costs of running a new project on AWS?",
         "options": [
             "A. AWS TCO Calculator",
-            "B. AWS Simple Monthly Calculator",
+            "B. AWS Pricing Calculator",
             "C. AWS Cost Explorer API",
             "D. AWS Budgets"
         ]
@@ -6661,7 +6661,7 @@
             "A. AWS Cost Explorer",
             "B. AWS Budgets",
             "C. AWS Cost and Usage report",
-            "D. AWS Total Cost of Ownership (TCO) Calculator"
+            "D. Migration Evaluator"
         ]
     },
     {
@@ -6733,7 +6733,7 @@
             "A. AWS Premium Support",
             "B. AWS Technical Account Manager",
             "C. AWS Solutions Architect",
-            "D. AWS Abuse team"
+            "D. AWS Trust & Safety team (formerly the AWS Abuse team)"
         ]
     },
     {
@@ -6893,7 +6893,7 @@
         "text": "A Cloud Practitioner is asked how to estimate the cost of using a new application on AWS. What is the MOST appropriate response?",
         "options": [
             "A. Inform the user that AWS pricing allows for on-demand pricing.",
-            "B. Direct the user to the AWS Simple Monthly Calculator for an estimate.",
+            "B. Direct the user to the AWS Pricing Calculator for an estimate.",
             "C. Use Amazon QuickSight to analyze current spending on-premises.",
             "D. Use Amazon AppStream 2.0 for real-time pricing analytics."
         ]
@@ -6993,10 +6993,10 @@
         "id": "861",
         "text": "A Cloud Practitioner needs to store data for 7 years to meet regulatory requirements. Which AWS service will meet this requirement at the LOWEST cost?",
         "options": [
-            "A. Amazon S3",
+            "A. Amazon S3 Standard",
             "B. AWS Snowball",
             "C. Amazon Redshift",
-            "D. Amazon S3 Glacier"
+            "D. Amazon S3 Glacier Deep Archive"
         ]
     },
     {
@@ -7062,7 +7062,7 @@
     },
     {
         "id": "869",
-        "text": "To use the AWS CLI, users are required to generate:",
+        "text": "To use the AWS CLI with long-term IAM user credentials, users are required to generate:",
         "options": [
             "A. a password policy.",
             "B. an access/secret key.",
@@ -7159,7 +7159,7 @@
         "text": "When comparing the total cost of ownership (TCO) of an on-premises infrastructure to a cloud architecture, what costs should be considered? (Choose two.)",
         "options": [
             "A. The credit card processing fees for application transactions in the cloud.",
-            "B. The cost of purchasing and installing server hardware in the on-premises data.",
+            "B. The cost of purchasing and installing server hardware in the on-premises data center.",
             "C. The cost of administering the infrastructure, including operating system and software installations, patches, backups, and recovering from failures.",
             "D. The costs of third-party penetration testing.",
             "E. The advertising costs associated with an ongoing enterprise-wide campaign."
@@ -7209,15 +7209,15 @@
         "id": "888",
         "text": "Where should users report that AWS resources are being used for malicious purposes?",
         "options": [
-            "A. AWS Abuse team",
+            "A. AWS Trust & Safety team (formerly the AWS Abuse team)",
             "B. AWS Shield",
             "C. AWS Support",
-            "D. AWS Developer Forums"
+            "D. AWS re:Post"
         ]
     },
     {
         "id": "889",
-        "text": "Which AWS service needs to be enabled to track all user account changes within the AWS Management Console?",
+        "text": "Which AWS service can be used to track all user account changes within the AWS Management Console?",
         "options": [
             "A. AWS CloudTrail",
             "B. Amazon Simple Notification Service (Amazon SNS)",
@@ -7272,7 +7272,7 @@
             "A. AWS Config",
             "B. Amazon Route 53",
             "C. AWS Direct Connect",
-            "D. Amazon Virtual Private Cloud (Amazon VPC."
+            "D. Amazon Virtual Private Cloud (Amazon VPC)."
         ]
     },
     {
@@ -7390,11 +7390,11 @@
     },
     {
         "id": "906",
-        "text": "How does the AWS Enterprise Support Concierge team help users?",
+        "text": "How does the concierge included with AWS Enterprise Support help users?",
         "options": [
             "A. Supporting application development",
             "B. Providing architecture guidance",
-            "C. Answering billing and account inquires",
+            "C. Answering billing and account inquiries",
             "D. Answering questions regarding technical support cases"
         ]
     },
@@ -7420,7 +7420,7 @@
     },
     {
         "id": "909",
-        "text": "Which AWS tool is used to compare the cost of running an application on-premises to running the application in the AWS Cloud?",
+        "text": "Which AWS tool can a company use to estimate the cost of running an application in the AWS Cloud, so that it can compare the estimate with its on-premises costs?",
         "options": [
             "A. AWS Trusted Advisor",
             "B. AWS Simple Monthly Calculator",
@@ -7432,17 +7432,17 @@
         "id": "910",
         "text": "A company has multiple AWS accounts within AWS Organizations and wants to apply the Amazon EC2 Reserved Instances benefit to a single account only. Which action should be taken?",
         "options": [
-            "A. Purchase the Reserved Instances from master payer account and turn off Reserved Instance sharing.",
+            "A. Purchase the Reserved Instances from the management account and turn off Reserved Instance sharing.",
             "B. Enable billing alerts in the AWS Billing and Cost Management console.",
-            "C. Purchase the Reserved Instances in individual linked accounts and turn off Reserved Instance sharing from the payer level.",
+            "C. Purchase the Reserved Instances in the individual member account and turn off Reserved Instance sharing from the management account.",
             "D. Enable Reserved Instance sharing in the AWS Billing and Cost Management console."
         ]
     },
     {
         "id": "911",
-        "text": "Which situation should be reported to the AWS Abuse team?",
+        "text": "Which situation should be reported to the AWS Trust & Safety team (formerly the AWS Abuse team)?",
         "options": [
-            "A. In Availability Zone has a service disruption",
+            "A. An Availability Zone has a service disruption",
             "B. An intrusion attempt is made from an AWS IP address",
             "C. A user has trouble accessing an Amazon S3 bucket from an AWS IP address",
             "D. A user needs to change payment methods due to a compromise"
@@ -7466,7 +7466,7 @@
             "A. AWS Lambda",
             "B. Amazon EC2 instances",
             "C. Amazon Lightsail",
-            "D. Amazon ElastiCache"
+            "D. Amazon Elastic Block Store (Amazon EBS)"
         ]
     },
     {
@@ -7578,7 +7578,7 @@
         "id": "926",
         "text": "Which AWS service can be used to automatically scale an application up and down without making capacity planning decisions?",
         "options": [
-            "A. Amazon AutoScaling",
+            "A. Amazon EC2 Auto Scaling",
             "B. Amazon Redshift",
             "C. AWS CloudTrail",
             "D. AWS Lambda"
@@ -7619,7 +7619,7 @@
         "id": "932",
         "text": "A company is planning to migrate from on-premises to the AWS Cloud. Which AWS tool or service provides detailed reports on estimated cost savings after migration?",
         "options": [
-            "A. AWS Total Cost of Ownership (TCO) Calculator",
+            "A. Migration Evaluator",
             "B. Cost Explorer",
             "C. AWS Budgets",
             "D. AWS Migration Hub"
@@ -7826,7 +7826,7 @@
             "A. Think of servers as non-disposable resources",
             "B. Use synchronous integration of services",
             "C. Design loosely coupled components",
-            "D. Implement the least permissive rules for security groups"
+            "D. Implement the most permissive rules for security groups"
         ]
     },
     {
@@ -7926,7 +7926,7 @@
         "options": [
             "A. They allow for the conversion from Application Load Balancers to Classic Load Balancers.",
             "B. They are capable of handling constant changes in network traffic patterns.",
-            "C. They automatically adjust capacity.",
+            "C. They automatically adjust the number of Amazon EC2 instances.",
             "D. They are provided at no charge to users."
         ]
     },
@@ -7957,7 +7957,7 @@
         "options": [
             "A. Amazon EBS",
             "B. Amazon EFS",
-            "C. Amazon S3",
+            "C. Amazon ElastiCache",
             "D. AWS Artifact"
         ]
     },
@@ -8014,7 +8014,7 @@
     },
     {
         "id": "975",
-        "text": "What does the AWS Simple Monthly Calculator do?",
+        "text": "What does the AWS Pricing Calculator do?",
         "options": [
             "A. Compares on-premises costs to colocation environments",
             "B. Estimates monthly billing based on projected usage",
@@ -8100,7 +8100,7 @@
         "options": [
             "A. Terminate all AWS resources automatically if budget thresholds are exceeded.",
             "B. Break down AWS costs by day, service, and linked AWS account.",
-            "C. Create budgets and receive notifications if current of forecasted usage exceeds the budgets.",
+            "C. Create budgets and receive notifications if current or forecasted usage exceeds the budgets.",
             "D. Switch automatically to Reserved Instances or Spot Instances, whichever is most cost-effective.",
             "E. Move data stored in Amazon S3 to a more cost-effective storage class."
         ]
@@ -8127,7 +8127,7 @@
     },
     {
         "id": "986",
-        "text": "Which AWS service provides on-demand of AWS security and compliance documentation?",
+        "text": "Which AWS service provides on-demand access to AWS security and compliance documentation?",
         "options": [
             "A. AWS Directory Service",
             "B. AWS Artifact",
@@ -8228,12 +8228,12 @@
     },
     {
         "id": "996",
-        "text": "Which AWS service is used to automate configuration management using Chef and Puppet?",
+        "text": "Which AWS service can automate configuration management by running Chef recipes and Ansible playbooks?",
         "options": [
             "A. AWS Config",
-            "B. AWS OpsWorks",
+            "B. AWS Systems Manager",
             "C. AWS CloudFormation",
-            "D. AWS Systems Manager"
+            "D. AWS Service Catalog"
         ]
     },
     {
@@ -8248,7 +8248,7 @@
     },
     {
         "id": "998",
-        "text": "The AWS Total Cost of Ownership (TCO) Calculator is used to:",
+        "text": "Migration Evaluator is used to:",
         "options": [
             "A. receive reports that break down AWS Cloud compute costs by duration, resource, or tags",
             "B. estimate savings when comparing the AWS Cloud to an on-premises environment",
@@ -8284,7 +8284,7 @@
         "options": [
             "A. Developer",
             "B. Enterprise",
-            "C. Business",
+            "C. Business Support+",
             "D. Basic"
         ]
     },
@@ -8332,8 +8332,8 @@
         "id": "1006",
         "text": "Which AWS dashboard displays relevant and timely information to help users manage events in progress, and provides proactive notifications to help plan for scheduled activities?",
         "options": [
-            "A. AWS Service Health Dashboard",
-            "B. AWS Personal Health Dashboard",
+            "A. AWS Health Dashboard - Service health",
+            "B. AWS Health Dashboard - Your account health",
             "C. AWS Trusted Advisor dashboard",
             "D. Amazon CloudWatch dashboard"
         ]
@@ -8360,12 +8360,12 @@
     },
     {
         "id": "1009",
-        "text": "What is the most efficient way to establish network connectivity from on-premises to multiple VPCs in different AWS Regions?",
+        "text": "Which option acts as a central hub that connects on-premises networks to many VPCs, including VPCs in other AWS Regions through peering?",
         "options": [
-            "A. Use AWS Direct Connect",
-            "B. Use AWS VPN",
-            "C. Use AWS Client VPN",
-            "D. Use an AWS Transit Gateway"
+            "A. AWS Direct Connect",
+            "B. AWS VPN",
+            "C. AWS Client VPN",
+            "D. AWS Transit Gateway"
         ]
     },
     {
@@ -8373,7 +8373,7 @@
         "text": "Which AWS Support plan provides access to architectural and operational reviews, as well as 24/7 access to Senior Cloud Support Engineers through email, online chat, and phone?",
         "options": [
             "A. Basic",
-            "B. Business",
+            "B. Business Support+",
             "C. Developer",
             "D. Enterprise"
         ]
@@ -8425,7 +8425,7 @@
             "A. AWS CloudFormation",
             "B. Amazon CloudFront",
             "C. AWS Batch",
-            "D. AWS OpsWorks",
+            "D. AWS Systems Manager",
             "E. Amazon QuickSight"
         ]
     },
@@ -8462,7 +8462,7 @@
     },
     {
         "id": "1021",
-        "text": "How can a company separate costs for network traffic, Amazon EC2, Amazon S3, and other AWS services by department?",
+        "text": "How can a company separate costs for network traffic, Amazon EC2, Amazon S3, and other AWS services by department, so that every charge is attributed even when resources are not tagged?",
         "options": [
             "A. Add department-specific tags to each resource",
             "B. Create a separate VPC for each department",
@@ -8593,7 +8593,7 @@
     },
     {
         "id": "1034",
-        "text": "Which AWS container service will help a user install, operate, and scale the cluster management infrastructure?",
+        "text": "Which AWS container service removes the need for users to install, operate, and scale their own cluster management infrastructure?",
         "options": [
             "A. Amazon Elastic Container Registry (Amazon ECR)",
             "B. AWS Elastic Beanstalk",
@@ -8613,7 +8613,7 @@
     },
     {
         "id": "1036",
-        "text": "A company with a Developer-level AWS Support plan provisioned an Amazon RDS database and cannot connect to it. Who should the developer contact for this level of support?",
+        "text": "A company with an AWS Business Support+ plan provisioned an Amazon RDS database and cannot connect to it. Who should the company contact for this level of support?",
         "options": [
             "A. AWS Support using a support case",
             "B. AWS Professional Services",
@@ -8666,9 +8666,9 @@
         "id": "1041",
         "text": "Which of the following tasks can only be performed after signing in with AWS account root user credentials? (Choose two.)",
         "options": [
-            "A. Closing an AWS account",
+            "A. Closing a standalone AWS account",
             "B. Creating a new IAM policy",
-            "C. Changing AWS Support plans",
+            "C. Registering as a seller in the Reserved Instance Marketplace",
             "D. Attaching a role to an Amazon EC2 instance",
             "E. Generating access keys for IAM users"
         ]
@@ -8760,7 +8760,7 @@
         "options": [
             "A. Use an Amazon CloudFront Content Delivery Network (CDN) to cache data globally",
             "B. Set up Amazon S3 cross-region replication to another AWS Region",
-            "C. Configure the AWS Backup service to back up to the data to another AWS Region",
+            "C. Enable S3 Versioning on the source bucket only",
             "D. Take Amazon S3 bucket snapshots and copy that data to another AWS Region"
         ]
     },
@@ -8776,12 +8776,12 @@
     },
     {
         "id": "1053",
-        "text": "What is the recommended method to request penetration testing on AWS resources?",
+        "text": "What does AWS require before a customer runs a penetration test against its own Amazon EC2 instances?",
         "options": [
-            "A. Open a support case",
-            "B. Fill out the Penetration Testing Request Form",
-            "C. Request a penetration test from your technical account manager",
-            "D. Contact your AWS sales representative"
+            "A. Open a support case and wait for approval",
+            "B. No prior approval, because Amazon EC2 is a permitted service",
+            "C. Request the penetration test from a technical account manager",
+            "D. Obtain written consent from an AWS sales representative"
         ]
     },
     {
@@ -8801,7 +8801,7 @@
             "A. Internet gateway",
             "B. NAT gateway",
             "C. Customer gateway",
-            "D. Transit gateway",
+            "D. VPC peering connection",
             "E. Virtual private gateway"
         ]
     },
@@ -8837,7 +8837,7 @@
     },
     {
         "id": "1059",
-        "text": "Which AWS service offers persistent storage for a file system?",
+        "text": "Which AWS service offers persistent block storage on which an Amazon EC2 instance can create a file system?",
         "options": [
             "A. Amazon S3",
             "B. Amazon EC2 instance store",
@@ -8870,10 +8870,10 @@
         "text": "Which of the following AWS services are serverless? (Choose two.)",
         "options": [
             "A. AWS Lambda",
-            "B. Amazon Elasticsearch Service",
+            "B. Amazon OpenSearch Service provisioned domains",
             "C. AWS Elastic Beanstalk",
             "D. Amazon DynamoDB",
-            "E. Amazon Redshift"
+            "E. Amazon Redshift provisioned clusters"
         ]
     },
     {
@@ -8899,7 +8899,7 @@
     },
     {
         "id": "1065",
-        "text": "What AWS benefit refers to a customer's ability to deploy applications that scale up and down the meet variable demand?",
+        "text": "What AWS benefit refers to a customer's ability to deploy applications that scale up and down to meet variable demand?",
         "options": [
             "A. Elasticity",
             "B. Agility",
@@ -8919,7 +8919,7 @@
     },
     {
         "id": "1067",
-        "text": "A company wants to set up a highly available workload in AWS with a disaster recovery plan that will allow the company to recover in case of a regional service interruption. Which configuration will meet these requirements?",
+        "text": "A company wants to set up a highly available workload in AWS with a disaster recovery plan that will allow the company to recover in case of a regional service interruption. Which configuration will meet these requirements? (Choose two.)",
         "options": [
             "A. Run on two Availability Zones in one AWS Region, using the additional Availability Zones in the AWS Region for the disaster recovery site.",
             "B. Run on two Availability Zones in one AWS Region, using another AWS Region for the disaster recovery site.",
@@ -9002,7 +9002,7 @@
         "id": "1075",
         "text": "Under the AWS shared responsibility model, which of the following is a responsibility of AWS?",
         "options": [
-            "A. Enabling server-side encryption for objects stored in S3",
+            "A. Choosing the AWS KMS keys that encrypt objects stored in S3",
             "B. Applying AWS IAM security policies",
             "C. Patching the operating system on an Amazon EC2 instance",
             "D. Applying updates to the hypervisor"
@@ -9010,7 +9010,7 @@
     },
     {
         "id": "1076",
-        "text": "A user is able to set up a master payer account to view consolidated billing reports through:",
+        "text": "A user is able to set up a management account to view consolidated billing reports through:",
         "options": [
             "A. AWS Budgets.",
             "B. Amazon Macie.",
@@ -9054,7 +9054,7 @@
         "options": [
             "A. Open an AWS Support case, provide the architecture proposal, and ask for a monthly cost estimation.",
             "B. Collect the published prices of the AWS services and calculate the monthly estimate.",
-            "C. Use the AWS Simple Monthly Calculator to estimate the monthly cost.",
+            "C. Use the AWS Pricing Calculator to estimate the monthly cost.",
             "D. Use the AWS Total Cost of Ownership (TCO) Calculator to estimate the monthly cost."
         ]
     },
@@ -9187,7 +9187,7 @@
         "options": [
             "A. AWS Elastic Beanstalk",
             "B. AWS Config",
-            "C. AWS OpsWorks",
+            "C. AWS CloudFormation",
             "D. AWS Application Discovery Service",
             "E. Amazon Kinesis"
         ]
@@ -9288,7 +9288,7 @@
         "options": [
             "A. Example Corp. must submit a request to its AWS solutions architect or AWS technical account manager to link the accounts and consolidate billing.",
             "B. AnyCompany must create a new support case in the AWS Support Center requesting that both bills be combined.",
-            "C. Send an invitation to join the organization from AnyCompany's AWS Organizations master account to Example Corp.",
+            "C. Send an invitation to join the organization from AnyCompany's AWS Organizations management account to Example Corp.",
             "D. Migrate the Example Corp. VPCs, Amazon EC2 instances, and other resources into the AnyCompany AWS account."
         ]
     },
@@ -9389,7 +9389,7 @@
         "id": "1114",
         "text": "Which tool can be used to identify scheduled changes to the AWS infrastructure?",
         "options": [
-            "A. AWS Personal Health Dashboard",
+            "A. AWS Health Dashboard",
             "B. AWS Trusted Advisor",
             "C. Billing Dashboard",
             "D. AWS Config"
@@ -9488,7 +9488,7 @@
     },
     {
         "id": "1124",
-        "text": "A company wants to ensure its infrastructure is designed for fault tolerance and business continuity in the event of an environmental disruption. Which AWS infrastructure component should the company replicate across?",
+        "text": "A company wants to ensure its infrastructure is designed for fault tolerance and business continuity in the event of an environmental disruption that affects a single data center location within a Region. Which AWS infrastructure component should the company replicate across?",
         "options": [
             "A. Edge locations",
             "B. Availability Zones",
@@ -9569,7 +9569,7 @@
     },
     {
         "id": "1133",
-        "text": "An external auditor has requested that a company provide a list of all its IAM users, including the status of users' credentials and access keys. What it the SIMPLEST way to provide this information?",
+        "text": "An external auditor has requested that a company provide a list of all its IAM users, including the status of users' credentials and access keys. What is the SIMPLEST way to provide this information?",
         "options": [
             "A. Create an IAM user account for the auditor, granting the auditor administrator permissions.",
             "B. Take a screenshot of each user's page in the AWS Management Console, then provide the screenshots to the auditor.",
